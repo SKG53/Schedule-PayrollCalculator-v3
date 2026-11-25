@@ -1,6 +1,6 @@
 # FC-00097 — Tab after editing a time never drops the cursor to the top of the page
 
-**Date:** 2026-11-25 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-25 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 On Actuals Intake, editing a punch time on an approved row un-approves it, so the row's "↺ Unapprove" button becomes "✓ Approve". When Tab was moving to that button, the redraw removed it and the cursor fell to the page: the next Tab started from the top. Now the cursor goes to whatever follows the box just left on the redrawn row (the new Approve button).
@@ -37,3 +37,8 @@ None.
 
 ## Tests
 `tests/fc00091_keep_your_place.test.js` (`test_tab_target_replaced_goes_to_what_follows_now`).
+
+## As built (2026-11-25)
+- `_kpRestore`: the fallback `if(!el){const from=_kpFind(st.focus.key,host);el=from?_kpNextTabbable(from,st.move.back):null;}` now runs whenever the target is missing (before: only when the target had no key and no element).
+- Browser check on the owner's Nov 15–21 snapshot: typing a time in the last box of an approved row and pressing Tab: before, the cursor was on the page; now on the row's Approve button. 30 time boxes in a row, retyped and Tabbed: 30 land on the next box. FC-00091 browser check: 44 pass, 0 fail.
+- Tests: 724 of 724 pass.

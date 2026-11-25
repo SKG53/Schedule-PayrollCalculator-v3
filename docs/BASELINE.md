@@ -766,3 +766,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00096 (2026-11-25)
 
 - **Bonuses panel:** `_bonusInWeek(b, week)` is the week test alone (recurring weekly: from its week to its end week; others: its own week); `_bonusCounts` = amount over $0 and `_bonusInWeek`. `renderBonusPanel` lists people and rows with `_bonusInWeek`; pay, totals and the register file still use `_bonusCounts` / amount over $0.
+## Added by FC-00097 (2026-11-25)
+
+- **Keep your place, Tab:** in `_kpRestore`, when the Tab target (by key or element) is not found after the redraw, the cursor goes to `_kpNextTabbable` of the box left (found again by its key); only when that box is gone too does the pending wait (`_kpSetPending`) apply.
