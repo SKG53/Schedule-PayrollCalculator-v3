@@ -610,7 +610,7 @@ function loadApp(opts) {
       // FC-00091
       _keepPlace, _kpWrap, _kpHold, _kpKey, _kpFind, _kpNoteScroll, getKpMove: () => _kpMove, getKpPending: () => _kpPending,
       // FC-00079
-      addBonus, updateBonus, removeBonus, setBonuses, getBonuses, bonusesThisRun, bonusTotals, payParts, openBonusEditor, renderBonusPanel, _ingestBonusRows,
+      addBonus, updateBonus, removeBonus, setBonuses, getBonuses, bonusesThisRun, bonusTotals, payParts, openBonusEditor, closeBonusEditor, renderBonusPanel, _ingestBonusRows, _bonusInWeek,
       // FC-00078
       assignTngIds, setRegisterFilter, tngOf, isManagement, setManagement, linkSamePerson, unlinkPerson, samePersonCandidates, registerRows, renderRegister, exportRegisterCsv, exportRegisterPdf, _checkRegisterAge, _registerIsOlder, _resolveEntityCode, _tngHighWater, _personRecords, TNG_ID_RE,
       // FC-00077

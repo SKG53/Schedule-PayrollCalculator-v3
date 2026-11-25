@@ -2128,6 +2128,12 @@ const BONUS_PAY_LABEL={deposit:'Deposit',cash:'Cash',contract:'Contract Check'};
 function _runWeekStart(){const wk=_runWeekIsos();return wk?wk.start:'';}
 function _bonusCounts(b,week){
   if(!b||!((b.amount||0)>0))return false;
+  return _bonusInWeek(b,week);
+}
+// FC-00096: is the bonus in this week, whatever its amount? The panel lists a $0 bonus (just added,
+// amount not typed yet) so it can be filled in; only _bonusCounts (amount over $0) pays it.
+function _bonusInWeek(b,week){
+  if(!b)return false;
   const w=String(week==null?_runWeekStart():week),start=String(b.week||'');
   if(b.type==='weekly'&&b.recurring)return(!start||!w||w>=start)&&(!b.endWeek||!w||w<=String(b.endWeek));
   return start===w;
@@ -2208,15 +2214,15 @@ function renderBonusPanel(){
   const host=document.getElementById('bonusPanel');if(!host)return;
   if(_kpWrap(host,()=>renderBonusPanel()))return; // FC-00091
   // Everyone with a bonus this run, plus the person being edited.
-  const people=[];
-  entities.forEach(e=>Object.keys(session.roster.byId).forEach(k=>{const r=session.roster.byId[k];if(r&&r.entity===e.id&&bonusesThisRun(e.id,r.canonical_name).length)people.push({entId:e.id,name:r.canonical_name,ent:e.name||''});}));
+  const people=[],week=_runWeekStart();
+  entities.forEach(e=>Object.keys(session.roster.byId).forEach(k=>{const r=session.roster.byId[k];if(r&&r.entity===e.id&&getBonuses(e.id,r.canonical_name).some(b=>_bonusInWeek(b,week)))people.push({entId:e.id,name:r.canonical_name,ent:e.name||''});}));
   if(_bonusEdit&&!people.some(p=>p.entId===_bonusEdit.entId&&_aliasNorm(p.name)===_aliasNorm(_bonusEdit.name)))people.unshift({entId:_bonusEdit.entId,name:_bonusEdit.name,ent:(entities.find(x=>x.id===_bonusEdit.entId)||{}).name||''});
   if(!people.length){host.innerHTML='';return;}
-  const week=_runWeekStart(),prevWeek=week?_isoAddDays(week,-7):'';
+  const prevWeek=week?_isoAddDays(week,-7):'';
   const sel=(opts,v,on)=>`<select onchange="${on}">${opts.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('')}</select>`;
   host.innerHTML=`<div class="bonus-panel"><div class="bonus-head"><b>Bonuses this run</b>${week?` · week of ${escHtml(_isoDayLabel(week))}`:''} <span class="bonus-hint">Each bonus belongs to a week. Only a Weekly bonus with Recurring ticked carries to later weeks, until it is stopped; Monthly and Specialty bonuses are for their week only.</span>${_bonusEdit?'<button class="mini-btn" onclick="closeBonusEditor()">Close</button>':''}</div>`+
     people.map(p=>{
-      const n=escJs(p.name),list=getBonuses(p.entId,p.name).filter(b=>_bonusCounts(b,week)||(b.type==='weekly'&&b.recurring&&b.endWeek&&b.endWeek===prevWeek));
+      const n=escJs(p.name),list=getBonuses(p.entId,p.name).filter(b=>_bonusInWeek(b,week)||(b.type==='weekly'&&b.recurring&&b.endWeek&&b.endWeek===prevWeek));
       return`<div class="bonus-person"><div class="bonus-who">${escHtml(displayNameOf(p.entId,p.name))} <span class="bonus-ent">${escHtml(p.ent)}</span> <button class="mini-btn" onclick="addBonus(${p.entId},'${n}',{type:'specialty',amount:0});renderBonusPanel()">Add bonus</button></div>`+
         (list.length?`<table class="bonus-table"><tr><th>Type</th><th>Amount</th><th>Paid by</th><th>Recurring</th><th>Week</th><th>Note</th><th></th></tr>`+list.map(b=>{const id=escJs(b.id);
           const rec=b.type==='weekly'&&b.recurring,startedEarlier=rec&&b.week&&week&&b.week<week,stopped=rec&&b.endWeek&&b.endWeek<week;
