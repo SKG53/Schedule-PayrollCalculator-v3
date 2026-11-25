@@ -769,3 +769,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00097 (2026-11-25)
 
 - **Keep your place, Tab:** in `_kpRestore`, when the Tab target (by key or element) is not found after the redraw, the cursor goes to `_kpNextTabbable` of the box left (found again by its key); only when that box is gone too does the pending wait (`_kpSetPending`) apply.
+## Added by FC-00098 (2026-11-25)
+
+- **Click-to-rename:** `_fc7StartNameEdit` ends the edit once (`done` flag): Enter or blur commits (one `renameEmployeeViaDispatcher` call, one confirm), Escape cancels; the blur fired when the box is removed does nothing after either.

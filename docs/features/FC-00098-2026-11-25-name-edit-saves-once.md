@@ -1,6 +1,6 @@
 # FC-00098 — Renaming by clicking a name: Enter asks once, Escape cancels
 
-**Date:** 2026-11-25 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-25 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 Clicking an employee's name on Schedules, Actuals Intake or Payroll opens a box to rename them.
@@ -41,3 +41,9 @@ None.
 
 ## Tests
 `tests/fc00098_name_edit_saves_once.test.js`.
+
+## As built (2026-11-25)
+- `_fc7StartNameEdit`: `let done=false`; `commit` returns at once when done, else sets it; Escape sets it before redrawing.
+- Browser check on the owner's Nov 15–21 snapshot (Payroll tab, first clickable name): before, Enter asked twice and Escape renamed after one question; now Enter asks once and renames, Escape asks nothing and keeps the name, Tab asks once and renames.
+- `tests/load-app.js` exposes `_fc7StartNameEdit`.
+- Tests: 727 of 727 pass.
