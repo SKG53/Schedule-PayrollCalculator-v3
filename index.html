@@ -242,6 +242,9 @@ table.sched tr.orphan-row-quiet td.name-cell::before{content:none}
 .overlay-panel label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.4px}
 .overlay-panel input[type=password],.overlay-panel input[type=text],.overlay-panel select{width:100%;padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);margin-bottom:14px;outline:none}
 .overlay-panel select{cursor:pointer;font-family:inherit}
+/* FC-00099: Settings' number box sits above its hint, not on it (Settings only: other panels' number boxes are inline) */
+#settingsOverlay input[type=number]{display:block;width:120px;padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);margin-bottom:14px;outline:none}
+#settingsOverlay label.check-row{margin-bottom:14px}
 .overlay-panel select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,0.12)}
 .overlay-panel details{margin-bottom:8px}
 .overlay-panel details summary{padding:4px 0}
@@ -902,7 +905,7 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
     </select>
     <p class="hint">Screenshots from EasyClocking are typed text, so Flash handles them easily.</p>
 
-    <label style="display:flex;align-items:center;gap:8px;margin-top:14px;cursor:pointer">
+    <label class="check-row" style="display:flex;align-items:center;gap:8px;margin-top:14px;cursor:pointer">
       <input type="checkbox" id="autoEscalateInput" style="width:auto;margin:0">
       <span>Auto-retry with Pro when confidence is low</span>
     </label>
