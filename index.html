@@ -1851,7 +1851,11 @@ function _fc7StartNameEdit(uid){
   const input=document.createElement('input');
   input.type='text';input.value=name;input.className='name-edit-input';
   input.style.cssText='font:inherit;width:120px;padding:1px 4px';
+  // FC-00098: Enter (or Escape) ends the edit once; the blur that follows when the box is
+  // removed must not save again (two "Rename?" questions) or save what Escape cancelled.
+  let done=false;
   const commit=()=>{
+    if(done)return;done=true;
     const val=input.value.trim();
     if(val&&val!==name)renameEmployeeViaDispatcher(entId,name,val,screen);
     const fn=window._fc7Rerender&&window._fc7Rerender[uid];
@@ -1859,7 +1863,7 @@ function _fc7StartNameEdit(uid){
   };
   input.addEventListener('keydown',e=>{
     if(e.key==='Enter'){e.preventDefault();commit();}
-    else if(e.key==='Escape'){e.preventDefault();
+    else if(e.key==='Escape'){e.preventDefault();if(done)return;done=true;
       const fn=window._fc7Rerender&&window._fc7Rerender[uid];
       if(fn)fn();else if(screen==='schedule')renderTable(activeEntityIdx);else if(screen==='payroll')renderPayroll();else if(screen==='intake')renderIntake();
     }

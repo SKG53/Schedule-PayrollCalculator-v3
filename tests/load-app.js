@@ -374,7 +374,7 @@ function loadApp(opts) {
       isDuplicateNameFor,
       _duplicateGroupsForEntity,
       _duplicateEntityNameList,
-      renameEmployeeViaDispatcher,
+      renameEmployeeViaDispatcher, _fc7StartNameEdit,
       readTableState,
       openRenameEmployeeModal,
       _dupFlagHtml,
