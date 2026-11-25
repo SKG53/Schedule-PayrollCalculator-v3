@@ -772,3 +772,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00098 (2026-11-25)
 
 - **Click-to-rename:** `_fc7StartNameEdit` ends the edit once (`done` flag): Enter or blur commits (one `renameEmployeeViaDispatcher` call, one confirm), Escape cancels; the blur fired when the box is removed does nothing after either.
+## Added by FC-00099 (2026-11-25)
+
+- **Settings layout:** `#settingsOverlay input[type=number]` (block, 120 px, the Settings box look, 14 px below) and `#settingsOverlay label.check-row` (14 px below; the Auto-retry label). The shared `.overlay-panel` rules are unchanged.

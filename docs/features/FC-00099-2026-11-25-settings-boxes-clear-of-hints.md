@@ -1,6 +1,6 @@
 # FC-00099 — Settings: the number box and the Auto-retry line no longer sit on their hints
 
-**Date:** 2026-11-25 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-25 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 In Settings, "Images read at once" was a small unstyled box drawn on top of its hint line, and the hint covered the middle of the box, so clicking it often hit the hint instead. The "Auto-retry with Pro" line overlapped its hint the same way. The number box now looks like the other Settings boxes (120 px wide) with its hint below it, and the Auto-retry line has room under it.
@@ -38,3 +38,9 @@ None.
 
 ## Tests
 `tests/fc00099_settings_boxes_clear_of_hints.test.js`.
+
+## As built (2026-11-25)
+- CSS only, scoped to `#settingsOverlay`; the Auto-retry `<label>` has `class="check-row"`.
+- Browser check: before, the point in the middle of the number box was the hint paragraph; now it is the box. Screenshot checked: both hints sit fully below their lines.
+- Layout scan of all four tabs at 1400 and 1100 px wide (every button and box tested for something drawn over it): none covered (the Employee Register reports only rows scrolled out of its scroll box, which is expected).
+- Tests: 729 of 729 pass.
