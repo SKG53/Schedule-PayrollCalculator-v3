@@ -1,6 +1,6 @@
 # FC-00096 — "Add bonus" adds a row you can fill in
 
-**Date:** 2026-11-25 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-25 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 On the Payroll tab, "Add bonus" in the Bonuses panel adds a new bonus row at $0.00 that stays on screen, so the amount, type, paid-by and note can be filled in. Each click adds one more row. A $0 bonus pays nothing and is not written to the Employee Register; it starts paying as soon as an amount over $0 is typed.
@@ -39,3 +39,9 @@ None.
 
 ## Tests
 `tests/fc00096_add_bonus_shows.test.js`.
+
+## As built (2026-11-25)
+- `_bonusCounts(b, week)` now returns `amount > 0 && _bonusInWeek(b, week)`; `_bonusInWeek` holds the week rules unchanged.
+- `renderBonusPanel`: people = anyone with a bonus in this week (any amount) plus the person being edited; rows = bonuses in this week (any amount) plus a recurring one stopped last week, as before.
+- Browser check on the owner's Nov 15–21 snapshot: Add bonus shows one $0.00 row (before: none); typing 25 adds $25.00 to the person's pay; Remove puts the deposit total back to the same amount as before. The old build shows no row (bug reproduced).
+- Tests: 723 of 723 pass.

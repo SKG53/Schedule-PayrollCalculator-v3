@@ -763,3 +763,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00095 (2026-11-25)
 
 - **Image sort:** `imageColourShare`, `imageKindFromShare`, `localImageKind`; `classifyTimecardImage` returns TC/EC/UNSURE (picture check, then `gemini-2.5-flash-lite`); UNSURE is not retried; sorting works without a key.
+## Added by FC-00096 (2026-11-25)
+
+- **Bonuses panel:** `_bonusInWeek(b, week)` is the week test alone (recurring weekly: from its week to its end week; others: its own week); `_bonusCounts` = amount over $0 and `_bonusInWeek`. `renderBonusPanel` lists people and rows with `_bonusInWeek`; pay, totals and the register file still use `_bonusCounts` / amount over $0.
