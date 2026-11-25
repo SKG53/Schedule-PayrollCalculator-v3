@@ -362,3 +362,21 @@ test('test_saving_a_box_no_longer_pulls_the_cursor_back_to_it', () => {
   // just left on a timer, which took the cursor back from the box Tab or a click had moved to.
   ['.wage-input', '.flat-input', '.split-input', 'input.break-day-input[data-row'].forEach(sel => assert.ok(!html.includes("querySelectorAll('" + sel + "')") && !html.includes('querySelector(`' + sel), sel));
 });
+
+// FC-00097: Tab was moving to a button the redraw replaced (editing a time un-approves the row, so
+// "Unapprove" becomes "Approve"): the cursor goes to what now follows the box left, not to the page.
+test('test_tab_target_replaced_goes_to_what_follows_now', () => {
+  const { api, host, h, doc } = setup();
+  const row = approved => [h('table', {}, h('tr', {},
+    h('input', { type: 'text', class: 'time-text', oninput: "handleTimeInput(this,'r1','clockOut2')" }),
+    approved ? h('button', { onclick: "unapproveReviewRow('r1')" }) : h('button', { onclick: "approveReviewRow('r1')" }),
+    h('input', { type: 'text', class: 'time-text', oninput: "handleTimeInput(this,'r2','clockIn1')" })))];
+  host.replaceKids(row(true));
+  const out2 = box(host, /'r1','clockOut2'/);
+  out2.focus();
+  api._kpHold({ kind: 'tab', back: false, el: out2 });
+  doc.activeElement = doc.body;
+  api._keepPlace(host, () => host.replaceKids(row(false)));
+  assert.notEqual(doc.activeElement, doc.body, 'the cursor is not dropped');
+  assert.equal(doc.activeElement.getAttribute('onclick'), "approveReviewRow('r1')", 'the new Approve button has it');
+});

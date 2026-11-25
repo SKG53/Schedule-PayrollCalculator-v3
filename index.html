@@ -9629,7 +9629,9 @@ function _kpRestore(host,st){
     }else if(st.move&&st.move.kind==='tab'){
       how='tab';key=st.tabKey||null;want=st.tabEl||null;
       el=key?_kpFind(key,host):(want&&want.isConnected!==false?want:null);
-      if(!el&&!key&&!want){const from=_kpFind(st.focus.key,host);el=from?_kpNextTabbable(from,st.move.back):null;}
+      // FC-00097: the box Tab was moving to is gone (an Unapprove button that became Approve): the
+      // box now after the one left, so the cursor never drops to the top of the page.
+      if(!el){const from=_kpFind(st.focus.key,host);el=from?_kpNextTabbable(from,st.move.back):null;}
     }else{
       key=st.focus.key;el=_kpFind(key,host);
     }
