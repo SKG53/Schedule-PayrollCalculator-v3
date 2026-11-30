@@ -1,6 +1,6 @@
 # FC-00100 — "On payroll report": Always keeps a person on the internal payroll report at $0.00
 
-**Date:** 2026-11-30 · **Slice:** M · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-30 · **Slice:** M · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 A new per-person choice on the Employee Register, **On payroll report**: Auto (default, as before) or Always. A person set to Always who is not paid this week (no hours, ticked "Not paid this week", paused) still gets a line on the internal payroll report (the combined report, its Excel and PDF, and the on-screen preview) at $0.00, with the Method column reading "Not paid this week". The line adds nothing to any total.
@@ -38,3 +38,7 @@ None.
 
 ## Tests
 `tests/fc00100_on_payroll_report.test.js`.
+
+## As built (2026-11-30)
+- Built as carded. Checked on this week's real data: an Always person with pay paused shows at $0.00; grand total and the accountant file unchanged.
+- Tests: 751 of 751 pass (with FC-00101 to FC-00104).

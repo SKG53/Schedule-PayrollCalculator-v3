@@ -775,3 +775,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00099 (2026-11-25)
 
 - **Settings layout:** `#settingsOverlay input[type=number]` (block, 120 px, the Settings box look, 14 px below) and `#settingsOverlay label.check-row` (14 px below; the Auto-retry label). The shared `.overlay-panel` rules are unchanged.
+## Added by FC-00100 (2026-11-30)
+
+- **On payroll report:** record field `payroll_rpt` ('Always' or absent). `_collectReportData()` = `_collectExportData()` plus a $0 row (`_notPaid:true`, method text "Not paid this week", rate blank) per active Always record with no row; used only by the combined report's Excel, PDF and preview.
