@@ -35,7 +35,7 @@ test('test_table_lists_the_entitys_people_with_every_control', () => {
   assert.ok(html.includes(`setNoSchedSkip('${lark}',this.checked,'payroll')`), 'Not paid this week');
   assert.ok(html.includes(`setNoSchedMethod('${lark}',this.value)`), 'Pay Method dropdown');
   assert.ok(html.includes(`setNoSchedActive('${lark}',this.checked)`), 'Active');
-  assert.ok(html.includes(`setManagement(0,'Lark Ltest',this.checked,'payroll')`), 'Mgmt');
+  assert.ok(html.includes(`setRole(0,'Lark Ltest',this.value,'payroll')`), 'Role');
   assert.match(html, /value="500"/, 'starts at last week\'s amount');
   assert.match(html, /Same as last week \(\$500\.00\): keep or change/);
   assert.match(html, /\$500\.00 deposit/);

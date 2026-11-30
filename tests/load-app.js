@@ -599,6 +599,11 @@ function loadApp(opts) {
       noSchedOnPayroll, _payrollEmpCount, _nsPayRow, _nsPaysText, _nsPayrollSectionHtml, _nsPayrollCards, _nsPayrollChipsHtml, _nsPayrollReminderHtml, renderPayrollEntityTabBar, switchPayrollEntity,
       // FC-00090
       _stemFileName, exportToolSettingsExcel,
+      // FC-00100, FC-00101, FC-00102, FC-00103, FC-00104
+      _collectReportData, payrollRptChoice, setPayrollRptChoice, _normPayrollRpt, markNotSamePerson, _notSamePair, _setNotSame,
+      _xlTidySheet, _xlTidyWorkbook, _xlBuffer, _xlCellText, _xlHeaderRow,
+      _normDepHours, depositHoursOf, setDepositHours, regSetDepHours, _hoursCap, getSplitMeta, _computeBothBreakdown, _fxDeposit, _fxCash, _acctLine,
+      _normMgmt, _roleLabel, isExecutive, roleOf, setRole, regSetRole, _roleSelectHtml, _reportModel, _acctSpec, PAYROLL_SETTINGS_HEADERS,
       // FC-00092
       ACCT_FILE_CHOICES, _normAcctFile, acctFileChoice, setAcctFileChoice, _regAcctFileSel, _acctZeroLine, _acctAbsentRow, _acctTieText, _acctPreviewModel,
       // FC-00093
