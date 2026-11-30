@@ -1,6 +1,6 @@
 # FC-00102 — Every Excel: lines between columns and columns wide enough for their headings
 
-**Date:** 2026-11-30 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-30 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 Every Excel the tool writes (payroll reports, accountant file, timecards, Employee Register, Tool Settings, schedules, manager report, actuals intake, the editable copy) gets a light grey line on each side of every cell from the heading row down, and each column is made at least as wide as its heading (bold, so a little wider per letter) and its contents (up to 50 characters). Lines a sheet already has (heavier ones) are kept; blank spacer rows get none; columns are never made narrower; hidden columns are left alone.
@@ -37,3 +37,7 @@ None.
 
 ## Tests
 `tests/fc00102_excel_column_lines_and_widths.test.js`.
+
+## As built (2026-11-30)
+- Built as carded. All 14 exports run on this week's real snapshot: zero errors; every Excel recalculates with zero formula errors; payroll and timecard files compared cell by cell with this week's files: same values (only the export time stamp differs). Rendered the accountant file, payroll report, register and timecards: lines and headings read clearly.
+- Tests: 751 of 751 pass.

@@ -781,3 +781,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00101 (2026-11-30)
 
 - **Not the same person:** record field `not_same` (Employee IDs). `samePersonCandidates` skips pairs where either lists the other. `_rerenderAll` also redraws the Employee Register.
+## Added by FC-00102 (2026-11-30)
+
+- **Excel tidy:** `_xlBuffer(wb)` runs `_xlTidyWorkbook` then `writeBuffer`; it is the only `writeBuffer` call. The heading row is the first of rows 1–8 with at least three unmerged text cells (two for a two-column sheet).
