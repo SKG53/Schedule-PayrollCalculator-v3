@@ -778,3 +778,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00100 (2026-11-30)
 
 - **On payroll report:** record field `payroll_rpt` ('Always' or absent). `_collectReportData()` = `_collectExportData()` plus a $0 row (`_notPaid:true`, method text "Not paid this week", rate blank) per active Always record with no row; used only by the combined report's Excel, PDF and preview.
+## Added by FC-00101 (2026-11-30)
+
+- **Not the same person:** record field `not_same` (Employee IDs). `samePersonCandidates` skips pairs where either lists the other. `_rerenderAll` also redraws the Employee Register.

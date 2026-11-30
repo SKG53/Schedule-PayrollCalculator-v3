@@ -1,6 +1,6 @@
 # FC-00101 — "Not the same person" dismisses a same-person suggestion for good
 
-**Date:** 2026-11-30 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-30 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The Employee Register's "Same person at two entities?" box gets a **Not the same person** button next to "Link as one person". Clicking it removes that suggestion and keeps it away (each record remembers the other's Employee ID). Undo brings it back. An Undo now also redraws the Employee Register.
@@ -38,3 +38,7 @@ None.
 
 ## Tests
 `tests/fc00101_not_the_same_person.test.js`.
+
+## As built (2026-11-30)
+- Built as carded. The Undo check found the register did not redraw after any Undo; `_rerenderAll` now calls `renderRegister` (it draws only when the Register tab is open).
+- Tests: 751 of 751 pass.
