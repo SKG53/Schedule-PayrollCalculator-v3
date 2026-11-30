@@ -1,6 +1,6 @@
 # FC-00103 — Deposit + Cash by hours: the first N hours by deposit to the cent, the rest in cash
 
-**Date:** 2026-11-30 · **Slice:** M · **Risk:** Medium · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-30 · **Slice:** M · **Risk:** Medium · **Status:** done · **Affected entities:** All
 
 ## What
 A Deposit + Cash person who is paid hourly can be given **Deposit by hours** (e.g. 40) on the Employee Register. Each week:
@@ -49,3 +49,7 @@ None.
 
 ## Tests
 `tests/fc00103_deposit_by_hours.test.js`.
+
+## As built (2026-11-30)
+- Built as carded. Browser check on this week's real data: one person set to 40 hours shows the deposit with "40 h deposit" on the payroll tab, and the accountant line becomes 40 × rate with the same gross.
+- Tests: 751 of 751 pass.
