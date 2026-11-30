@@ -1,6 +1,6 @@
 # FC-00104 — Executive: its own block on the payroll reports, after an Employees + Management total
 
-**Date:** 2026-11-30 · **Slice:** M · **Risk:** Medium · **Status:** approved · **Affected entities:** All
+**Date:** 2026-11-30 · **Slice:** M · **Risk:** Medium · **Status:** done · **Affected entities:** All
 
 ## What
 Each person's **Role** at an entity is Employee, Management or Executive (it replaces the Management tick; existing ticks stay Management). On the payroll reports (preview, Excel, PDF, the editable copy) each entity now reads:
@@ -47,3 +47,7 @@ None.
 
 ## Tests
 `tests/fc00104_executive_block.test.js`.
+
+## As built (2026-11-30)
+- Built as carded. Checked on this week's real data with three people set to Executive at three entities: every entity total and the grand total identical to before; Excel recalculates with zero errors; the accountant file has the same groups and totals.
+- Tests: 751 of 751 pass.

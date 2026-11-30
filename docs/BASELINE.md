@@ -787,3 +787,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00103 (2026-11-30)
 
 - **Deposit by hours:** record field `dep_hours`. `getSplitMeta` adds `cap` (N × rate) and `capHours` when set and the person is hourly with a rate. `_computeBothBreakdown`, `_withBonuses`, `_fxDeposit`/`_fxCash`/`_fxAddBonus` and `_acctLine` (kind hourly, reg = MIN(hours, N)) use it; `shortWeekInfo` returns null.
+## Added by FC-00104 (2026-11-30)
+
+- **Roles:** `isManagement` is 'Yes' only; `isExecutive` is 'Executive'; `_reportIsMgmt` is either (accountant grouping). `_reportModel` row kind `mgmttotal` ("Employees + Management total") before the EXECUTIVE group unless `spec.mergeExec`.
