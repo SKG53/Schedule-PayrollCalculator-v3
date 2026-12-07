@@ -1,6 +1,6 @@
 # FC-00110 — Payroll report: three grand totals, on every entity's page
 
-**Date:** 2026-12-07 · **Slice:** M · **Risk:** Medium · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-07 · **Slice:** M · **Risk:** Medium · **Status:** done · **Affected entities:** All
 
 ## What
 The combined payroll report (preview, Excel, PDF) shows three grand totals for all the entities in it:
@@ -46,3 +46,6 @@ None.
 
 ## Tests
 `tests/fc00110_three_grand_totals.test.js`.
+
+## As built (2026-12-07)
+- Built as carded. On a real week: every other row identical; the three totals equal the Employees subtotals, + Management, and the existing grand total; Excel recalculates with zero mismatches.

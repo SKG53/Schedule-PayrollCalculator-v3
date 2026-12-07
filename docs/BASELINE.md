@@ -805,3 +805,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00109 (2026-12-07)
 
 - **Exports:** `refreshAllExportCards`; `refreshExportCard` stays for code that uses it.
+## Added by FC-00110 (2026-12-07)
+
+- **Report:** `_reportModel` row kind `grandx` (`gk` emp / mgmt / all) after each entity's rows and before the final `grand`; subtotal rows carry `grp`. The Excel fills their SUMs once every row exists; the PDF and preview show them; the editable copy sums them too.
