@@ -793,3 +793,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00105 (2026-12-07)
 
 - **Look:** `.bonus-panel` is a white card; a global `.mini-btn`; one rule styles `select`/text/number boxes in `.bonus-panel`, `.ns-pay`, `.paydates-bar`, `.fc13-preview-choose`, `.dl-names`, `.dl-line-names`; `.break-detail-row` text boxes use Outfit. No behaviour change.
+## Added by FC-00106 (2026-12-07)
+
+- **Bonuses:** `BONUS_PAY_LABEL.depcheck`; `bonusTotals` adds it to `deposit` and keeps `depcheck`; the register's Bonuses sheet reads "Deposit via Check".

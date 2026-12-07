@@ -1,6 +1,6 @@
 # FC-00106 — A bonus can be paid "Deposit via Check"
 
-**Date:** 2026-12-07 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-07 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 A bonus's **Paid by** list gets a fourth choice: Deposit, **Deposit via Check**, Cash, Contract Check.
@@ -46,3 +46,6 @@ Who writes the check: the accountant (as built) or the owner?
 
 ## Tests
 `tests/fc00106_deposit_via_check.test.js`.
+
+## As built (2026-12-07)
+- Built as carded: for every pay method the pay, deposit and totals equal those of the same Deposit bonus.
