@@ -1,6 +1,6 @@
 # FC-00109 — One "Refresh all" for every export card
 
-**Date:** 2026-12-07 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-07 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The Exports panel gets one **Refresh all** button in its heading. It checks every card again with the tool's current data (ready or not, file names, the export preview), marks every card "checked at" the same time, and gives one summary: "All 10 ready" or "9 ready · 1 not ready: <card> (<first reason>)". The per-card Refresh buttons are removed.
@@ -40,3 +40,6 @@ None.
 
 ## Tests
 `tests/fc00109_refresh_all.test.js`.
+
+## As built (2026-12-07)
+- Built as carded.

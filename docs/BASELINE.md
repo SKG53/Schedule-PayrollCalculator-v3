@@ -802,3 +802,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00108 (2026-12-07)
 
 - **Notes:** `_acctBonusNotes`; `_acctLine` / `_acctZeroLine` join permanent · week · bonus; `setPersonWeekNote` sets the week note on every record of the person; Register columns Permanent Note and This Week's Note.
+## Added by FC-00109 (2026-12-07)
+
+- **Exports:** `refreshAllExportCards`; `refreshExportCard` stays for code that uses it.
