@@ -799,3 +799,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00107 (2026-12-07)
 
 - **TNG IDs:** `previewNextTngId`, `_numberOnAdd` (in `createNewEmployeeFromDialog` and `regAddEmployee`), `giveTngIdNow` / `giveTngIdById` (a Give TNG ID button beside every "TNG pending" and in the Register's TNG ID cell). `assignTngIds` and its checks are unchanged.
+## Added by FC-00108 (2026-12-07)
+
+- **Notes:** `_acctBonusNotes`; `_acctLine` / `_acctZeroLine` join permanent · week · bonus; `setPersonWeekNote` sets the week note on every record of the person; Register columns Permanent Note and This Week's Note.

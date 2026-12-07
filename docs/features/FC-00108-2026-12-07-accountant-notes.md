@@ -1,6 +1,6 @@
 # FC-00108 — Accountant notes: permanent, this week, and bonus notes
 
-**Date:** 2026-12-07 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-07 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 Each person has two accountant notes on the Employee Register tab, and their bonus notes now print too:
@@ -45,3 +45,6 @@ None.
 
 ## Tests
 `tests/fc00108_accountant_notes.test.js`.
+
+## As built (2026-12-07)
+- Built as carded. On a real week the accountant file changed only by a bonus note that now prints; totals unchanged.
