@@ -796,3 +796,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00106 (2026-12-07)
 
 - **Bonuses:** `BONUS_PAY_LABEL.depcheck`; `bonusTotals` adds it to `deposit` and keeps `depcheck`; the register's Bonuses sheet reads "Deposit via Check".
+## Added by FC-00107 (2026-12-07)
+
+- **TNG IDs:** `previewNextTngId`, `_numberOnAdd` (in `createNewEmployeeFromDialog` and `regAddEmployee`), `giveTngIdNow` / `giveTngIdById` (a Give TNG ID button beside every "TNG pending" and in the Register's TNG ID cell). `assignTngIds` and its checks are unchanged.

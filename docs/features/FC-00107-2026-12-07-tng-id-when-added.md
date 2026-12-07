@@ -1,6 +1,6 @@
 # FC-00107 — A new person gets their TNG ID when they are added, not when a file is saved
 
-**Date:** 2026-12-07 · **Slice:** S · **Risk:** Medium · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-07 · **Slice:** S · **Risk:** Medium · **Status:** done · **Affected entities:** All
 
 ## What
 1. **Adding someone numbers them.** The New employee dialog (from a timecard name or Add) shows the TNG ID the person will get ("TNG ID TNG000NN") next to the employee ID, and **Create employee** hands it out at once. The Employee Register's **+ Add employee** does the same and shows the next TNG ID beside its button. The toast says "Created … · EMP_… · TNG000NN".
@@ -43,3 +43,6 @@ None.
 
 ## Tests
 `tests/fc00107_tng_on_add.test.js`.
+
+## As built (2026-12-07)
+- Built as carded. Pay unchanged.
