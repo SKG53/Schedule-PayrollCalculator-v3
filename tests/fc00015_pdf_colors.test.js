@@ -83,7 +83,8 @@ test('test_pdf_export_applies_palette_via_didparse', async () => {
   const grand = at(calls[1], 6, 0);
   assert.deepEqual(grand.fillColor, rgb(RC.grand), 'grand total fill');
   assert.equal(grand.fontStyle, 'bold', 'grand total row is bold');
-  assert.equal(calls[1].options.body[6][0].content, 'GRAND TOTAL — ALL ENTITIES');
+  // FC-00110: the last page ends with the three grand totals: Employees, + Management, then all.
+  assert.deepEqual([6, 7, 8].map(i => calls[1].options.body[i][0].content), ['GRAND TOTAL — EMPLOYEES', 'GRAND TOTAL — EMPLOYEES + MANAGEMENT', 'GRAND TOTAL — ALL ENTITIES']);
 });
 
 test('test_pdf_export_uses_user_selected_fc00014_preset', async () => {

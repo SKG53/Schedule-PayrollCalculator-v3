@@ -83,7 +83,7 @@ test('test_bonuses_saved_in_register_and_snapshot_and_undoable', async () => {
   assert.ok(rows.some(r => r[2] === 'Bram Btest' && r[4] === 'Specialty' && r[6] === 'Deposit'));
   const b = setup();
   assert.equal(b._ingestBonusRows(rows), 2);
-  assert.deepEqual(b.bonusTotals(0, 'Avery Atest'), { total: 50, deposit: 50, cash: 0, contract: 0 });
+  assert.deepEqual(b.bonusTotals(0, 'Avery Atest'), { total: 50, deposit: 50, cash: 0, contract: 0, depcheck: 0 }); // FC-00106: + the Deposit via Check part
   assert.equal(b.bonusTotals(0, 'Bram Btest').deposit, 75);
   const snap = await api.buildSnapshot();
   const c = loadApp(); c.__sandbox.alert = () => {}; c.__sandbox.confirm = () => true;

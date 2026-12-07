@@ -112,10 +112,12 @@ test('test_refresh_rebuilds_the_card_from_current_data', () => {
   assert.ok(api.DOWNLOADS.every(d => d.key !== 'payroll:1'));
 });
 
-test('test_every_card_has_a_refresh_button', () => {
+test('test_one_refresh_all_instead_of_one_per_card', () => {
+  // FC-00109: the per-card Refresh buttons became one Refresh all in the panel heading.
   const api = setup();
   const html = panel(api);
-  api.DOWNLOADS.forEach(d => assert.match(cardOf(html, d.key), new RegExp(`onclick="refreshExportCard\\('${d.key}'\\)"[^>]*>Refresh</button>`), d.key));
+  api.DOWNLOADS.forEach(d => assert.doesNotMatch(cardOf(html, d.key), /refreshExportCard\(/, d.key));
+  assert.equal((html.match(/onclick="refreshAllExportCards\(\)"/g) || []).length, 1);
 });
 
 // ---------- 4. The same rows on every card, lined up ----------

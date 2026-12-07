@@ -30,9 +30,9 @@ test('test_one_row_per_person_with_entity_lines_and_no_ids_on_view', () => {
   const h = html(api);
   assert.equal((h.match(/class="reg-person/g) || []).length, 6, 'one main row per person');
   assert.equal((h.match(/class="reg-sub[ "]/g) || []).length, 6, 'one line per entity record');
-  assert.match(h, /<td class="reg-tng">pending<\/td>/, 'no TNG ID yet: pending');
+  assert.match(h, /<td class="reg-tng">pending<button class="mini-btn tng-give"[^>]*>Give TNG ID<\/button><\/td>/, 'no TNG ID yet: pending, with Give TNG ID (FC-00107)');
   assert.ok(Object.values(api.session.roster.byId).every(r => !r.tng), 'showing the register hands out no TNG IDs');
-  assert.match(h, /<th>Full Name<\/th><th>Display Name<\/th><th>Accountant Name<\/th><th>Type<\/th><th>On accountant file<\/th><th>On payroll report<\/th><th>Rate<\/th><th>Active<\/th><th>Standing Note<\/th><th>Entity<\/th>/);
+  assert.match(h, /<th>Full Name<\/th><th>Display Name<\/th><th>Accountant Name<\/th><th>Type<\/th><th>On accountant file<\/th><th>On payroll report<\/th><th>Rate<\/th><th>Active<\/th><th>Permanent Note<\/th><th>This Week's Note<\/th><th>Entity<\/th>/); // FC-00108
   assert.match(h, /6 people · 6 entity records/);
   assert.match(h, /class="btn btn-green" onclick="exportPayrollSettingsExcel\(false\)"/, 'Excel button like the export cards');
   // Linked: one person, two lines.

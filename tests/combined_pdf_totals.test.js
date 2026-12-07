@@ -72,9 +72,9 @@ test('test_combined_pdf_totals_match_excel_and_preview', async () => {
   pdfBody(api).filter(r => isTotal(r[0].content)).forEach(r => assert.equal(r[0].colSpan, api.COMBINED_COLS.hours, 'label spans Entity–Method'));
 
   const previewTotals = api._fc13PreviewModel().rows
-    .filter(r => r.kind === 'subtotal' || r.kind === 'enttotal' || r.kind === 'grand').map(r => r.cells);
+    .filter(r => r.kind === 'subtotal' || r.kind === 'enttotal' || r.kind === 'grand' || (r.kind === 'grandx' && r.cells[0] === 'GRAND TOTAL — ALL ENTITIES')).map(r => r.cells);
 
-  assert.equal(excelTotals.length, 5, 'two Employees subtotals, two entity totals and the grand total');
+  assert.equal(excelTotals.length, 6, 'two Employees subtotals, two entity totals, the grand total on the first page (FC-00110) and the final grand total');
   assert.deepEqual(pdfTotals, excelTotals, 'PDF total rows must equal the Excel total rows');
   assert.deepEqual(pdfTotals, previewTotals, 'PDF total rows must equal the preview total rows');
   const C = api.COMBINED_COLS;

@@ -157,7 +157,7 @@ test('test_register_tab_section_and_accountant_columns', () => {
   assert.match(html, /<h4>Paid without a schedule<\/h4>/);
   assert.match(html, /class="ns-remind"/);
   assert.match(html, /Same as last week \(\$500\.00\): keep or change/);
-  assert.match(html, /<th>Standing Note<\/th>/);
+  assert.match(html, /<th>Permanent Note<\/th><th>This Week's Note<\/th>/); // FC-00108: the standing note is the permanent note
   assert.match(html, /setPersonField\('[^']+','acct_name',this\.value\)/, 'accountant name edited on the register (FC-00086: per person)');
   assert.match(html, /setPersonField\('[^']+','acct_note',this\.value\)/, 'standing note edited on the register (FC-00086: per person)');
   api.setAcctField(0, 'Avery Atest', 'acct_name', 'A. ATEST', 'register');

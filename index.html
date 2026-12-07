@@ -336,16 +336,28 @@ img.tc-thumb.tc-thumb-small{cursor:default;outline:1px dashed #F59E0B}
 .ocr-run-err{color:var(--red);font-weight:600}
 .bonus-btn{margin-left:4px}
 .bonus-btn.has-bonus{background:#FEF3C7;border-color:#F59E0B;font-weight:600}
-.bonus-panel{border:1px solid #F59E0B;background:#FFFBEB;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:12px}
+.bonus-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:16px 0;font-size:13px} /* FC-00105: a card like the other panels */
+.bonus-head b{font-size:15px;font-weight:700}
 .bonus-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .bonus-hint{color:var(--text3);font-size:11px}
-.bonus-person{padding:6px 0;border-top:1px solid #FDE68A}
+.bonus-person{padding:10px 0;border-top:1px solid var(--grid-line)}
 .bonus-who{font-weight:600;margin-bottom:4px}.bonus-ent{font-weight:400;color:var(--text3)}
-.bonus-table td,.bonus-table th{padding:3px 6px;text-align:left}
+.bonus-table td,.bonus-table th{padding:4px 8px;text-align:left;vertical-align:middle}
+.bonus-table th{font-weight:600;font-size:12px;color:var(--text2)}
 /* FC-00089: people paid without a schedule on the Payroll tab */
 .ns-pay{margin:0 0 12px}.ns-pay .reg-table td{vertical-align:middle}
 .ns-pay .mini-btn{padding:3px 8px;font-size:11px;border-radius:4px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-family:'Outfit',sans-serif}
 .ns-pay .ns-pays{font-family:'IBM Plex Mono',monospace;font-size:11px}
+/* FC-00105: the Payroll tab's boxes, lists and small buttons in the Register tab's look (those styles only applied inside #registerHost) */
+.mini-btn{padding:4px 10px;font-size:12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:'Outfit',sans-serif;line-height:1.3}
+.mini-btn:hover{border-color:var(--text3)}
+.bonus-panel select,.bonus-panel input[type=number],.bonus-panel input[type=text],.ns-pay select,.ns-pay input[type=number],.ns-pay input[type=text],.paydates-bar input[type=date],.fc13-preview-choose select,.dl-names select,.dl-line-names select{border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:5px 10px;font-family:'Outfit',sans-serif;font-size:13px;color:var(--text);outline:none}
+.bonus-panel select,.ns-pay select,.fc13-preview-choose select,.dl-names select,.dl-line-names select{cursor:pointer;padding-right:6px}
+.bonus-panel input[type=number],.ns-pay input[type=number]{font-family:'IBM Plex Mono',monospace;text-align:right;width:110px}
+.bonus-panel input[type=text]{min-width:200px}
+.bonus-panel select:focus,.bonus-panel input:focus,.ns-pay select:focus,.ns-pay input:focus,.paydates-bar input:focus,.fc13-preview-choose select:focus,.dl-names select:focus,.dl-line-names select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,0.15);background:var(--surface)}
+.break-detail-row input[type=text]{font-family:'Outfit',sans-serif}
+.ids-cell .tng-give,.reg-tng .tng-give{display:block;margin-top:3px;padding:2px 8px;font-size:11px}
 .info-chip.ns-chip .hrs{font-size:15px;white-space:nowrap}
 .reg-in{width:100%;min-width:110px;font-size:12px}
 /* FC-00086: the Employee Register tab, in the Payroll tab's look */
@@ -541,6 +553,7 @@ table.review input.box-edited{background:#BFDBFE;border-color:#2563EB;color:#1E3
 .exp-card .exp-btns{display:flex;gap:6px;align-items:center}
 .exp-card .exp-btns .btn{min-width:72px}
 .exp-card .exp-btns .exp-refresh{margin-left:auto;min-width:0}
+.exp-panel .wow-head .exp-refresh-all{margin-left:auto} /* FC-00109 */
 .exp-card .exp-batch{font-size:11px;color:var(--text3)}
 .exp-card .exp-status{font-size:11px}
 .exp-card .dl-ok{font-size:11px;color:var(--green)}
@@ -1345,12 +1358,31 @@ function tngOf(entId,empName){const r=_resolveRecordNoMint(entId,empName);return
 // FC-00094: what the ID cells on Actuals Intake and the Payroll tab show for the person — the TNG
 // ID, "TNG pending" for a person not numbered yet, '' when the name is nobody. Looks only: never
 // numbers anyone (FC-00088) and never creates a record.
+// FC-00107: the TNG ID the next person numbered gets, and numbering at once.
+function previewNextTngId(){return _tngFmt(_tngHighWater()+1);}
+function _numberOnAdd(rec){
+  if(!rec||!rec.id)return'';
+  if(!rec.tng&&!_simulating)assignTngIds([rec]); // the FC-00083/FC-00088 checks run inside
+  return rec.tng||'';
+}
+function giveTngIdForRecord(rec){
+  if(!rec||!rec.id)return'';
+  if(rec.tng)return rec.tng;
+  const next=previewNextTngId();
+  if(typeof confirm==='function'&&!confirm('Give '+rec.canonical_name+' the TNG ID '+next+' now?\n\nA TNG ID is permanent and is never reused. Check the spelling of the name first.'))return'';
+  assignTngIds([rec]);
+  if(rec.tng&&!_simulating){showToast(rec.canonical_name+' · '+rec.tng,'ok');_rerenderAll();if(typeof renderRegister==='function')renderRegister();}
+  return rec.tng||'';
+}
+function giveTngIdNow(entId,empName){return giveTngIdForRecord(_resolveRecordNoMint(entId,empName));}
+function giveTngIdById(id){return giveTngIdForRecord((session.roster.byId||{})[id]);}
 function tngIdText(entId,empName){const r=_resolveRecordNoMint(entId,empName);return r?(r.tng||'TNG pending'):'';}
 // The cell's two lines: the TNG ID over the entity's Employee ID (as the screen showed it before).
 function _idsCellHtml(entId,empName,empIdText){
   const t=tngIdText(entId,empName);
-  const tng=t?`<span class="ids-tng${t==='TNG pending'?' ids-pending':''}" title="${t==='TNG pending'?'Not numbered yet: the TNG ID is handed out when the Employee Register or a snapshot is saved':'TNG ID: the person, the same at every entity'}">${escHtml(t)}</span>`:'';
-  return tng+(empIdText?`<span class="ids-emp" title="Employee ID at this entity">${escHtml(empIdText)}</span>`:'');
+  const tng=t?`<span class="ids-tng${t==='TNG pending'?' ids-pending':''}" title="${t==='TNG pending'?'Not numbered yet: press Give TNG ID, or it is handed out when the Employee Register or a snapshot is saved':'TNG ID: the person, the same at every entity'}">${escHtml(t)}</span>`:'';
+  const give=t==='TNG pending'?`<button class="mini-btn tng-give" onclick="event.stopPropagation();giveTngIdNow(${JSON.stringify(entId).replace(/"/g,'&quot;')},'${escJs(empName)}')" title="Number this person now (FC-00107)">Give TNG ID</button>`:''; // FC-00107
+  return tng+(empIdText?`<span class="ids-emp" title="Employee ID at this entity">${escHtml(empIdText)}</span>`:'')+give;
 }
 // The column heading for those cells.
 const IDS_HEAD='TNG ID<div class="ids-sub">Employee ID</div>';
@@ -2213,7 +2245,9 @@ function _computeBothBreakdown(total,meta){
 // stopped. An older week reprocessed gets only that week's bonuses.
 const BONUS_TYPES=['weekly','monthly','specialty'];
 const BONUS_TYPE_LABEL={weekly:'Weekly',monthly:'Monthly',specialty:'Specialty'};
-const BONUS_PAY_LABEL={deposit:'Deposit',cash:'Cash',contract:'Contract Check'};
+// FC-00106: Deposit via Check is a deposit the accountant pays as a paper check: it counts as Deposit
+// in every figure; the accountant file's note says "paid by check".
+const BONUS_PAY_LABEL={deposit:'Deposit',depcheck:'Deposit via Check',cash:'Cash',contract:'Contract Check'};
 function _runWeekStart(){const wk=_runWeekIsos();return wk?wk.start:'';}
 function _bonusCounts(b,week){
   if(!b||!((b.amount||0)>0))return false;
@@ -2243,8 +2277,10 @@ function stopBonus(entId,empName,id,when){
 function getBonuses(entId,empName){const r=_resolveRecordNoMint(entId,empName);return r&&Array.isArray(r.bonuses)?r.bonuses.map(b=>Object.assign({},b)):[];}
 function bonusesThisRun(entId,empName){const w=_runWeekStart();return getBonuses(entId,empName).filter(b=>_bonusCounts(b,w));}
 function bonusTotals(entId,empName){
-  const t={total:0,deposit:0,cash:0,contract:0};
-  bonusesThisRun(entId,empName).forEach(b=>{const a=roundDeposit(+b.amount||0);t.total=roundDeposit(t.total+a);t[b.pay]=roundDeposit((t[b.pay]||0)+a);});
+  const t={total:0,deposit:0,cash:0,contract:0,depcheck:0};
+  bonusesThisRun(entId,empName).forEach(b=>{const a=roundDeposit(+b.amount||0);t.total=roundDeposit(t.total+a);
+    const k=b.pay==='depcheck'?'deposit':b.pay; // FC-00106: paid through the accountant, so a deposit
+    t[k]=roundDeposit((t[k]||0)+a);if(b.pay==='depcheck')t.depcheck=roundDeposit(t.depcheck+a);});
   return t;
 }
 function _bonusDefaultPay(method){return method==='cash'?'cash':method==='contract'?'contract':'deposit';}
@@ -4374,8 +4410,7 @@ function _expCardHtml(d){
   const edited=fileNameEdited(key),base=exportFileBase(key);
   // A two-line box so the whole name shows; Enter keeps it (no line breaks in a file name).
   const fname=`<div class="exp-fname"><textarea rows="2" spellcheck="false" class="exp-fname-input${edited?' edited':''}" title="File name for this week. The extension stays ${escHtml(exts)}." onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" onchange="setExportFileName('${k}',this.value)" ${d.disabled?'disabled':''}>${escHtml(base)}</textarea><div class="exp-fname-foot"><span class="exp-ext">File name · ${escHtml(exts)}${edited?' · edited for this week':''}</span><button class="btn btn-small exp-reset" onclick="resetExportFileName('${k}')" ${edited?'':'disabled'} title="Back to the standard name: ${escHtml(defaultFileBase(key))}">Reset</button></div></div>`;
-  const btns=Object.keys(d.formats).map(f=>`<button class="btn ${f==='xlsx'?'btn-green':''}" onclick="exportCardNow('${k}','${f}')" ${d.disabled?'disabled':''}>${f==='json'?'Save snapshot':_FMT_LABEL[f]}</button>`).join('')+
-    `<button class="btn exp-refresh" onclick="refreshExportCard('${k}')" title="Check this card again with the tool's current data">Refresh</button>`;
+  const btns=Object.keys(d.formats).map(f=>`<button class="btn ${f==='xlsx'?'btn-green':''}" onclick="exportCardNow('${k}','${f}')" ${d.disabled?'disabled':''}>${f==='json'?'Save snapshot':_FMT_LABEL[f]}</button>`).join(''); // FC-00109: one Refresh all in the panel heading instead of one per card
   const ticks=Object.keys(d.formats).map(f=>`<label class="dl-fmt"><input type="checkbox" ${_dlTick(key,f)?'checked':''} onchange="setDownloadTick('${k}','${f}',this.checked)"> ${_FMT_LABEL[f]}</label>`).join(' ');
   // What the file is, who it is for, when it is ready: one short line each, in that order.
   const desc=`<div class="dl-desc exp-desc"><span class="exp-what">${escHtml(d.what||d.desc||'')}</span>${d.who?`<span class="exp-sep"> · </span><span class="exp-who">${escHtml(d.who)}</span>`:''}${d.when?`<span class="exp-sep"> · </span><span class="exp-when">${escHtml(d.when)}</span>`:''}</div>`;
@@ -4384,7 +4419,7 @@ function _expCardHtml(d){
 }
 function _downloadsHtmlInner(){
   _syncDownloads();
-  let h='<div class="dl-panel exp-panel"><div class="wow-head"><h3>Exports</h3><span class="wow-src">Each card is one file. Download it with its own buttons, or tick "In batch" and use the buttons at the bottom. Payroll files first ask about any row that is not approved. Changed something elsewhere? Press Refresh on the card.</span></div>';
+  let h='<div class="dl-panel exp-panel"><div class="wow-head"><h3>Exports</h3><span class="wow-src">Each card is one file. Download it with its own buttons, or tick "In batch" and use the buttons at the bottom. Payroll files first ask about any row that is not approved. Changed something elsewhere? Press Refresh all.</span><button class="btn exp-refresh-all" onclick="refreshAllExportCards()" title="Check every card again with the tool\'s current data. Downloads always use the current data.">↻ Refresh all</button></div>'; // FC-00109
   h+='<div class="exp-settings">'+_nameControlsHtml();
   h+='<div class="dl-labels">File labels: '+entities.map((e,i)=>`<label>${escHtml(e.name||'Entity '+(i+1))} <input type="text" value="${escHtml(_entityFileLabel(e))}" onchange="setEntityFileLabel(${i},this.value)"></label>`).join(' ')+'</div></div>';
   h+='<div class="exp-cards">';
@@ -4396,6 +4431,16 @@ function _downloadsHtmlInner(){
 // FC-00093: Refresh rebuilds one card from the tool's current data: the list of cards (entities
 // come and go), its file name and its status, and the payroll preview, then draws the panel again.
 // It changes no data.
+// FC-00109: Refresh all — every card checked again at once, one summary. Changes no data.
+function refreshAllExportCards(){
+  _syncDownloads();
+  const t=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  const res=DOWNLOADS.filter(d=>!d.disabled).map(d=>{const st=downloadStatus(d.key);_dlChecked[d.key]=t;return{key:d.key,label:d.label,ok:!!st.ok,reasons:(st.reasons||[]).slice()};});
+  const bad=res.filter(r=>!r.ok);
+  const message=bad.length?`${res.length-bad.length} ready · ${bad.length} not ready: `+bad.map(r=>r.label+(r.reasons[0]?' ('+r.reasons[0]+')':'')).join('; '):`All ${res.length} ready`;
+  if(!_simulating){renderFc00013PreviewPanel();renderDownloadsPanel();showToast(message,bad.length?'err':'ok');}
+  return{ok:!bad.length,ready:res.length-bad.length,notReady:bad,message};
+}
 function refreshExportCard(key){
   _syncDownloads();
   const d=DOWNLOADS.find(x=>x.key===key);
@@ -6003,7 +6048,7 @@ function _acctPreviewModel(){
   if(!data.length)return null;
   const spec=_acctSpec(),n=spec.headers.length,fill=v=>new Array(n).fill(v);
   const css=a=>'#'+(a||'FFFFFFFF').slice(2),RC=REPORT_COLORS,tdAuto='Auto-calculated';
-  const tdName='Accountant Name, Employment Type, Standing Note and On accountant file are set on the Employee Register';
+  const tdName='Accountant Name, Employment Type, Permanent Note, This Week\'s Note and On accountant file are set on the Employee Register';
   const rows=[{kind:'title',entityId:null,cells:[_acctTitle()],bgs:[''],tips:['Edit date range in the schedule for that entity']}];
   rows.push({kind:'note',entityId:null,cells:[spec.datesLine],bgs:[''],tips:['Set on the Accountant file card (Exports)']});
   rows.push({kind:'hdr',entityId:null,cells:spec.headers.slice(),bgs:fill('#FFFFFF'),tips:fill(tdAuto)});
@@ -6080,7 +6125,8 @@ function _fc13PreviewModelInner(){
       const cells=x.cells.slice();
       (spec.totals||[]).forEach(t=>{cells[t.col]=_totalCellText(t,x.vals[t.col]||0);});
       const f=x.kind==='subtotal'?[RC.sub,RC.cashSub]:(x.kind==='enttotal'||x.kind==='mgmttotal')?[RC.tot,RC.cashTot]:[RC.grand,RC.cashTot];
-      rows.push({kind:x.kind,entityId:x.entityId,cells,bgs:cells.map((_,ci)=>argbToCss(ci===cashI?f[1]:f[0])),fgs:x.kind==='grand'?cells.map((_,ci)=>ci===cashI?'#111111':'#FFFFFF'):null,tips:fill(tdAuto)});
+      if(x.kind==='grandx'&&x.lead)rows.push({kind:'blank',entityId:null,cells:[''],bgs:[''],tips:[tdAuto]}); // FC-00110
+      rows.push({kind:x.kind,entityId:x.entityId,cells,bgs:cells.map((_,ci)=>argbToCss(ci===cashI?f[1]:f[0])),fgs:(x.kind==='grand'||x.kind==='grandx')?cells.map((_,ci)=>ci===cashI?'#111111':'#FFFFFF'):null,tips:fill(tdAuto)});
     }
   });
   const boldCols=['employee','total','cash'].filter(k=>C[k]!=null).map(k=>C[k]);
@@ -6272,6 +6318,7 @@ async function _fc24ExportScratchExcel(){
   // FC-00033: data rows keep the values typed into the copy; subtotal and grand rows become
   // SUM formulas over the rows they close, so further edits in Excel still add up.
   let blockStart=0,blockEnd=0;const subNums=[],execNums=[];let grandNum=0,execGrandNum=0;let entSubs=[];const entNums=[]; // FC-00080
+  const grpE=[],grpM=[],pendGx=[]; // FC-00110: the grand totals on every page
   const hdrCells=hdr?hdr.cells:m.headers;
   m.rows.forEach(row=>{
     if(row.kind==='title'){
@@ -6306,7 +6353,7 @@ async function _fc24ExportScratchExcel(){
       const r=ws.addRow(vals.map(_cellValue));
       const isSub=row.kind==='subtotal'||row.kind==='execSub';
       if(row.kind==='data'){if(!blockStart)blockStart=r.number;blockEnd=r.number;}
-      else if(isSub||row.kind==='enttotal'||row.kind==='mgmttotal'||row.kind==='grand'||row.kind==='execGrand'||row.kind==='allGrand'){
+      else if(isSub||row.kind==='enttotal'||row.kind==='mgmttotal'||row.kind==='grand'||row.kind==='grandx'||row.kind==='execGrand'||row.kind==='allGrand'){
         vals.forEach((v,ci)=>{
           if(!_isNumCell(v))return;
           const L=_xlCol(ci);
@@ -6325,8 +6372,10 @@ async function _fc24ExportScratchExcel(){
         if(row.kind==='execSub'){execNums.push(r.number);blockStart=0;blockEnd=0;}
         if(row.kind==='grand')grandNum=r.number;
         if(row.kind==='execGrand')execGrandNum=r.number;
+        if(row.kind==='subtotal'){const lab=row.cells.find(c=>/subtotal$/.test(String(c)))||'';if(/^Employees /.test(lab))grpE.push(r.number);else if(/^Management /.test(lab))grpM.push(r.number);}
+        if(row.kind==='grandx')pendGx.push({r,vals,lab:row.cells.find(c=>/^GRAND TOTAL/.test(String(c)))||''});
       }
-      const bold=row.kind!=='data',grand=row.kind==='grand'||row.kind==='execGrand'||row.kind==='allGrand';
+      const bold=row.kind!=='data',grand=row.kind==='grand'||row.kind==='grandx'||row.kind==='execGrand'||row.kind==='allGrand';
       r.eachCell((cell,ci)=>{
         const fg=_fc24CssToArgb(row.fgs&&row.fgs[ci-1]);
         cell.font=Object.assign({name:'Arial',bold:bold||!!(m.boldCols&&m.boldCols.indexOf(ci-1)>=0),size:grand?11:10},fg?{color:{argb:fg}}:{});
@@ -6336,6 +6385,11 @@ async function _fc24ExportScratchExcel(){
         paint(cell,row,ci);
       });
     }
+  });
+  // FC-00110: each page's grand totals sum the rows they stand for, wherever they are.
+  pendGx.forEach(({r,vals,lab})=>{
+    const refs=/EMPLOYEES \+ MANAGEMENT$/.test(lab)?grpE.concat(grpM):/EMPLOYEES$/.test(lab)?grpE:entNums;
+    vals.forEach((v,ci)=>{if(!_isNumCell(v)||!refs.length)return;if(hdrCells[ci]==='H:MM'&&hdrCells.indexOf('Hours')>=0)return;const L=_xlCol(ci);r.getCell(ci+1).value={formula:'SUM('+refs.map(k=>L+k).join(',')+')',result:v.v};});
   });
   hdrCells.forEach((h,i)=>{ws.getColumn(i+1).width=_combinedWidthOf(h,false)});
   const fname=_exportFilenameBase('combined')+'_Edited_Copy.xlsx';
@@ -6905,7 +6959,7 @@ function renderPayrollCalc(rows,hasActuals,ent,noSchedule){
       <button class="${method==='cash'?'selected':''}" onclick="setPayMethodForRow(${i},'cash')" title="Cash only — rounds to whole dollar">Cash</button>
       <button class="${method==='both'?'selected':''}" onclick="setPayMethodForRow(${i},'both')" title="Split — type deposit, cash auto-calcs. Whole-dollar deposit keeps whole; cash rounds to nearest dollar.">Deposit + Cash</button>
       <button class="${method==='contract'?'selected':''}" onclick="setPayMethodForRow(${i},'contract')" title="Contract Check — non-cash payment, rounds to 2 decimals like Deposit">Contract Check</button>
-      ${(()=>{const bt=bonusTotals(ent.id,keyName).total;return`<button class="bonus-btn${bt>0?' has-bonus':''}" onclick="openBonusEditor(${ent.id},'${escJs(keyName)}')" title="Bonuses this run: weekly, monthly or specialty, each paid by deposit, cash or contract check">${bt>0?'Bonus '+_fmtUsd(bt):'+ Bonus'}</button>`;})()}
+      ${(()=>{const bt=bonusTotals(ent.id,keyName).total;return`<button class="bonus-btn${bt>0?' has-bonus':''}" onclick="openBonusEditor(${ent.id},'${escJs(keyName)}')" title="Bonuses this run: weekly, monthly or specialty, each paid by deposit, deposit via check, cash or contract check">${bt>0?'Bonus '+_fmtUsd(bt):'+ Bonus'}</button>`;})()}
 
     </div></td>`;
 
@@ -8977,7 +9031,7 @@ function _newEmpHtml(){
 function _newEmpPreviewHtml(){
   const d=_newEmp;if(!d)return'';
   const full=newEmployeeFullName(d.entIdx,d.first,d.last);
-  let h=`Saved as: <b>${escHtml(full||'—')}</b> · ID <b class="mono">${escHtml(previewNextEmployeeId(d.entIdx,full))}</b>`;
+  let h=`Saved as: <b>${escHtml(full||'—')}</b> · ID <b class="mono">${escHtml(previewNextEmployeeId(d.entIdx,full))}</b> · TNG ID <b class="mono">${escHtml(previewNextTngId())}</b>`; // FC-00107: handed out on Create
   if(d.spelling&&_aliasNorm(d.spelling)!==_aliasNorm(full))h+=`<div style="font-size:11px;color:var(--text3)">The card spelling “${escHtml(d.spelling)}” is kept as an alternate spelling.</div>`;
   if(d.error)h+=`<div style="color:var(--red);font-size:12px;margin-top:4px">${escHtml(d.error)}</div>`;
   return h;
@@ -9005,7 +9059,8 @@ function createNewEmployeeFromDialog(){
   const rec=addNewEmployee(d.entIdx,full,d.group?d.spelling:null,{rate:rateN,method:d.method||null,spelling:d.spelling,rowId:d.rowId});
   if(!rec)return null;
   _newEmp=null;_renderNewEmp(false);
-  showToast('Created '+rec.canonical_name+' · '+rec.id,'ok');
+  const tng=_numberOnAdd(rec); // FC-00107
+  showToast('Created '+rec.canonical_name+' · '+rec.id+(tng?' · '+tng:''),'ok');
   return rec;
 }
 // FC-00047: an archived person found on a card is made active again by the owner's click, and the
@@ -12039,6 +12094,30 @@ function setAcctWeekNote(entId,empName,val){
   if(ok&&!_simulating)renderDownloadsPanel();
   return ok;
 }
+// FC-00108: the notes of this run's bonuses paid through the accountant (Deposit, Deposit via Check).
+function _acctBonusNotes(entId,empName){
+  return bonusesThisRun(entId,empName).filter(b=>b.pay==='deposit'||b.pay==='depcheck').map(b=>{
+    const n=String(b.note||'').replace(/\s+/g,' ').trim();
+    return b.pay==='depcheck'?(n?n+' (paid by check)':'Bonus paid by check'):n; // FC-00106
+  }).filter(Boolean);
+}
+// FC-00108: This week's note for a person, set on every entity record of that person (like the
+// permanent note). Kept with the run (Undo, History, the snapshot), never in the Employee Register.
+function setPersonWeekNote(id,val){
+  const rec=_regRec(id);if(!rec)return false;
+  const recs=_personRecords(rec),v=String(val==null?'':val).replace(/\s+/g,' ').trim();
+  const todo=recs.filter(r=>getAcctWeekNote(r.entity,r.canonical_name)!==v);
+  if(!todo.length||!_runWeekIsos())return false;
+  _withCheckpoint('This week\'s note · '+rec.canonical_name,()=>todo.forEach(r=>setAcctWeekNote(r.entity,r.canonical_name,v)));
+  _nsAfter();
+  return true;
+}
+function personWeekNote(id){const rec=_regRec(id);if(!rec)return'';const r=_personRecords(rec).find(o=>getAcctWeekNote(o.entity,o.canonical_name));return r?getAcctWeekNote(r.entity,r.canonical_name):'';}
+function _regWeekNoteHtml(p){
+  const id=escJs(p.id);
+  if(!_runWeekIsos())return'<input type="text" class="reg-txt reg-note-in" disabled placeholder="load this week\'s schedules" title="This week\'s note belongs to the pay week: load this week\'s schedules first">';
+  return`<input type="text" class="reg-txt reg-note-in reg-week-note" value="${escHtml(personWeekNote(p.id))}" placeholder="this week only" title="This week's note: prints on this run's accountant file only" onchange="setPersonWeekNote('${id}',this.value)">`;
+}
 // One person's line on the accountant file (null: not paid by deposit this week).
 function _acctLine(r){
   const b=r._breakdown,m=b.method,dep=payParts(b).deposit;
@@ -12056,7 +12135,7 @@ function _acctLine(r){
   const pay=hourly?roundDeposit((reg+1.5*ot)*rate):salary;
   const gross=Math.round((pay+bonus)*100)/100;
   const type=rec?_normAcctType(rec.acct_type):'';
-  const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].filter(Boolean).join(' · ');
+  const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].concat(_acctBonusNotes(r._entityId,r._empName)).filter(Boolean).join(' · '); // FC-00108: permanent · this week · bonus
   return{name:(rec&&rec.acct_name)||_savedNameFor(r._entityId,r._empName),type,reg,ot,rate,salary,bonus,gross,deposit:dep,note,hourly,
     noRate:hourly&&!(rate>0),kind:hourly?'hourly':(m==='both'?'split':'salary'),rounding:r.rounding};
 }
@@ -12064,7 +12143,7 @@ function _acctLine(r){
 function _acctZeroLine(r){
   const rec=_acctRec(r._entityId,r._empName);
   const type=rec?_normAcctType(rec.acct_type):'';
-  const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].filter(Boolean).join(' · ');
+  const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].concat(_acctBonusNotes(r._entityId,r._empName)).filter(Boolean).join(' · '); // FC-00108: permanent · this week · bonus
   return{name:(rec&&rec.acct_name)||_savedNameFor(r._entityId,r._empName),type,reg:0,ot:0,rate:0,salary:0,bonus:0,gross:0,deposit:0,note,hourly:false,
     noRate:false,kind:'zero',zero:true,rounding:0};
 }
@@ -12301,6 +12380,7 @@ function _reportModel(spec,data,opts){
   const addTo=(a,b)=>{totals.forEach(t=>{if(t.hmmOf==null)a[t.col]=Math.round((a[t.col]+(b[t.col]||0))*100)/100;});totals.forEach(t=>{if(t.hmmOf!=null)a[t.col]=a[t.hmmOf]||0;});return a;};
   const label=txt=>{const c=new Array(n).fill('');c[LC]=txt;return c;};
   const rows=[],grand=zero();let block=0;
+  const gSub={EMPLOYEES:zero(),MANAGEMENT:zero(),EXECUTIVE:zero()},pageEnds=[]; // FC-00110
   data.forEach(({entityName,entityId,rows:entRows})=>{
     const list=_filterRowsForKind(entRows,'combined').slice().sort(_reportSortFn);
     if(!list.length)return;
@@ -12322,14 +12402,25 @@ function _reportModel(spec,data,opts){
       rows.push(Object.assign({kind:'group',text:g},base));
       gr.forEach(r=>rows.push(Object.assign({kind:'data',src:r,cells:spec.rowFn(r)},base)));
       const v=_sectionTotals(spec,gr);
-      rows.push(Object.assign({kind:'subtotal',cells:label(sub),vals:v},base));
-      addTo(entVals,v);
+      rows.push(Object.assign({kind:'subtotal',grp:g,cells:label(sub),vals:v},base));
+      addTo(entVals,v);addTo(gSub[g],v); // FC-00110
     });
     rows.push(Object.assign({kind:'enttotal',cells:label(NAME+' TOTAL'),vals:entVals},base));
     addTo(grand,entVals);
     const lo=(opts&&opts.noNotes)?'':_leftOutNoteText(ent);
     if(lo)rows.push(Object.assign({kind:'note',text:lo},base));
+    pageEnds.push(rows.length);
   });
+  // FC-00110: the payroll report (not the accountant file) shows three grand totals, for all the
+  // entities: Employees, Employees + Management, and everyone (with Executive). They close every
+  // entity's page, under its own total; the last page ends with them as before.
+  if(block>1&&!spec.mergeExec){
+    const gEmp=addTo(zero(),gSub.EMPLOYEES),gMgr=addTo(addTo(zero(),gSub.EMPLOYEES),gSub.MANAGEMENT);
+    const set=withAll=>[['emp','GRAND TOTAL — EMPLOYEES',gEmp],['mgmt','GRAND TOTAL — EMPLOYEES + MANAGEMENT',gMgr]].concat(withAll?[['all','GRAND TOTAL — ALL ENTITIES',grand]]:[])
+      .map(([gk,txt,v],i)=>({kind:'grandx',gk,lead:i===0,entityId:null,pal:null,block,cells:label(txt),vals:v}));
+    for(let i=pageEnds.length-2;i>=0;i--)rows.splice(pageEnds[i],0,...set(true));
+    rows.push(...set(false));
+  }
   if(block>1)rows.push({kind:'grand',entityId:null,pal:null,block,cells:label('GRAND TOTAL — ALL ENTITIES'),vals:grand});
   return{rows,blocks:block};
 }
@@ -12351,6 +12442,7 @@ function _writeReportXl(ws,spec,data,title){
   hdr.height=18;
   const m=_reportModel(spec,data,{noNotes:!!spec.noNotes});
   let first=0,last=0,subNums=[],entNums=[],lastRow=hdr;
+  const grpNums={EMPLOYEES:[],MANAGEMENT:[]},pendGrand=[];let prevKind=''; // FC-00110
   const full=(text,o)=>{
     const r=ws.addRow([text]);
     for(let ci=1;ci<=n;ci++){const c=r.getCell(ci);c.fill=F(o.fill);if(o.border)c.border=o.border;}
@@ -12405,6 +12497,7 @@ function _writeReportXl(ws,spec,data,title){
       const a=first,b=last;
       lastRow=totalsRow(x,[RC.sub,RC.cashSub],L=>'SUM('+L+a+':'+L+b+')',{});
       subNums.push(lastRow.number);
+      if(grpNums[x.grp])grpNums[x.grp].push(lastRow.number); // FC-00110
     }else if(x.kind==='mgmttotal'){ // FC-00104: SUMs the Employees and Management subtotals
       const subs=subNums.slice();
       lastRow=totalsRow(x,[RC.tot,RC.cashTot],L=>'SUM('+subs.map(k=>L+k).join(',')+')',{border:{top:heavy,bottom:heavy}});
@@ -12413,12 +12506,27 @@ function _writeReportXl(ws,spec,data,title){
       lastRow=totalsRow(x,[RC.tot,RC.cashTot],L=>'SUM('+subs.map(k=>L+k).join(',')+')',{size:11,border:{top:heavy,bottom:heavy}});
       lastRow.height=18;
       entNums.push(lastRow.number);
+    }else if(x.kind==='grandx'){ // FC-00110: formulas filled in once every entity's rows exist
+      if(x.lead)ws.addRow([]);
+      lastRow=totalsRow(x,[RC.grand,RC.cashTot],()=>'0',{size:11,color:RC.white,border:{top:heavy,bottom:heavy}});
+      lastRow.height=20;
+      pendGrand.push({r:lastRow,x});
     }else if(x.kind==='grand'){
       const ents=entNums.slice();
-      ws.addRow([]);
+      if(prevKind!=='grandx')ws.addRow([]);
       lastRow=totalsRow(x,[RC.grand,RC.cashTot],L=>'SUM('+ents.map(k=>L+k).join(',')+')',{size:11,color:RC.white,border:{top:heavy,bottom:heavy}});
       lastRow.height=20;
     }
+    prevKind=x.kind;
+  });
+  // FC-00110: each grand total sums the rows it stands for, on whatever page they are.
+  pendGrand.forEach(({r,x})=>{
+    const refs=x.gk==='emp'?grpNums.EMPLOYEES:x.gk==='mgmt'?grpNums.EMPLOYEES.concat(grpNums.MANAGEMENT):entNums;
+    totals.forEach(t=>{
+      if(t.hmmOf!=null)return;
+      const L=_xlCol(t.col),cell=r.getCell(t.col+1),res=cell.value&&cell.value.result;
+      cell.value={formula:refs.length?'SUM('+refs.map(k=>L+k).join(',')+')':'0',result:res};
+    });
   });
   (spec.xlWidths||COMBINED_XL_WIDTHS).forEach((w,i)=>{ws.getColumn(i+1).width=w;});
   (spec.hidden||[]).forEach(i=>{ws.getColumn(i+1).hidden=true;}); // FC-00077: formula inputs left off the report
@@ -12457,7 +12565,7 @@ function _writeReportPdf(doc,spec,data,startY){
     return _spanTotalLabel(row,totals,LC);
   };
   const m=_reportModel(spec,data,{noNotes:!!spec.noNotes});
-  const pages=[];let cur=null;
+  const pages=[];let cur=null,prevK='';
   m.rows.forEach(x=>{
     if(x.kind==='band'){cur=[];pages.push(cur);}
     if(!cur){cur=[];pages.push(cur);}
@@ -12468,7 +12576,9 @@ function _writeReportPdf(doc,spec,data,startY){
     else if(x.kind==='subtotal')cur.push(totRow(x,[RC.sub,RC.cashSub],{}));
     else if(x.kind==='mgmttotal')cur.push(totRow(x,[RC.tot,RC.cashTot],{lineColor:dark,lineWidth:{top:1.2,bottom:1.2}})); // FC-00104
     else if(x.kind==='enttotal')cur.push(totRow(x,[RC.tot,RC.cashTot],{fontSize:FS+0.5,lineColor:dark,lineWidth:{top:1.2,bottom:1.2}}));
-    else if(x.kind==='grand'){cur.push([{content:'',colSpan:n,styles:{fillColor:white,minCellHeight:8,cellPadding:0}}]);cur.push(totRow(x,[RC.grand,RC.cashTot],{fontSize:FS+0.5,textColor:white,lineWidth:0}));}
+    else if(x.kind==='grandx'){if(x.lead)cur.push([{content:'',colSpan:n,styles:{fillColor:white,minCellHeight:8,cellPadding:0}}]);cur.push(totRow(x,[RC.grand,RC.cashTot],{fontSize:FS+0.5,textColor:white,lineWidth:0}));} // FC-00110
+    else if(x.kind==='grand'){if(prevK!=='grandx')cur.push([{content:'',colSpan:n,styles:{fillColor:white,minCellHeight:8,cellPadding:0}}]);cur.push(totRow(x,[RC.grand,RC.cashTot],{fontSize:FS+0.5,textColor:white,lineWidth:0}));}
+    prevK=x.kind;
   });
   pages.forEach((body,pi)=>{
     if(pi>0)doc.addPage();
@@ -13939,7 +14049,7 @@ function _ingestBonusRows(rows){
     const rec=(g(r,'employee id')&&session.roster.byId[g(r,'employee id')])||_resolveRecordNoMint(ent.id,g(r,'employee'));if(!rec)return;
     const type=(BONUS_TYPES.find(t=>t===g(r,'bonus type').toLowerCase())||'specialty');
     const payTxt=g(r,'paid by').toLowerCase();
-    const pay=payTxt.startsWith('cash')?'cash':payTxt.startsWith('contract')?'contract':'deposit';
+    const pay=payTxt.startsWith('cash')?'cash':payTxt.startsWith('contract')?'contract':/^deposit\s+via\s+check/.test(payTxt)?'depcheck':'deposit'; // FC-00106
     const list=per.get(rec)||[];
     list.push({type,amount:g(r,'amount'),pay,recurring:/^(y|yes|true|1)$/i.test(g(r,'recurring')),note:g(r,'note'),week:_isoOfCell(g(r,'week')),endWeek:_isoOfCell(g(r,'end week'))});
     per.set(rec,list);
@@ -14209,7 +14319,7 @@ const REG_METHODS=['cash','deposit','both','contract'];
 const REG_PAY=[['hourly','Hourly'],['flat','Flat'],['semi','Semi-monthly']];
 // Person fields: one value per person, kept on every entity record of the person.
 const PERSON_FIELDS=['full_name','display_name','acct_name','acct_type','acct_note','acct_file','payroll_rpt'];
-const _PERSON_FIELD_LABEL={full_name:'Full Name',display_name:'Display Name',acct_name:'Accountant Name',acct_type:'Employment type',acct_note:'Standing note',acct_file:'On accountant file',payroll_rpt:'On payroll report'};
+const _PERSON_FIELD_LABEL={full_name:'Full Name',display_name:'Display Name',acct_name:'Accountant Name',acct_type:'Employment type',acct_note:'Permanent note',acct_file:'On accountant file',payroll_rpt:'On payroll report'};
 function _regRec(id){return(session.roster.byId||{})[id]||null;}
 function _regEntName(id){return(entities.find(e=>e.id===id)||{}).name||'';}
 // The register as people: records grouped by TNG ID; a record with no TNG ID is its own person.
@@ -14370,20 +14480,21 @@ function regAddEmployee(entIdx,first,last,opts){
   const ent=entities[entIdx];if(!ent||!ent.name){showToast('Pick an entity','err');return null;}
   const method=REG_METHODS.includes(opts.method)?opts.method:'deposit';
   const pay=REG_PAY.some(p=>p[0]===opts.pay)?opts.pay:'hourly';
-  if(pay!=='hourly')return addNoSchedPerson(entIdx,first,last,{amount:opts.amount,method,deposit:opts.deposit,mgmt:!!opts.mgmt,semi:pay==='semi'});
+  if(pay!=='hourly'){const r0=addNoSchedPerson(entIdx,first,last,{amount:opts.amount,method,deposit:opts.deposit,mgmt:!!opts.mgmt,semi:pay==='semi'});_numberOnAdd(r0);return r0;} // FC-00107
   const nm=newEmployeeFullName(entIdx,first,last);if(!nm){showToast('Type a first name','err');return null;}
   if(_resolveRecordNoMint(ent.id,nm)){alert(nm+' is already in the register at '+ent.name+'.');return null;}
   const rawRate=String(opts.amount==null?'':opts.amount).trim(),rate=_nsMoney(rawRate);
   if(rawRate!==''&&!(rate>0)){showToast('The rate must be a number above 0','err');return null;}
   const dep=method==='both'?_nsMoney(opts.deposit):null;
   const rec=addNewEmployee(entIdx,nm,null,{rate:rate>0?rate:null,method:method==='deposit'?'':method,deposit:dep,mgmt:!!opts.mgmt});
+  _numberOnAdd(rec); // FC-00107
   _nsAfter();
   return rec;
 }
 function _regAddFromForm(){
   const v=id=>{const el=document.getElementById(id);return el?(el.type==='checkbox'?el.checked:el.value):'';};
   const rec=regAddEmployee(parseInt(v('regAddEnt'),10),v('regAddFirst'),v('regAddLast'),{method:v('regAddMethod'),pay:v('regAddPay'),amount:v('regAddAmt'),deposit:v('regAddDep'),mgmt:v('regAddMgmt')});
-  if(rec)showToast('Added '+rec.canonical_name+' to the register','ok');
+  if(rec)showToast('Added '+rec.canonical_name+' to the register'+(rec.tng?' · '+rec.tng:''),'ok'); // FC-00107
   return rec;
 }
 // The register's "Paid without a schedule" view: the register filtered to people paid a Flat or
@@ -14416,7 +14527,7 @@ function _noSchedSectionHtml(){
 }
 function _regAddHtml(){
   const ents=entities.map((e,i)=>({e,i})).filter(x=>x.e.name);
-  return`<div class="reg-add"><b>+ Add employee</b> <select class="reg-sel" id="regAddEnt">${ents.map(x=>`<option value="${x.i}">${escHtml(x.e.name)}</option>`).join('')}</select> <input class="reg-txt" id="regAddFirst" placeholder="First name"> <input class="reg-txt" id="regAddLast" placeholder="Last name"> <select class="reg-sel" id="regAddMethod">${REG_METHODS.map(v=>`<option value="${v}"${v==='deposit'?' selected':''}>${escHtml(_WOW_METHOD[v])}</option>`).join('')}</select> <select class="reg-sel" id="regAddPay">${REG_PAY.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select> <input class="reg-num" id="regAddAmt" type="number" min="0" step="0.01" placeholder="Rate / amount"> <input class="reg-num" id="regAddDep" type="number" min="0" step="0.01" placeholder="Deposit part" title="Deposit part, for Deposit + Cash"> <label class="reg-chk"><input type="checkbox" id="regAddMgmt"> Mgmt</label> <button class="btn btn-primary btn-small" onclick="_regAddFromForm()">Add</button></div>`;
+  return`<div class="reg-add"><b>+ Add employee</b> <select class="reg-sel" id="regAddEnt">${ents.map(x=>`<option value="${x.i}">${escHtml(x.e.name)}</option>`).join('')}</select> <input class="reg-txt" id="regAddFirst" placeholder="First name"> <input class="reg-txt" id="regAddLast" placeholder="Last name"> <select class="reg-sel" id="regAddMethod">${REG_METHODS.map(v=>`<option value="${v}"${v==='deposit'?' selected':''}>${escHtml(_WOW_METHOD[v])}</option>`).join('')}</select> <select class="reg-sel" id="regAddPay">${REG_PAY.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select> <input class="reg-num" id="regAddAmt" type="number" min="0" step="0.01" placeholder="Rate / amount"> <input class="reg-num" id="regAddDep" type="number" min="0" step="0.01" placeholder="Deposit part" title="Deposit part, for Deposit + Cash"> <label class="reg-chk"><input type="checkbox" id="regAddMgmt"> Mgmt</label> <button class="btn btn-primary btn-small" onclick="_regAddFromForm()">Add</button> <span class="reg-muted reg-next-tng" title="Handed out when you add the person (FC-00107)">Next TNG ID: ${escHtml(previewNextTngId())}</span></div>`;
 }
 function _regEntityPicker(p,ents){
   const on=new Set(p.entityIds),id=escJs(p.id);
@@ -14452,7 +14563,7 @@ function renderRegister(){
   const body=people.map(p=>{
     const id=escJs(p.id),ph=escHtml(p.name);
     const main=`<tr class="reg-person${p.active?'':' reg-inactive'}" data-person="${escHtml(p.key)}">
-      <td class="reg-tng">${escHtml(p.tng||'pending')}</td>
+      <td class="reg-tng">${escHtml(p.tng||'pending')}${p.tng?'':`<button class="mini-btn tng-give" onclick="giveTngIdById('${id}')" title="Number this person now (FC-00107)">Give TNG ID</button>`}</td>
       <td><input type="text" class="reg-txt reg-name-in" value="${escHtml(p.fullName)}" placeholder="${ph}" title="Full Name (blank: ${ph})" onchange="setPersonField('${id}','full_name',this.value)"></td>
       <td><input type="text" class="reg-txt" value="${escHtml(p.displayName)}" placeholder="${ph}" title="Display Name: the name shown for this person (blank: ${ph})" onchange="setPersonField('${id}','display_name',this.value)"></td>
       <td>${p.showAcct?`<input type="text" class="reg-txt" value="${escHtml(p.acctName)}" placeholder="${ph}" title="The name on the accountant file (blank: ${ph})" onchange="setPersonField('${id}','acct_name',this.value)">`:'<span class="reg-muted" title="Only for Deposit or Deposit + Cash">—</span>'}</td>
@@ -14461,7 +14572,8 @@ function renderRegister(){
       <td>${_regPayrollRptSel(p)}</td>
       <td>${p.hourly?`<input type="number" class="reg-num" min="0" step="0.01" value="${p.rate==null?'':p.rate}" placeholder="rate" title="One hourly rate for this person at every entity" onchange="regSetRate('${id}',this.value)">`:'<span class="reg-muted" title="Paid a flat amount">—</span>'}</td>
       <td><select class="reg-sel" onchange="setPersonActive('${id}',this.value==='yes')"><option value="yes"${p.active?' selected':''}>Yes</option><option value="no"${p.active?'':' selected'}>No</option></select></td>
-      <td><input type="text" class="reg-txt reg-note-in" value="${escHtml(p.note)}" title="Standing note: prints on the accountant file every week" onchange="setPersonField('${id}','acct_note',this.value)"></td>
+      <td><input type="text" class="reg-txt reg-note-in" value="${escHtml(p.note)}" title="Permanent note: prints on the accountant file every week" onchange="setPersonField('${id}','acct_note',this.value)"></td>
+      <td>${_regWeekNoteHtml(p)}</td>
       <td>${_regEntityPicker(p,ents)}</td></tr>`;
     return main+p.recs.map(r=>_regSubRowHtml(r,ents,p.recs.length>1&&!!p.tng,p.name)).join('');
   }).join('');
@@ -14480,7 +14592,7 @@ function renderRegister(){
       <select class="reg-sel" onchange="setRegisterFilter('status',this.value)">${[['active','Active'],['inactive','Inactive'],['all','Active and inactive']].map(([v,l])=>`<option value="${v}"${_regFilter.status===v?' selected':''}>${l}</option>`).join('')}</select>
       <span class="reg-muted">${people.length} shown</span>
     </div>${candHtml}${_rateConflictHtml()}${_nsReminderHtml(false)}
-    <div class="reg-scroll"><table class="reg-table"><thead><tr><th>TNG ID</th><th>Full Name</th><th>Display Name</th><th>Accountant Name</th><th>Type</th><th>On accountant file</th><th>On payroll report</th><th>Rate</th><th>Active</th><th>Standing Note</th><th>Entity</th></tr></thead><tbody>${body||'<tr><td colspan="11" class="reg-empty">Nobody yet: load the Employee Register (settings file) or a schedule.</td></tr>'}</tbody></table></div>
+    <div class="reg-scroll"><table class="reg-table"><thead><tr><th>TNG ID</th><th>Full Name</th><th>Display Name</th><th>Accountant Name</th><th>Type</th><th>On accountant file</th><th>On payroll report</th><th>Rate</th><th>Active</th><th>Permanent Note</th><th>This Week's Note</th><th>Entity</th></tr></thead><tbody>${body||'<tr><td colspan="12" class="reg-empty">Nobody yet: load the Employee Register (settings file) or a schedule.</td></tr>'}</tbody></table></div>
     ${_regAddHtml()}
     <div class="reg-codes">Entity codes (fixed once someone is numbered under them): ${ents.map(e=>escHtml(e.name)+' <b>'+escHtml(_entityCodeFor(e.id))+'</b>').join(' · ')||'—'}</div>
   </div>

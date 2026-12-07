@@ -21,7 +21,10 @@ test('test_blocks_groups_and_row_order', async () => {
     'group:EMPLOYEES', 'data:Dane Dtest', 'data:Avery Atest', 'data:Eden Etest', 'subtotal:Employees subtotal',
     'group:MANAGEMENT', 'data:Bram Btest', 'data:Cora Ctest', 'subtotal:Management subtotal',
     'enttotal:ALPHA TEST TOTAL',
+    // FC-00110: three grand totals close every entity's page
+    'grandx:GRAND TOTAL — EMPLOYEES', 'grandx:GRAND TOTAL — EMPLOYEES + MANAGEMENT', 'grandx:GRAND TOTAL — ALL ENTITIES',
     'band:BETA TEST', 'group:EMPLOYEES', 'data:Fern Ftest', 'subtotal:Employees subtotal', 'enttotal:BETA TEST TOTAL',
+    'grandx:GRAND TOTAL — EMPLOYEES', 'grandx:GRAND TOTAL — EMPLOYEES + MANAGEMENT',
     'grand:GRAND TOTAL — ALL ENTITIES',
   ]);
   // The same rows in the Excel and the PDF.

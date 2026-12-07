@@ -94,9 +94,10 @@ test('test_preview_renders_expected_row_count', () => {
   assert.equal(count('data'), N, `exactly ${N} employee data rows`);
   assert.equal(count('subtotal'), 3, 'one Employees subtotal per entity');
   assert.equal(count('enttotal'), 3, 'one total per entity');
-  assert.equal(count('blank'), 2, 'one blank row between entities');
-  assert.equal(count('grand'), 1, 'exactly one grand total row');
-  assert.equal(rowCount, 1 + 1 + 1 + 3 + 3 + N + 3 + 3 + 2 + 1);
+  assert.equal(count('blank'), 2 + 3, 'one blank row between entities, one before each set of grand totals (FC-00110)');
+  assert.equal(count('grandx'), 3 + 3 + 2, 'FC-00110: three grand totals under each entity, two before the final one');
+  assert.equal(count('grand'), 1, 'exactly one final grand total row');
+  assert.equal(rowCount, 1 + 1 + 1 + 3 + 3 + N + 3 + 3 + 5 + 8 + 1);
   assert.match(html, />GRAND TOTAL — ALL ENTITIES</);
 });
 

@@ -604,6 +604,8 @@ function loadApp(opts) {
       _xlTidySheet, _xlTidyWorkbook, _xlBuffer, _xlCellText, _xlHeaderRow,
       _normDepHours, depositHoursOf, setDepositHours, regSetDepHours, _hoursCap, getSplitMeta, _computeBothBreakdown, _fxDeposit, _fxCash, _acctLine,
       _normMgmt, _roleLabel, isExecutive, roleOf, setRole, regSetRole, _roleSelectHtml, _reportModel, _acctSpec, PAYROLL_SETTINGS_HEADERS,
+      // FC-00105 to FC-00109
+      BONUS_PAY_LABEL, _acctBonusNotes, setPersonWeekNote, personWeekNote, _regWeekNoteHtml, previewNextTngId, _numberOnAdd, giveTngIdNow, giveTngIdById, giveTngIdForRecord, _newEmpPreviewHtml, refreshAllExportCards,
       // FC-00092
       ACCT_FILE_CHOICES, _normAcctFile, acctFileChoice, setAcctFileChoice, _regAcctFileSel, _acctZeroLine, _acctAbsentRow, _acctTieText, _acctPreviewModel,
       // FC-00093
