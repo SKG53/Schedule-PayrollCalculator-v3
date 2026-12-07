@@ -790,3 +790,6 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00104 (2026-11-30)
 
 - **Roles:** `isManagement` is 'Yes' only; `isExecutive` is 'Executive'; `_reportIsMgmt` is either (accountant grouping). `_reportModel` row kind `mgmttotal` ("Employees + Management total") before the EXECUTIVE group unless `spec.mergeExec`.
+## Added by FC-00105 (2026-12-07)
+
+- **Look:** `.bonus-panel` is a white card; a global `.mini-btn`; one rule styles `select`/text/number boxes in `.bonus-panel`, `.ns-pay`, `.paydates-bar`, `.fc13-preview-choose`, `.dl-names`, `.dl-line-names`; `.break-detail-row` text boxes use Outfit. No behaviour change.

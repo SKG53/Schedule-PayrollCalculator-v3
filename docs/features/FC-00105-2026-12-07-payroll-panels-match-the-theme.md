@@ -1,6 +1,6 @@
 # FC-00105 — Payroll tab: the Bonuses and Paid-without-a-schedule panels match the rest of the tool
 
-**Date:** 2026-12-07 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-07 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The Payroll tab's panels use the same look as the rest of the tool:
@@ -44,3 +44,7 @@ None.
 
 ## Tests
 `tests/fc00105_payroll_panels_theme.test.js`.
+
+## As built (2026-12-07)
+- Built as carded. A browser sweep of the Payroll tab on a real week found no box, list or button left in the browser's default look (before: the bonus panel, the Paid without a schedule table, the pay date boxes, the detail boxes, two lists).
+- Pay unchanged on 6 real weeks.
