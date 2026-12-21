@@ -1,6 +1,6 @@
 # FC-00111 — Accountant override: a fixed weekly deposit, with the actual pay and the difference on the payroll report
 
-**Date:** 2026-12-21 · **Slice:** M · **Risk:** Medium · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-21 · **Slice:** M · **Risk:** Medium · **Status:** done · **Affected entities:** All
 
 ## What
 A person can have an **Accountant amount**: a fixed weekly deposit that the accountant pays, whatever their hours come to.
@@ -46,3 +46,14 @@ Hours above the amount do not add cash ("no more cash for her"); the Difference 
 None.
 
 **Approved:** the owner, 2026-12-21: "Approved. Build. I'll test in tool".
+
+## Tests
+`tests/fc00111_accountant_override.test.js` (11): the amount as the whole deposit; a negative difference; start week; on/off and default week; bonuses on top; no short week; accountant line and total; report columns only when used; Excel row live and tying; register file round trip; accountant file export. Older tests updated for the two new register columns and report columns (fc00041, fc00071, fc00073, fc00077, fc00078, fc00086, fc00092, fc00103).
+
+## As built (2026-12-21)
+- Built on main `3e92b70`; 789 tests.
+- Bonuses are paid on top of the amount, as set (the card's Assumptions); the Difference compares everything paid with the Total.
+- The Method column says Deposit for such a row; the Payroll tab's Deposit cell shows the amount with an "Accountant" marker, Cash $0.
+- A new amount starts with the run's week; a date inside a week counts as that week's Sunday.
+- When the two columns show, the PDF's font shrinks in proportion (about 9.5 → 8.2 pt with Deposit Entity on) so nothing wraps; with no amount set every export is as before.
+- Real-week regression (6 weeks): 0 pay differences. Real-week check with one amount set: only that row changes; accountant total = report deposit; LibreOffice recalc 0 mismatches.

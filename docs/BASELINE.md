@@ -808,3 +808,11 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 ## Added by FC-00110 (2026-12-07)
 
 - **Report:** `_reportModel` row kind `grandx` (`gk` emp / mgmt / all) after each entity's rows and before the final `grand`; subtotal rows carry `grp`. The Excel fills their SUMs once every row exists; the PDF and preview show them; the editable copy sums them too.
+## Added by FC-00111 (2026-12-21)
+
+- Record fields `acct_amt` (amount, 2dp) and `acct_from` (ISO Sunday of the start week) on the person's record at an entity; set through `setAcctOverride` (History, Undo, snapshot).
+- `computePayBreakdown` and `_collectExportData` apply `_withAcctOverride` after bonuses: deposit = amount + deposit bonuses, cash = cash bonuses, check = contract bonuses; `acctOverride`, `acctDiff` on the breakdown; no short week.
+- `payParts` reads deposit/check/cash straight from such a breakdown.
+- Register file: last columns Accountant Amount, Accountant From (older files: left as is).
+- Report columns `acctAmt` (Accountant) and `acctDiff` (Difference), auto like Deposit Entity; Excel Difference is a live ROUND(Deposit+Check+Cash−Total); the PDF's type shrinks by the room they take.
+- `_acctLine`: kind salary, salary = the amount.
