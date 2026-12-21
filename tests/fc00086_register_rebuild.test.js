@@ -174,7 +174,7 @@ test('test_names_round_trip_through_the_register_file', async () => {
   const ps = wb.worksheets.find(w => w.name === 'Payroll Settings');
   const hi = ps.rows.findIndex(r => r && r[1] && r[1].value === 'Entity');
   const head = ps.rows[hi].slice(1).map(c => c.value);
-  assert.deepEqual(head.slice(-7, -4), ['Deposit Entity', 'Full Name', 'Display Name']); // FC-00092: On Accountant File is last
+  assert.deepEqual(head.slice(-9, -6), ['Deposit Entity', 'Full Name', 'Display Name']); // FC-00092: On Accountant File is last; FC-00111 adds two
   const people = wb.worksheets.find(w => w.name === 'People');
   const ph = people.rows[3].slice(1).map(c => c.value);
   assert.deepEqual(ph.slice(12, 15), ['Deposit Entity', 'Full Name', 'Display Name']);

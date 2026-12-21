@@ -180,8 +180,8 @@ test('test_round_trip_through_the_register_file_and_older_file_is_auto', async (
   const ps = wb.worksheets.find(w => w.name === 'Payroll Settings');
   const hi = ps.rows.findIndex(r => r && r[1] && r[1].value === 'Entity');
   const head = ps.rows[hi].slice(1).map(c => c.value);
-  assert.equal(head.at(-4), 'On Accountant File', 'appended after Display Name'); // FC-00100, FC-00101, FC-00103 add three after it
-  assert.deepEqual(head.slice(-7, -4), ['Deposit Entity', 'Full Name', 'Display Name']);
+  assert.equal(head.at(-6), 'On Accountant File', 'appended after Display Name'); // FC-00100, FC-00101, FC-00103 add three after it; FC-00111 two
+  assert.deepEqual(head.slice(-9, -6), ['Deposit Entity', 'Full Name', 'Display Name']);
   const ci = head.indexOf('On Accountant File') + 1; // FC-00100+: no longer the last column
   const cellOf = (n) => { const r = ps.rows.find(x => x && x[2] && x[2].value === n); return r[ci] ? r[ci].value : ''; };
   assert.deepEqual(['Bram Btest', 'Avery Atest', 'Cora Ctest'].map(cellOf), ['Always', 'Never', ''], 'blank = Auto');

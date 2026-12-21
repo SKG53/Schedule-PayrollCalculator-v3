@@ -759,6 +759,8 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
 .fc13-hdr-row td{background:#FFFFFF;font-family:'Outfit',sans-serif;font-weight:700;border-bottom:2px solid #111}
 .fc13-subtotal-row td{font-weight:700}
 .dep-by-hours-note{font-size:10px;color:var(--text3)} /* FC-00103 */
+.acct-ovr-note{font-size:10px;color:#5B21B6;font-weight:600} /* FC-00111 */
+.reg-date{font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:#fff} /* FC-00111 */
 .fc13-blank-row td{border:none;background:transparent;padding:6px}
 /* FC-00080: the entity band, the group headings and the totals */
 .fc13-band-row td{text-align:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:13px;letter-spacing:2px;padding:6px}
@@ -1991,6 +1993,8 @@ function _applyRecordMirror(entId,empName,field,value){
   else if(field==='acct_file'){const v=_normAcctFile(value);if(v)rec.acct_file=v;else delete rec.acct_file;} // FC-00092: blank = Auto
   else if(field==='not_same'){const a=Array.isArray(value)?value.filter(Boolean).map(String):[];if(a.length)rec.not_same=a;else delete rec.not_same;} // FC-00101
   else if(field==='dep_hours'){const v=_normDepHours(value);if(v)rec.dep_hours=String(v);else delete rec.dep_hours;} // FC-00103
+  else if(field==='acct_amt'){const v=_normAcctAmt(value);if(v)rec.acct_amt=String(v);else delete rec.acct_amt;} // FC-00111
+  else if(field==='acct_from'){const v=_normWeekIso(value);if(v)rec.acct_from=v;else delete rec.acct_from;} // FC-00111
   else if(field==='payroll_rpt'){const v=_normPayrollRpt(value);if(v)rec.payroll_rpt=v;else delete rec.payroll_rpt;} // FC-00100: blank = Auto
 }
 function getAliases(entId,empName){return rosterAliases[wKey(entId,empName)]||[]}
@@ -2184,6 +2188,64 @@ function setDepositHours(entId,empName,val,screen){
   return true;
 }
 function regSetDepHours(id,val){const rec=_regRec(id);if(!rec)return false;const ok=setDepositHours(rec.entity,rec.canonical_name,val,'register');_nsAfter();return ok;}
+// FC-00111 — Accountant override. A person can have an Accountant amount: a fixed weekly deposit
+// the accountant pays whatever the hours come to, from a start week on. While it applies, that
+// amount is the person's whole deposit (plus any bonus paid through the accountant); no cash and
+// no check from the pay itself. The payroll reports keep the actual pay (hours × rate + bonus) as
+// Total and show the Accountant amount and the Difference (what is paid − Total). Kept on the
+// person's record at that entity (acct_amt, acct_from), so the register file and snapshot carry it.
+function _normAcctAmt(v){const n=parseFloat(String(v==null?'':v).replace(/[^0-9.]/g,''));return(n>0&&n<1e7)?Math.round(n*100)/100:null;}
+function _normWeekIso(v){
+  if(v==null||v==='')return'';
+  let iso='';
+  if(v instanceof Date&&!isNaN(v))iso=v.getUTCFullYear()+'-'+String(v.getUTCMonth()+1).padStart(2,'0')+'-'+String(v.getUTCDate()).padStart(2,'0');
+  else if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+Math.round(v)*86400000);iso=d.toISOString().slice(0,10);}
+  else{const m=String(v).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)iso=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');}
+  if(!iso)return'';
+  const d=new Date(iso+'T00:00:00');if(isNaN(d))return'';
+  return _isoAddDays(iso,-d.getDay()); // the Sunday that starts that week
+}
+function acctOverrideSetting(entId,empName){
+  const r=_resolveRecordNoMint(entId,empName);if(!r)return null;
+  const amount=_normAcctAmt(r.acct_amt);if(!amount)return null;
+  return{amount,from:_normWeekIso(r.acct_from)};
+}
+// The override for this run: set, and the run's week is on or after its start week.
+function acctOverrideOf(entId,empName){
+  const o=acctOverrideSetting(entId,empName);if(!o)return null;
+  if(o.from){const w=_runWeekStart();if(!w||w<o.from)return null;}
+  return o;
+}
+function _anyAcctOverride(){
+  const byId=(session.roster||{}).byId||{};
+  return Object.keys(byId).some(k=>{const r=byId[k];if(!r||rosterActive[k]===false||!_normAcctAmt(r.acct_amt))return false;const ent=entities.find(e=>e.id===r.entity);return!!ent&&!!acctOverrideOf(ent.id,r.canonical_name);});
+}
+function setAcctOverride(entId,empName,amount,from,screen){
+  const rec=_resolveRecordNoMint(entId,empName);if(!rec)return false;
+  const a=_normAcctAmt(amount);
+  let f=from===undefined?_normWeekIso(rec.acct_from):_normWeekIso(from);
+  if(a&&!f&&from===undefined)f=_runWeekStart()||''; // a new amount starts with this run's week
+  if(!a)f='';
+  const a0=_normAcctAmt(rec.acct_amt),f0=_normWeekIso(rec.acct_from);
+  let ch=false;
+  if(a!==a0){dispatch({type:'rosterFieldSet',screen:screen||'register',target:{kind:'employee',entity:rec.entity,id:rec.id,field:'acct_amt'},from:rec.acct_amt,to:a==null?'':String(a),meta:{empName:rec.canonical_name}});ch=true;}
+  if(f!==f0){dispatch({type:'rosterFieldSet',screen:screen||'register',target:{kind:'employee',entity:rec.entity,id:rec.id,field:'acct_from'},from:rec.acct_from,to:f,meta:{empName:rec.canonical_name}});ch=true;}
+  if(ch&&!_simulating&&screen!=='settings-import'){renderRegister();if(currentTab==='payroll')renderPayroll();if(typeof renderDownloadsPanel==='function')renderDownloadsPanel();}
+  return ch;
+}
+function regSetAcctAmt(id,val){const rec=_regRec(id);if(!rec)return false;const ok=setAcctOverride(rec.entity,rec.canonical_name,val,undefined,'register');_nsAfter();return ok;}
+function regSetAcctFrom(id,val){const rec=_regRec(id);if(!rec)return false;const ok=setAcctOverride(rec.entity,rec.canonical_name,rec.acct_amt,val,'register');_nsAfter();return ok;}
+// Applies the override to a finished breakdown (bonuses already in). Total stays the actual pay.
+function _withAcctOverride(bd,entId,empName){
+  const o=acctOverrideOf(entId,empName);if(!o)return bd;
+  const out=Object.assign({},bd);delete out.shortWeek; // FC-00085's short week does not apply
+  const bDep=roundDeposit((bd.bonusDeposit||0)),bCash=roundCash(bd.bonusCash||0),bChk=roundDeposit(bd.bonusContract||0);
+  out.acctOverride=o.amount;
+  out.deposit=roundDeposit(o.amount+bDep);out.cash=bCash;out.check=bChk;out.depositExtra=0;
+  out.final=out.roundedFinal=roundDeposit(out.deposit+out.cash+out.check);
+  out.acctDiff=out.roundingDiff=roundDeposit(out.final-(out.total||0));
+  return out;
+}
 function setSplitDeposit(entId,empName,amt,opts){
   const k=wKey(entId,empName);
   const prev=getSplitMeta(entId,empName);
@@ -2334,6 +2396,7 @@ function _withBonuses(bd,entId,empName){
 }
 // What a breakdown pays by deposit, contract check and cash, whatever the person's method.
 function payParts(bd){
+  if(bd.acctOverride!=null)return{deposit:roundDeposit(bd.deposit||0),contract:roundDeposit(bd.check||0),cash:bd.cash||0}; // FC-00111
   const isC=bd.method==='contract';
   return{deposit:roundDeposit((isC?0:(bd.deposit||0))+(bd.depositExtra||0)),contract:roundDeposit((isC?(bd.deposit||0):0)+(bd.check||0)),cash:bd.cash||0};
 }
@@ -2367,7 +2430,8 @@ function renderBonusPanel(){
     }).join('')+'</div>';
 }
 function computePayBreakdown(row,entId){
-  return _withBonuses(_computePayBreakdownBase(row,entId),entId,row.schedName||row.name); // FC-00079
+  const nm=row.schedName||row.name;
+  return _withAcctOverride(_withBonuses(_computePayBreakdownBase(row,entId),entId,nm),entId,nm); // FC-00079, FC-00111
 }
 function _computePayBreakdownBase(row,entId){
   const method=row.isOrphan?getPayMethod(entId,row.schedName||row.name):getPayMethod(entId,row.schedName||row.name);
@@ -2871,7 +2935,7 @@ function _historyField(e){
   if(e.type==='reviewMerge'||e.type==='reviewSplit')return(e.meta&&e.meta.date)||'';
   if(e.type==='reviewApproveBulk')return((e.meta&&e.meta.count)||0)+' row'+((e.meta&&e.meta.count)===1?'':'s');
   if(e.type==='breakOverride')return DAY_SHORT[t.day]||'';
-  if(e.type==='rosterFieldSet')return({acct_name:'Accountant name',acct_type:'Employment type',acct_section:'Accountant section',acct_note:'Accountant note',tng:'TNG ID (same person)',mgmt:'Management',bonuses:'Bonuses',nosched:'Paid without a schedule',ns_carry:'Last week\'s amount',dep_ent:'Deposit Entity',full_name:'Full Name',display_name:'Display Name',acct_file:'On accountant file',payroll_rpt:'On payroll report',dep_hours:'Deposit by hours',not_same:'Not the same person'})[t.field]||t.field||''; // FC-00073, FC-00078, FC-00084, FC-00092
+  if(e.type==='rosterFieldSet')return({acct_name:'Accountant name',acct_type:'Employment type',acct_section:'Accountant section',acct_note:'Accountant note',tng:'TNG ID (same person)',mgmt:'Management',bonuses:'Bonuses',nosched:'Paid without a schedule',ns_carry:'Last week\'s amount',dep_ent:'Deposit Entity',full_name:'Full Name',display_name:'Display Name',acct_file:'On accountant file',payroll_rpt:'On payroll report',dep_hours:'Deposit by hours',not_same:'Not the same person',acct_amt:'Accountant amount',acct_from:'Accountant amount from'})[t.field]||t.field||''; // FC-00073, FC-00078, FC-00084, FC-00092
   if(e.type==='toolSetting')return _toolSettingLabel(t.field||'');
   if(e.type==='revert'){const o=session.log.find(x=>x.id===e.originalId);return o?('#'+o.seq+' '+_historyKind(o)):'';}
   return'';
@@ -3804,7 +3868,7 @@ function _personFields(st,id,includeBreaks){
   const f={rate:S.wageBlank[id]?'(blank)':(typeof S.wageRates[id]==='number'?S.wageRates[id]:null),type:typeof S.flatWages[id]==='number'?((S.semiMonthly||{})[id]?'Semi-monthly':'Flat'):'Hourly',
     flat:typeof S.flatWages[id]==='number'?S.flatWages[id]:null,method:S.payMethod[id]||'deposit',deposit:sp?sp.deposit:null,typedAs:sp?(sp.isWhole?'whole':'decimal'):null,
     active:S.rosterActive[id]!==false,aliases:(S.rosterAliases[id]||[]).join(', '),notes:rec.notes||'',finalPass:rec.final_pass_method||'',
-    acctName:rec.acct_name||'',acctType:rec.acct_type||'',acctSection:rec.acct_section||'',acctNote:rec.acct_note||'',depEnt:rec.dep_ent||'',fullName:rec.full_name||'',displayName:rec.display_name||'',acctFile:_normAcctFile(rec.acct_file),payrollRpt:_normPayrollRpt(rec.payroll_rpt),depHours:_normDepHours(rec.dep_hours),role:_roleLabel(rec.mgmt)}; // FC-00073, FC-00085, FC-00086, FC-00092
+    acctName:rec.acct_name||'',acctType:rec.acct_type||'',acctSection:rec.acct_section||'',acctNote:rec.acct_note||'',depEnt:rec.dep_ent||'',fullName:rec.full_name||'',displayName:rec.display_name||'',acctFile:_normAcctFile(rec.acct_file),payrollRpt:_normPayrollRpt(rec.payroll_rpt),depHours:_normDepHours(rec.dep_hours),role:_roleLabel(rec.mgmt),acctAmt:_normAcctAmt(rec.acct_amt),acctFrom:_normWeekIso(rec.acct_from)||null}; // FC-00073, FC-00085, FC-00086, FC-00092
   if(includeBreaks)for(let d=0;d<7;d++){const v=S.breakOverrides[id+'|'+d];f['break'+d]=v==null?'Actual':v;}
   return f;
 }
@@ -3815,6 +3879,7 @@ _STAGE_FIELD_LABEL.fullName='Full Name';_STAGE_FIELD_LABEL.displayName='Display 
 _STAGE_FIELD_LABEL.acctFile='On accountant file'; // FC-00092
 _STAGE_FIELD_LABEL.payrollRpt='On payroll report'; // FC-00100
 _STAGE_FIELD_LABEL.depHours='Deposit by hours'; // FC-00103
+_STAGE_FIELD_LABEL.acctAmt='Accountant amount';_STAGE_FIELD_LABEL.acctFrom='Accountant amount from'; // FC-00111
 _STAGE_FIELD_LABEL.role='Role'; // FC-00104
 // Which session log types count as a hand edit of each preview field.
 function _handEditedFields(id){
@@ -3841,6 +3906,8 @@ function _handEditedFields(id){
     else if(t==='rosterFieldSet'&&f==='acct_file')out.add('acctFile'); // FC-00092
     else if(t==='rosterFieldSet'&&f==='payroll_rpt')out.add('payrollRpt'); // FC-00100
     else if(t==='rosterFieldSet'&&f==='dep_hours')out.add('depHours'); // FC-00103
+    else if(t==='rosterFieldSet'&&f==='acct_amt')out.add('acctAmt'); // FC-00111
+    else if(t==='rosterFieldSet'&&f==='acct_from')out.add('acctFrom');
     else if(t==='rosterFieldSet'&&f==='mgmt')out.add('role'); // FC-00104
     else if(t==='breakOverride')out.add('break'+e.target.day);
   });
@@ -6964,8 +7031,11 @@ function renderPayrollCalc(rows,hasActuals,ent,noSchedule){
     </div></td>`;
 
     // Deposit column
+    const _ao=!wageBlankFlag&&breakdown.acctOverride!=null; // FC-00111
     if(wageBlankFlag){
       html+=`<td class="num-cell" style="color:var(--text3)">—</td>`;
+    }else if(_ao){
+      html+=`<td class="num-cell acct-ovr" title="Accountant amount (Employee Register): the accountant pays this every week, whatever the hours. Actual Total stays the hours × rate">${_fmtUsd(breakdown.deposit)}<div class="acct-ovr-note">Accountant ${_fmtUsd(breakdown.acctOverride)}</div></td>`;
     }else if(method==='deposit'||method==='contract'||method==='exec'){
       html+=`<td class="num-cell">${_fmtUsd(breakdown.deposit)}</td>`;
     }else if(method==='both'){
@@ -6980,6 +7050,8 @@ function renderPayrollCalc(rows,hasActuals,ent,noSchedule){
     // Cash column
     if(wageBlankFlag){
       html+=`<td class="num-cell" style="color:var(--text3)">—</td>`;
+    }else if(_ao){
+      html+=`<td class="num-cell">${breakdown.cash>0?'$'+breakdown.cash:'<span style="color:var(--text3)">$0</span>'}</td>`; // FC-00111
     }else if(method==='cash'){
       html+=`<td class="num-cell">$${breakdown.cash}</td>`;
     }else if(method==='both'){
@@ -11452,7 +11524,7 @@ function _collectExportData(){
       }else{
         breakdown=_bothFor(e.id,empName,totalRounded); // FC-00085: short week
       }
-      if(!wageBlankFlag)breakdown=_withBonuses(breakdown,e.id,empName); // FC-00079
+      if(!wageBlankFlag)breakdown=_withAcctOverride(_withBonuses(breakdown,e.id,empName),e.id,empName); // FC-00079, FC-00111
       return Object.assign({},r,{_empName:empName,_breakdown:breakdown,_entityId:e.id,_entityName:entName,_totalPay:totalPay,_wageBlank:wageBlankFlag,_finalPay:_isFinalPay(e.id,r),_exec:method==='exec'}); // FC-00072
     });
     out.push({entityName:entName,entityId:e.id,rows:enriched});
@@ -11668,6 +11740,19 @@ function _fxAddBonus(out,b,meta,cols,ref,T){
   if(cols.contract!=null)out[cols.contract]={f:'ROUND('+kE+',2)',r:p.contract,fmt:XL_FMT_MONEY_DASH};
   if(cols.cash!=null)out[cols.cash]={f:cE,r:b.cash||0,fmt:XL_FMT_MONEY_DASH};
 }
+// FC-00111: a row with an Accountant amount. Total stays the live pay formula; Deposit, Check and
+// Cash are what is paid (the amount, plus any bonus paid each way), written as fixed amounts;
+// Accountant is the amount and Difference = Deposit + Check + Cash − Total, live.
+function _fxAcctOverride(r,n,C,out){
+  const b=r._breakdown;if(!b||b.acctOverride==null||r._wageBlank)return out;
+  const has=k=>C[k]!=null,ref=k=>_xlCol(C[k])+n,p=payParts(b);
+  if(has('deposit'))out[C.deposit]={v:has('contract')?p.deposit:roundDeposit(p.deposit+p.contract),fmt:XL_FMT_MONEY_DASH};
+  if(has('contract'))out[C.contract]={v:p.contract,fmt:XL_FMT_MONEY_DASH};
+  if(has('cash'))out[C.cash]={v:p.cash,fmt:XL_FMT_MONEY_DASH};
+  if(has('acctAmt'))out[C.acctAmt]={v:b.acctOverride,fmt:XL_FMT_MONEY_DASH};
+  if(has('acctDiff')&&has('deposit')&&has('cash')&&has('total'))out[C.acctDiff]={f:'ROUND('+ref('deposit')+(has('contract')?'+'+ref('contract'):'')+'+'+ref('cash')+'-'+ref('total')+',2)',r:b.acctDiff||0,fmt:XL_FMT_SIGNED_BLANK0};
+  return out;
+}
 // Writes a {f|v,r,fmt} map onto a just-added ExcelJS row.
 function _xlApplyFx(row,fx){
   Object.keys(fx).forEach(k=>{
@@ -11749,15 +11834,17 @@ const _COMBINED_COL_DEFS={
   avgOut:['Avg Out vs Schedule',13,75,false,false,'Average clock-out against the schedule, in minutes (+ = stayed late)'],
   acctName:['Accountant Name',20,110,false,false,'The name on the accountant\'s file'],
   payDate:['Pay Date',16,85,false,false,'The day this person is paid: the deposit date, the cash date, or both'],
-  depEnt:['Deposit Entity',16,95,true,false,'The entity that pays this person\'s deposit, when it is not the one they work at (blank otherwise). Shown only when someone\'s deposit comes from another entity'] // FC-00085
+  depEnt:['Deposit Entity',16,95,true,false,'The entity that pays this person\'s deposit, when it is not the one they work at (blank otherwise). Shown only when someone\'s deposit comes from another entity'], // FC-00085
+  acctAmt:['Accountant',13,72,true,true,'The fixed weekly amount the accountant pays (Accountant amount, Employee Register). Shown only when someone has one'], // FC-00111
+  acctDiff:['Difference',12,66,true,true,'What is paid (Deposit + Check + Cash) − Total, for a person with an Accountant amount. Shown only when someone has one'] // FC-00111
 };
-const _AUTO_REPORT_COLS=['depEnt']; // FC-00085: on unless the owner turned it off; shown only when it has something to say
+const _AUTO_REPORT_COLS=['depEnt','acctAmt','acctDiff']; // FC-00085, FC-00111: on unless the owner turned them off; shown only when they have something to say
 // FC-00080: names the columns had before, so an older settings file still reads.
 const _REPORT_COL_OLD_NAMES={'actual total':'total','contract check':'contract','employment type':'acctType'};
 const REPORT_COL_KEYS=Object.keys(_COMBINED_COL_DEFS); // the default order
 // What each formula column reads in the Excel (FC-00033). Contract Check is never brought in this
 // way: left out, a contract check is counted under Deposit, the same in the preview and the files.
-const _COMBINED_COL_NEEDS={ot:['hours'],total:['hours','ot','rate'],deposit:['total'],contract:['total'],cash:['total'],final:['deposit','cash'],diff:['final','total'],hmm:['hours'],vsSched:['hours','sched']};
+const _COMBINED_COL_NEEDS={acctDiff:['deposit','cash','total'],ot:['hours'],total:['hours','ot','rate'],deposit:['total'],contract:['total'],cash:['total'],final:['deposit','cash'],diff:['final','total'],hmm:['hours'],vsSched:['hours','sched']};
 function _setCombinedLayout(o){
   let keys,hidden=[];
   if(Array.isArray(o))keys=o;
@@ -11810,8 +11897,8 @@ function reportColumns(){
 // The report's keys in order: ticked only (preview and PDF), or for the Excel the ticked ones plus
 // every column a ticked formula reads, those written hidden.
 function _reportLayoutKeys(forExcel){
-  const anyDep=_anyDepositElsewhere();
-  const list=reportColumns().map(c=>(c.key==='depEnt'&&!anyDep)?{key:c.key,on:false}:c); // FC-00085
+  const anyDep=_anyDepositElsewhere(),anyAcct=_anyAcctOverride();
+  const list=reportColumns().map(c=>((c.key==='depEnt'&&!anyDep)||((c.key==='acctAmt'||c.key==='acctDiff')&&!anyAcct))?{key:c.key,on:false}:c); // FC-00085, FC-00111
   const on=new Set(list.filter(c=>c.on).map(c=>c.key));
   if(!forExcel)return{keys:list.filter(c=>c.on).map(c=>c.key),hidden:[]};
   const need=new Set(on);
@@ -12124,12 +12211,13 @@ function _acctLine(r){
   if(!ACCT_DEPOSIT_METHODS.includes(m)&&!(dep>0))return null;
   const rec=_acctRec(r._entityId,r._empName);
   const bonus=Math.round((b.bonusDeposit||0)*100)/100;
-  const byH=m==='both'&&!r.isFlat&&b.byHours>0; // FC-00103: shown as hours × rate
-  const hourly=(m==='deposit'&&!r.isFlat)||byH;
+  const ao=b.acctOverride!=null; // FC-00111: the Accountant amount is a salary line, no hours
+  const byH=!ao&&m==='both'&&!r.isFlat&&b.byHours>0; // FC-00103: shown as hours × rate
+  const hourly=!ao&&((m==='deposit'&&!r.isFlat)||byH);
   const ot=(hourly&&!byH)?(r.otPaidH||0):0;
   const reg=byH?Math.min(_r2(r.actualHours||0),b.byHours):hourly?Math.round((_r2(r.actualHours||0)-ot)*100)/100:0;
   const rate=(hourly&&!r._wageBlank)?(r.wage||0):0;
-  const salary=(!hourly&&ACCT_DEPOSIT_METHODS.includes(m))?Math.round((dep-bonus)*100)/100:0;
+  const salary=ao?roundDeposit(b.acctOverride):(!hourly&&ACCT_DEPOSIT_METHODS.includes(m))?Math.round((dep-bonus)*100)/100:0;
   // FC-00082: worked out from the file's own columns, to the cent, as the accountant would by
   // hand; our check against this week's payroll deposits then catches any difference.
   const pay=hourly?roundDeposit((reg+1.5*ot)*rate):salary;
@@ -12137,7 +12225,7 @@ function _acctLine(r){
   const type=rec?_normAcctType(rec.acct_type):'';
   const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].concat(_acctBonusNotes(r._entityId,r._empName)).filter(Boolean).join(' · '); // FC-00108: permanent · this week · bonus
   return{name:(rec&&rec.acct_name)||_savedNameFor(r._entityId,r._empName),type,reg,ot,rate,salary,bonus,gross,deposit:dep,note,hourly,
-    noRate:hourly&&!(rate>0),kind:hourly?'hourly':(m==='both'?'split':'salary'),rounding:r.rounding};
+    noRate:hourly&&!(rate>0),kind:hourly?'hourly':(m==='both'&&!ao?'split':'salary'),rounding:r.rounding,acctOverride:ao?b.acctOverride:null};
 }
 // FC-00092: a $0 line for someone set to Always who has no line this week.
 function _acctZeroLine(r){
@@ -12553,7 +12641,9 @@ function _writeReportPdf(doc,spec,data,startY){
   const n=spec.headers.length,LC=spec.labelCol||0,totals=spec.totals||[],C=spec.cols,RC=REPORT_COLORS,rgb=_argbToRgbTriplet;
   const M=30,pageW=doc.internal.pageSize.getWidth(),avail=pageW-2*M;
   const sumW=spec.widths.reduce((a,b)=>a+b,0)||1,colW=spec.widths.map(w=>w*avail/sumW);
-  const FS=9.5,PAD=3.4,cashC=C.cash,totC=C.total,nameC=C.employee,typeC=C.acctType;
+  // FC-00111: the Accountant and Difference columns do not squeeze the others: the type shrinks by the room they take.
+  const extraW=['acctAmt','acctDiff'].reduce((a,k)=>a+((C&&C[k]!=null)?(spec.widths[C[k]]||0):0),0),shrink=extraW?Math.min(1,(sumW-extraW)/sumW):1;
+  const FS=9.5*shrink,PAD=3.4*shrink,cashC=C.cash,totC=C.total,nameC=C.employee,typeC=C.acctType;
   const alignOf=i=>i===typeC?'center':(spec.numCols.indexOf(i)>=0?'right':'left');
   const columnStyles={};colW.forEach((w,i)=>{columnStyles[i]={cellWidth:w,overflow:'linebreak',halign:alignOf(i)};});
   const ruleC=rgb(RC.rule),dark=rgb(RC.dark),white=[255,255,255];
@@ -12669,7 +12759,9 @@ function _columnsFor(kind,nameKey,opts){
       hmm:{val:r=>r.isFlat?0:_r2(hoursOf(r)),hmm:true},
       brk:{val:r=>r.isFlat?0:_r2(r.actualBreakH||0),hours:true,blankZero:true},
       sched:{val:r=>r.isFlat?0:_r2(schedOf(r)),hours:true,blankZero:true},
-      vsSched:{val:r=>r.isFlat?0:_r2(_r2(hoursOf(r))-_r2(schedOf(r))),hours:true,blankZero:true}
+      vsSched:{val:r=>r.isFlat?0:_r2(_r2(hoursOf(r))-_r2(schedOf(r))),hours:true,blankZero:true},
+      acctAmt:{val:r=>r._breakdown.acctOverride||0,blankZero:true}, // FC-00111
+      acctDiff:{val:r=>r._breakdown.acctOverride!=null?(r._breakdown.acctDiff||0):0,signed:true,blankZero:true}
     };
     const totals=Object.keys(C).filter(k=>T[k]).sort((a,b)=>C[a]-C[b]).map(k=>{
       const t=Object.assign({col:C[k],key:k},T[k]);
@@ -12695,7 +12787,7 @@ function _columnsFor(kind,nameKey,opts){
         put('entity',r._entityName);
         put('employee',_nm(r));
         put('acctType',_normAcctType(getAcctField(r._entityId,r._empName,'acct_type')));
-        put('method',r._notPaid?'Not paid this week':methodLabel(r._breakdown.method)); // FC-00100
+        put('method',r._notPaid?'Not paid this week':(r._breakdown.acctOverride!=null?'Deposit':methodLabel(r._breakdown.method))); // FC-00100, FC-00111: the accountant pays it all by deposit
         put('hours',hv==null?'':xlHours(straightOf(r)));
         put('ot',r.otPaidH>0?xlHours(r.otPaidH):'');
         put('rate',r._notPaid?'':(r._wageBlank||exec)?(exec?'flat':''):(r.isFlat?'flat':(r.wage>0?xlMoney(r.wage):'')));
@@ -12717,6 +12809,9 @@ function _columnsFor(kind,nameKey,opts){
         put('acctName',getAcctField(r._entityId,r._empName,'acct_name'));
         put('payDate',_rowPayDateText(r));
         put('depEnt',depositElsewhere(r._entityId,r._empName)?getDepositEntityName(r._entityId,r._empName):''); // FC-00085
+        const ao=r._breakdown.acctOverride; // FC-00111
+        put('acctAmt',ao!=null?xlMoney(ao):'');
+        put('acctDiff',ao!=null&&Math.abs(r._breakdown.acctDiff||0)>=0.005?xlMoneySigned(r._breakdown.acctDiff):'');
         return v;
       },
       fx:(r,n)=>{
@@ -12734,6 +12829,7 @@ function _columnsFor(kind,nameKey,opts){
         const worked=H?(refOt?'('+H+'+'+O+')':H):null;
         if(has('hmm')&&H&&hv!=null)out[C.hmm]={f:'ROUND('+worked+'*60,0)/1440',r:Math.round(_r2(hv)*60)/1440,fmt:'[h]:mm',raw:true};
         if(has('vsSched')&&H&&has('sched')&&hv!=null)out[C.vsSched]={f:'ROUND('+worked+'-'+_xlCol(C.sched)+n+',2)',r:_r2(_r2(hv)-_r2(schedOf(r))),fmt:XL_FMT_HOURS};
+        _fxAcctOverride(r,n,C,out); // FC-00111
         return out;
       },
       totals,
@@ -13821,7 +13917,7 @@ async function exportPayrollPdf(){return exportCombinedPdf()}
 // FC-00014: 'Palette' is an entity-level setting, not per-employee, but the settings file is
 // per-employee-row — so every row for a given entity carries the same preset name. Appended
 // at the end so it never shifts any existing column index for older readers.
-const PAYROLL_SETTINGS_HEADERS=['Entity','Employee','Wage/hour','Type','Flat Amount','Pay Method','Deposit Amount','Deposit Typed As','Employee ID','Aliases','Active','Final Pass Method','Notes','Palette','Accountant Name','Employment Type','Accountant Section','Accountant Note','TNG ID','Management','Paid Without Schedule','Last Paid','Last Paid Week','Deposit Entity','Full Name','Display Name','On Accountant File','On Payroll Report','Not Same Person','Deposit Hours']; // FC-00103: Deposit Hours (Deposit + Cash by hours; blank = off). FC-00100: On Payroll Report (blank = Auto); FC-00101: Not Same Person (Employee IDs, JSON). FC-00092: On Accountant File (blank = Auto). FC-00086: Full Name, Display Name. FC-00085: Deposit Entity. FC-00073: Accountant…; FC-00078: TNG ID (the person) and Management; FC-00084: paid without a schedule. "Employee ID" is the record's former ID.
+const PAYROLL_SETTINGS_HEADERS=['Entity','Employee','Wage/hour','Type','Flat Amount','Pay Method','Deposit Amount','Deposit Typed As','Employee ID','Aliases','Active','Final Pass Method','Notes','Palette','Accountant Name','Employment Type','Accountant Section','Accountant Note','TNG ID','Management','Paid Without Schedule','Last Paid','Last Paid Week','Deposit Entity','Full Name','Display Name','On Accountant File','On Payroll Report','Not Same Person','Deposit Hours','Accountant Amount','Accountant From']; // FC-00111: Accountant Amount, Accountant From (blank = off). FC-00103: Deposit Hours (Deposit + Cash by hours; blank = off). FC-00100: On Payroll Report (blank = Auto); FC-00101: Not Same Person (Employee IDs, JSON). FC-00092: On Accountant File (blank = Auto). FC-00086: Full Name, Display Name. FC-00085: Deposit Entity. FC-00073: Accountant…; FC-00078: TNG ID (the person) and Management; FC-00084: paid without a schedule. "Employee ID" is the record's former ID.
 const PAYROLL_SETTINGS_SCHEMA_TAG='SPCalcPayrollSettingsV1';
 // Break-extension headers — appended only when the user opts in to "include breaks".
 // Per-day numeric (minutes) + status ('Override' or 'Actual'); plus an entity-default-break column.
@@ -13890,7 +13986,8 @@ function _gatherPayrollSettingsRows(includeBreaks){
         acctFile:_normAcctFile(rec0.acct_file), // FC-00092
         payrollRpt:_normPayrollRpt(rec0.payroll_rpt), // FC-00100
         notSame:(Array.isArray(rec0.not_same)&&rec0.not_same.length)?JSON.stringify(rec0.not_same):'', // FC-00101
-        depHours:_normDepHours(rec0.dep_hours)==null?'':_normDepHours(rec0.dep_hours) // FC-00103
+        depHours:_normDepHours(rec0.dep_hours)==null?'':_normDepHours(rec0.dep_hours), // FC-00103
+        acctAmt:_normAcctAmt(rec0.acct_amt)==null?'':_normAcctAmt(rec0.acct_amt),acctFrom:_normAcctAmt(rec0.acct_amt)?(_normWeekIso(rec0.acct_from)||''):'' // FC-00111
       };
       if(includeBreaks){
         rec.defaultBreak=ent.breakMinutes||0;
@@ -13951,7 +14048,7 @@ async function exportPayrollSettingsExcel(includeBreaks){
   const hdr=ws.addRow(headers);
   hdr.eachCell(c=>{c.font={bold:true,size:10};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8E8E4'}};c.alignment={vertical:'middle'};});
   rows.forEach(r=>{
-    const base=[r.entity,r.employee,r.wage,r.type,r.flat,r.method,r.deposit,r.depositTypedAs,r.employeeId,r.aliases,r.active,r.finalPassMethod,r.notes,r.palette,r.acctName,r.acctType,r.acctSection,r.acctNote,r.tng,r.mgmt,r.nosched,r.lastPaid,r.lastPaidWeek,r.depEnt,r.fullName,r.displayName,r.acctFile,r.payrollRpt,r.notSame,r.depHours];
+    const base=[r.entity,r.employee,r.wage,r.type,r.flat,r.method,r.deposit,r.depositTypedAs,r.employeeId,r.aliases,r.active,r.finalPassMethod,r.notes,r.palette,r.acctName,r.acctType,r.acctSection,r.acctNote,r.tng,r.mgmt,r.nosched,r.lastPaid,r.lastPaidWeek,r.depEnt,r.fullName,r.displayName,r.acctFile,r.payrollRpt,r.notSame,r.depHours,r.acctAmt,r.acctFrom]; // FC-00111
     if(includeBreaks){
       base.push(r.defaultBreak);
       for(let d=0;d<7;d++){
@@ -14008,13 +14105,14 @@ function registerRows(){
         method:methodLabel(m),pay:flat?(semiMonthly[k]?'Semi-monthly':'Flat'):'Hourly',rate:flat?null:(typeof wageRates[k]==='number'?wageRates[k]:null),
         flat:flat?flatWages[k]:null,deposit:m==='both'&&sp&&sp.typed?sp.deposit:null,acctName:r.acct_name||'',aliases:(rosterAliases[k]||[]).join(', '),
         depEnt:(r.dep_ent&&depositElsewhere(ent.id,r.canonical_name))?getDepositEntityName(ent.id,r.canonical_name):'', // FC-00085
-        fullName:r.full_name||'',displayName:r.display_name||'',nosched:r.nosched==='Yes',acctFile:_normAcctFile(r.acct_file),payrollRpt:_normPayrollRpt(r.payroll_rpt)}); // FC-00086, FC-00092, FC-00100
+        fullName:r.full_name||'',displayName:r.display_name||'',nosched:r.nosched==='Yes',acctFile:_normAcctFile(r.acct_file),payrollRpt:_normPayrollRpt(r.payroll_rpt),
+        acctAmt:_normAcctAmt(r.acct_amt),acctFrom:_normAcctAmt(r.acct_amt)?(_normWeekIso(r.acct_from)||''):''}); // FC-00086, FC-00092, FC-00100, FC-00111
     }
   });
   rows.sort((a,b)=>_tngNum(a.tng)-_tngNum(b.tng)||(a.entity<b.entity?-1:a.entity>b.entity?1:0));
   return rows;
 }
-const REGISTER_COLS=[['TNG ID','tng',11],['Name','name',24],['Entity','entity',16],['Former ID','id',15],['Employment Type','type',10],['Management','mgmt',11],['Active','active',8],['Pay Method','method',15],['Pay','pay',12],['Rate','rate',9],['Flat / Salary','flat',12],['Deposit Amount','deposit',12],['Deposit Entity','depEnt',16],['Full Name','fullName',24],['Display Name','displayName',20],['Accountant Name','acctName',22],['Aliases','aliases',24],['Note','note',30],['Deposit Hours','depHours',9]]; // FC-00103: last, so older readers keep their columns
+const REGISTER_COLS=[['TNG ID','tng',11],['Name','name',24],['Entity','entity',16],['Former ID','id',15],['Employment Type','type',10],['Management','mgmt',11],['Active','active',8],['Pay Method','method',15],['Pay','pay',12],['Rate','rate',9],['Flat / Salary','flat',12],['Deposit Amount','deposit',12],['Deposit Entity','depEnt',16],['Full Name','fullName',24],['Display Name','displayName',20],['Accountant Name','acctName',22],['Aliases','aliases',24],['Note','note',30],['Deposit Hours','depHours',9],['Accountant Amount','acctAmt',12],['Accountant From','acctFrom',12]]; // FC-00103, FC-00111: last, so older readers keep their columns
 function _registerCell(r,k){const v=r[k];if(k==='mgmt')return r.role==='Executive'?'Executive':(v?'Yes':'No');if(k==='active')return v?'Yes':'No';if(k==='rate'||k==='flat'||k==='deposit')return v==null?'':v;return v==null?'':v;}
 // FC-00079, FC-00083: every bonus, each with its week (and end week), on the register's Bonuses
 // sheet. A bonus counts only in its own week(s) (FC-00082), so keeping them all is safe.
@@ -14548,6 +14646,8 @@ function _regSubRowHtml(r,ents,linked,mainName){
     (m==='both'&&!r.depHours?f('Deposit Amount',`<input type="number" class="reg-num" min="0" step="0.01" value="${r.deposit==null?'':r.deposit}" placeholder="—" onchange="regSetDeposit('${id}',this.value)">`):'')+
     (m==='both'&&!flat?f('Deposit by hours',`<input type="number" class="reg-num" min="0" max="168" step="0.25" value="${r.depHours==null?'':r.depHours}" placeholder="off" title="Hours paid by deposit each week, to the cent (e.g. 40). The rest is paid in cash at straight time, rounded to the dollar. Blank = use the Deposit Amount." onchange="regSetDepHours('${id}',this.value)">`):'')+ // FC-00103
     ((m==='deposit'||m==='both'||r.depEnt)?f('Deposit Entity',depEntSel):'')+
+    f('Accountant amount ($/week)',`<input type="number" class="reg-num" min="0" step="0.01" value="${r.acctAmt==null?'':r.acctAmt}" placeholder="off" title="A fixed weekly amount the accountant pays by deposit, whatever the hours. The payroll reports still show the actual hours and pay, with the difference. Blank = off." onchange="regSetAcctAmt('${id}',this.value)">`)+ // FC-00111
+    (r.acctAmt!=null?f('from week of',`<input type="date" class="reg-date" value="${escHtml(r.acctFrom||'')}" title="The first week the Accountant amount applies (the Sunday that starts it). Earlier weeks pay as before." onchange="regSetAcctFrom('${id}',this.value)">`):'')+
     f('Role',_roleSelectHtml(r.role,`regSetRole('${id}',this.value)`))+ // FC-00104
     (r.nosched?'<span class="reg-pill reg-pill-ns" title="Paid every week, on no schedule">No schedule</span>':'')+
     (r.active?'':'<span class="reg-pill reg-pill-off">Inactive here</span>')+
@@ -14789,6 +14889,8 @@ function _ingestPayrollSettings(rows,colMap,includeBreaks){
     if(colMap['on payroll report']!=null)setPayrollRptChoice(importedRecord,get(row,'on payroll report'),'settings-import');
     // FC-00103: Deposit Hours. An older file has no column: left as it is.
     if(colMap['deposit hours']!=null)setDepositHours(importedRecord.entity,importedRecord.canonical_name,get(row,'deposit hours'),'settings-import');
+    // FC-00111: Accountant Amount and its start week. An older file has no columns: left as it is.
+    if(colMap['accountant amount']!=null)setAcctOverride(importedRecord.entity,importedRecord.canonical_name,get(row,'accountant amount'),colMap['accountant from']!=null?get(row,'accountant from'):undefined,'settings-import');
     // Palette (FC-00014): one preset name per entity, repeated on every employee row.
     // Valid preset name -> set session.entityPalettes[entId]; missing/invalid/absent column
     // -> leave as-is, so the entity keeps its per-code default (backward compat with files
@@ -14972,6 +15074,7 @@ function _nsPaysText(ent,rec){
   if(rosterActive[rec.id]===false)return'Not paid (inactive)';
   const row=_nsPayRow(ent,rec);if(!row)return _nsSkipped(rec)?'Not paid this week':'—';
   const bd=computePayBreakdown(row,ent.id),m=bd.method;
+  if(bd.acctOverride!=null)return _fmtUsd(bd.deposit)+' deposit (accountant amount)'+(bd.cash>0?' + $'+bd.cash+' cash':''); // FC-00111
   if(m==='cash')return'$'+bd.cash+' cash';
   if(m==='both')return _fmtUsd(bd.deposit)+' deposit + $'+bd.cash+' cash';
   if(m==='contract')return _fmtUsd(bd.deposit)+' contract check';

@@ -68,7 +68,7 @@ test('test_blank_turns_it_off_and_flat_people_are_not_affected', () => {
 test('test_deposit_hours_round_trips_through_the_register_file', async () => {
   const api = setup();
   api.setDepositHours(0, 'Cora Ctest', 40, 'register');
-  assert.equal(api.PAYROLL_SETTINGS_HEADERS[api.PAYROLL_SETTINGS_HEADERS.length - 1], 'Deposit Hours');
+  assert.equal(api.PAYROLL_SETTINGS_HEADERS[api.PAYROLL_SETTINGS_HEADERS.length - 3], 'Deposit Hours'); // FC-00111 adds two after it
   await api.exportPayrollSettingsExcel(false);
   const ps = api.__lastExcelWorkbook.worksheets.find(w => w.name === 'Payroll Settings');
   const hi = ps.rows.findIndex(r => r && r[1] && r[1].value === 'Entity');
