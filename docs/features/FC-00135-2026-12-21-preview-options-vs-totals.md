@@ -1,6 +1,6 @@
 # FC-00135 — Export preview: report options and the report's totals in separate boxes
 
-**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 Above the preview, two boxes side by side (stacked on a narrow screen): **Report options** (Show, Pay-date line, entities in the combined report, bonus table, Columns) and **On this report · ALL** (the totals grid and the number of people for the view shown).
@@ -36,3 +36,6 @@ None.
 
 ## Tests
 `tests/fc00132_136_start_newemp_exports.test.js`; updated fc00056 (tab shows the display name), fc00113–120 and fc00121–131 (two preview boxes).
+
+## As built (2026-12-21)
+- Built on main `f670db2`; 6 real weeks give the same pay; checked in a browser on the real Dec 13–19 week.

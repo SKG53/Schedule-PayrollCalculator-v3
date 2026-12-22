@@ -1,6 +1,6 @@
 # FC-00134 — Payroll tab: grouped by pay type by default
 
-**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 Every entity on the Payroll tab opens with **Group by Pay Type** on. Schedule order is still one click and is kept in the snapshot when chosen.
@@ -36,3 +36,6 @@ None.
 
 ## Tests
 `tests/fc00132_136_start_newemp_exports.test.js`; updated fc00056 (tab shows the display name), fc00113–120 and fc00121–131 (two preview boxes).
+
+## As built (2026-12-21)
+- Built on main `f670db2`; 6 real weeks give the same pay; checked in a browser on the real Dec 13–19 week.

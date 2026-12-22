@@ -844,3 +844,11 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 - FC-00128: `applyBreakAll(v)` sets and confirms every entity with data (one checkpoint).
 - FC-00129: `dayTilesData` / `_dayTilesHtml`: 7 tiles per person (ok / pending / missing / extra / off); `scheduledNoPunchDays` unchanged.
 - FC-00130/131: `intakeProgress`, entity tabs (`activeIntakeIdx`), folds for the week folder, each entity's upload/OCR area and the legend.
+
+## Added by FC-00132 to FC-00136 (2026-12-21)
+
+- FC-00132: Start tab has `#startNewWeekCard` (A new week) and `#continueWeekCard` (A week already in progress). `#payrollToolbar` (Load Employee Register, Include per-day breaks) is in `#regLoadFold` at the top of the Employee Register tab; same controls.
+- FC-00133: New employee dialog: First, Last, Display name (`newEmpDisplayName`: typed value, else first name in capitals), wage, pay method, Employment type, Accountant name; `addNewEmployee` saves display_name, acct_type and acct_name inside its one checkpoint.
+- FC-00134: `payrollSortModeOf(id)` is 'paytype' unless 'name' was chosen.
+- FC-00135: preview header is `.pv-boxes` with `.pv-opts` (Show, On the report, Columns) and `.pv-sum` (totals grid).
+- FC-00136: dates rows carry `dates:true`; the preview and the editable copy center them (Excel and PDF already did).

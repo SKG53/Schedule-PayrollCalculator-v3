@@ -1,6 +1,6 @@
 # FC-00133 — New employee: display name, employment type, accountant name, and where it goes
 
-**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The New employee dialog keeps First and Last name (the full name) and adds **Display name** (shown on tabs and reports), which starts as the first name in capitals and follows the first name until typed over; clearing it goes back to the default. Optional **Employment type** (W2 / 1099) and **Accountant name** join wage and pay method. A **Where this goes** box shows the full name and display name, the entity, ID and TNG ID (permanent), that the person is saved on the Employee Register and in its file and the Weekly Snapshot when saved, and what is still to set. Creating saves all of it in one Undo step.
@@ -36,3 +36,6 @@ None.
 
 ## Tests
 `tests/fc00132_136_start_newemp_exports.test.js`; updated fc00056 (tab shows the display name), fc00113–120 and fc00121–131 (two preview boxes).
+
+## As built (2026-12-21)
+- Built on main `f670db2`; 6 real weeks give the same pay; checked in a browser on the real Dec 13–19 week.

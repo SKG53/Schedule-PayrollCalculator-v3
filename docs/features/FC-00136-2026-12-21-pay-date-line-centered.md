@@ -1,6 +1,6 @@
 # FC-00136 — The pay-date line centered on the preview and the editable copy
 
-**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The "Deposit paid … | Cash and Check paid …" line under the title is centered and bold on the Export preview (payroll and accountant views) and in the editable copy, as it already is on the Excel and PDF files.
@@ -36,3 +36,6 @@ None.
 
 ## Tests
 `tests/fc00132_136_start_newemp_exports.test.js`; updated fc00056 (tab shows the display name), fc00113–120 and fc00121–131 (two preview boxes).
+
+## As built (2026-12-21)
+- Built on main `f670db2`; 6 real weeks give the same pay; checked in a browser on the real Dec 13–19 week.

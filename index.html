@@ -1182,7 +1182,7 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
       <p>Turn on <b>Guide Mode</b> (top right) for the checklist with a Go button for each step. In short:</p>
       <ol>
         <li>Open the tool in the usual browser.</li>
-        <li>Start tab → <b>Start a new week</b>: pick last week's Weekly Snapshot (it brings the people, rates, bonuses and settings, no hours). Or load an Employee Register file there.</li>
+        <li>Start tab → <b>Start a new week</b>: pick last week's Weekly Snapshot (it brings the people, rates, bonuses and settings, no hours). No snapshot? Load an Employee Register file on the Employee Register tab.</li>
         <li>Schedules tab: this week's schedule for each entity.</li>
         <li>Fix anything wrong in EasyClocking, then screenshot it.</li>
         <li>Actuals Intake: drop the week's folder (one subfolder per entity).</li>
@@ -1199,7 +1199,7 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
 
       <h3>The tabs</h3>
       <ul>
-        <li><b>1. Start</b> — start a new week from last week's Weekly Snapshot, continue a saved week, or load an Employee Register file.</li>
+        <li><b>1. Start</b> — a new week (from last week's Weekly Snapshot) or a week already in progress (that week's own snapshot).</li>
         <li><b>2. Schedules</b> — each entity's schedule for the week (name every entity before moving on). A schedule is optional, but it lets timecards match names and shows hours against the schedule.</li>
         <li><b>3. Actuals Intake</b> — one entity at a time: the timecard images and EasyClocking screenshots, read by OCR into one row per person per day. Rows are corrected and approved here. Only approved rows are paid.</li>
         <li><b>4. Payroll</b> — per entity: breaks, rates, pay methods, totals, bonuses, pay dates.</li>
@@ -1420,7 +1420,7 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
       <!-- FC-00050: the per-report export buttons are gone; every export is on the Downloads list. -->
       <div class="export-group-section">
         <div class="export-row" style="flex-wrap:wrap;gap:8px;align-items:center">
-          <div class="export-label">Load a settings file</div>
+          <div class="export-label">Employee Register file</div>
           <button class="btn" onclick="document.getElementById('payrollSettingsImportInput').click()" title="Re-import a Wage / Payroll Settings .xlsx. Per-day breaks are restored when the file has them and 'Include per-day breaks' is ticked on the Settings card below.">Load Employee Register (.xlsx)</button>
           <input type="file" id="payrollSettingsImportInput" accept=".xlsx,.xls" style="display:none" onchange="if(this.files[0]){importPayrollSettingsFile(this.files[0],_settingsWithBreaks());this.value='';}">
           <label style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" id="settingsImportBreaksToggle" style="width:auto;margin:0" onchange="setSettingsBreaksPref(this.checked)"> Include per-day breaks</label>
