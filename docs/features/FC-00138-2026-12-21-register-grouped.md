@@ -1,6 +1,6 @@
 # FC-00138 — Employee Register: one line per person, opening into grouped sections
 
-**Date:** 2026-12-21 · **Slice:** M · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-21 · **Slice:** M · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 Each person is one line: TNG ID, display name (full name under it when different), one chip per entity with its pay method (and Flat / Semi-monthly amount; an inactive entity is dashed and marked off), the rate, and tags (Management, Executive, W2/1099, No schedule, Accountant amount, Inactive). **Edit** opens it: **Name** (full name, display name, works at), **Pay** (hourly rate, active, on payroll report), **Accountant file** (accountant name, employment type, on accountant file, permanent note, this week's note), and one box per entity (pay method, pay, amounts, deposit, deposit entity, role, accountant amount and its week, former ID, saved name, Unlink). Open all / Close all; a search down to 3 people or fewer opens them; who is open is kept for the visit (memory only). Every control and handler is the one the table used; Add employee and Paid without a schedule are unchanged.
@@ -36,3 +36,6 @@ None.
 
 ## Tests
 `tests/fc00137_138_tiles_register.test.js`; register tests fc00084, fc00086, fc00092, fc00108 and preview tests fc00113–120, fc00121–131, fc00132–136 updated to the new labels.
+
+## As built (2026-12-21)
+- Built on main `6691616`; checked in a browser on the real Dec 13–19 week; 827 tests pass.

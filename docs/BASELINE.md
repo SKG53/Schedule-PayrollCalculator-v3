@@ -852,3 +852,8 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 - FC-00134: `payrollSortModeOf(id)` is 'paytype' unless 'name' was chosen.
 - FC-00135: preview header is `.pv-boxes` with `.pv-opts` (Show, On the report, Columns) and `.pv-sum` (totals grid).
 - FC-00136: dates rows carry `dates:true`; the preview and the editable copy center them (Excel and PDF already did).
+
+## Added by FC-00137 and FC-00138 (2026-12-21)
+
+- FC-00137: `_pvTotalsHtml` draws `.pv-tiles` (Total pay / Total paid, Deposit, Check, Cash, People; accountant: Total deposits, Gross pay, Bonuses by deposit, People) from `previewTotals()`.
+- FC-00138: `renderRegister` draws `<details class="rp">` per person (`_regPersonHtml`): summary line (TNG ID / Give TNG ID, names, `_regEntChip` per record, rate, `_regTagsHtml`), body groups Name, Pay, Accountant file, and `.rp-ent` per record from `_regSubFields` (`_regSubRowHtml` still wraps the same fields). `_regOpen` (memory), `regToggleOpen`, `regOpenAll`; a search to ≤3 people opens them.

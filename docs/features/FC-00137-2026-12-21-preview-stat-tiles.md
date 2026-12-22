@@ -1,6 +1,6 @@
 # FC-00137 — Export preview: the report's figures as tiles
 
-**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-21 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The "On this report" box shows tiles instead of a plain grid: a wide **Total pay** tile (Total paid with bonuses), then Deposit, Check, Cash and People, each with a colour edge matching the report (Cash yellow). With bonuses each tile shows what is paid, and under it "pay $X + bonuses $Y". Accountant view: Total deposits, Gross pay, Bonuses by deposit, People.
@@ -36,3 +36,6 @@ None.
 
 ## Tests
 `tests/fc00137_138_tiles_register.test.js`; register tests fc00084, fc00086, fc00092, fc00108 and preview tests fc00113–120, fc00121–131, fc00132–136 updated to the new labels.
+
+## As built (2026-12-21)
+- Built on main `6691616`; checked in a browser on the real Dec 13–19 week; 827 tests pass.
