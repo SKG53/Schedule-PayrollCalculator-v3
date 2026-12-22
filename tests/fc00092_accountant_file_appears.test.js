@@ -152,7 +152,7 @@ test('test_register_dropdown_history_and_undo', () => {
   const other = api.regToggleEntity(a, 1, true); // Avery also works at Beta Test
   api.setTab('register');
   let h = api.__sandbox.document.getElementById('registerHost').innerHTML;
-  assert.match(h, /<th>Type<\/th><th>On accountant file<\/th><th>On payroll report<\/th><th>Rate<\/th>/);
+  assert.match(h, /<span class="rp-fl">Employment type<\/span>[\s\S]*<span class="rp-fl">On accountant file<\/span>/); // FC-00138
   assert.ok(h.includes(`setPersonField('${a}','acct_file',this.value)`));
   api.setPersonField(a, 'acct_file', 'Never');
   assert.deepEqual([api.session.roster.byId[a].acct_file, api.session.roster.byId[other.id].acct_file], ['Never', 'Never'], 'one value per person');

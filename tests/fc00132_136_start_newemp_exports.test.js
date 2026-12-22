@@ -83,9 +83,9 @@ test('fc135_options_and_totals_in_separate_boxes', () => {
   assert.match(opts, /Report options/);
   assert.match(opts, />Show</);
   assert.match(opts, />On the report</);
-  assert.doesNotMatch(opts, /pv-grid/, 'no totals among the options');
+  assert.doesNotMatch(opts, /pv-tile/, 'no totals among the options');
   assert.match(sum, /On this report · ALL/);
-  assert.match(sum, /class="pv-grid"/);
+  assert.match(sum, /class="pv-tiles"/);
 });
 
 test('fc136_pay_date_line_centered_in_preview', () => {

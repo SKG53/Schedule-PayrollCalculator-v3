@@ -545,6 +545,56 @@ img.tc-thumb.tc-thumb-small{cursor:default;outline:1px dashed #F59E0B}
 .info-chip.ns-chip .hrs{font-size:15px;white-space:nowrap}
 .reg-in{width:100%;min-width:110px;font-size:12px}
 /* FC-00086: the Employee Register tab, in the Payroll tab's look */
+.rp-head{display:grid;grid-template-columns:110px minmax(160px,1.1fr) minmax(220px,2fr) 90px minmax(80px,1fr) 60px;gap:10px;align-items:center;padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)} /* FC-00138 */
+.rp-head-btns{display:flex;gap:6px;margin-left:auto}
+.rp-list .rp-head{background:var(--bg)}
+.rp-list{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:10px}
+.rp{border-bottom:1px solid var(--border);background:var(--surface)}
+.rp:last-child{border-bottom:0}
+.rp-sum{display:grid;grid-template-columns:110px minmax(160px,1.1fr) minmax(220px,2fr) 90px minmax(80px,1fr) 60px;gap:10px;align-items:center;padding:9px 12px;cursor:pointer;list-style:none}
+.rp-sum::-webkit-details-marker{display:none}
+.rp-sum:hover{background:var(--bg)}
+.rp[open]>.rp-sum{background:var(--bg);border-bottom:1px solid var(--border)}
+.rp-tng{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px}
+.rp-who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.rp-who b{font-size:14px}
+.rp-full{font-size:12px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-chips{display:flex;flex-wrap:wrap;gap:4px}
+.rp-chip{font-size:11.5px;border:1px solid var(--border);border-radius:999px;padding:2px 8px;background:var(--surface);white-space:nowrap}
+.rp-chip b{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--blue);margin-right:2px}
+.rp-chip-off{opacity:.55;border-style:dashed}
+.rp-chip i{font-style:normal;color:var(--red);font-size:10px}
+.rp-rate{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;text-align:right}
+.rp-rate small{font-weight:400;color:var(--text3)}
+.rp-rate.rp-flat{color:var(--text3);font-weight:400}
+.rp-rate.rp-missing{color:var(--amber)}
+.rp-tags{display:flex;flex-wrap:wrap;gap:4px}
+.rp-tag{font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 6px;background:#EEF2FF;color:#3730A3}
+.rp-tag-role{background:#FEF3C7;color:#92400E}
+.rp-tag-ns{background:#DCFCE7;color:#166534}
+.rp-tag-off{background:#F3F4F6;color:#6B7280}
+.rp-open{font-size:12px;color:var(--blue);font-weight:600}
+.rp-open::after{content:' ▾'}
+.rp[open] .rp-open::after{content:' ▴'}
+.rp-body{padding:12px 14px 14px;background:var(--bg)}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rp-sec{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.rp-sec h5{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text3);margin:0 0 8px}
+.rp-f{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
+.rp-fl{color:var(--text2);font-size:12px}
+.rp-hint{grid-column:2;font-size:10.5px;color:var(--text3);margin-top:-4px}
+.rp-f .reg-txt,.rp-f .reg-sel,.rp-f .reg-num{width:100%;box-sizing:border-box}
+.rp-ents{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
+.rp-ent{border-left:4px solid var(--blue)}
+.rp-ent h5{color:var(--text);font-size:12px}
+.rp-ent .reg-subline{display:flex;flex-direction:column;align-items:stretch;gap:6px;border:0;padding:0;margin:0;background:none}
+.rp-ent .reg-f{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;justify-items:start;gap:8px;margin:0}
+.rp-ent .reg-fl{text-transform:none;letter-spacing:0;font-size:12px;color:var(--text2);font-weight:400}
+.rp-ent .reg-f .reg-sel,.rp-ent .reg-f .reg-num,.rp-ent .reg-f .reg-date{width:100%;max-width:220px;box-sizing:border-box;justify-self:stretch}
+.rp-ent .reg-pill,.rp-ent .reg-unlink{align-self:flex-start}
+.rp.reg-inactive .rp-who b{color:var(--text3)}
+html[data-theme=dark] .rp-tag{background:#2C2E35;color:var(--text)}
+@media(max-width:900px){.rp-head{display:none}.rp-sum{grid-template-columns:90px 1fr auto}.rp-chips,.rp-tags{grid-column:1 / -1}}
 .reg-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px}
 .reg-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
 .reg-card-head h3{font-size:16px;font-weight:700;margin:0}
@@ -732,6 +782,19 @@ table.review input.box-edited{background:#BFDBFE;border-color:#2563EB;color:#1E3
 .exp-packet-name.edited{border-color:var(--amber)}
 .exp-packet-list{margin:0 0 0 18px;font-size:12px;color:var(--text2);columns:2}
 .pv-controls{display:flex;flex-direction:column;gap:8px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg)} /* FC-00114 */
+.pv-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:4px} /* FC-00137 */
+.pv-tile{border:1px solid var(--border);border-left:4px solid var(--text3);border-radius:8px;padding:8px 10px;background:var(--surface)}
+.pv-t-l{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3)}
+.pv-t-v{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;color:var(--text);margin-top:2px;white-space:nowrap}
+.pv-t-s{font-size:10.5px;color:var(--text3);margin-top:2px}
+.pv-t-total{grid-column:1 / -1;border-left-color:var(--text);background:var(--bg)}
+.pv-t-total .pv-t-v{font-size:24px}
+.pv-t-dep{border-left-color:var(--blue)}
+.pv-t-check{border-left-color:#7C3AED}
+.pv-t-cash{border-left-color:#E2B007;background:#FFF9E0}
+.pv-t-bonus{border-left-color:var(--green)}
+.pv-t-people{border-left-color:var(--text3)}
+html[data-theme=dark] .pv-t-cash{background:#33301F}
 .pv-boxes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:start} /* FC-00135 */
 @media(max-width:900px){.pv-boxes{grid-template-columns:1fr}}
 .pv-boxes .pv-controls{margin:0 0 10px;height:calc(100% - 10px);box-sizing:border-box}
@@ -6787,12 +6850,16 @@ function previewTotals(){
   }finally{_exportScope=prev;}
 }
 function _pvTotalsHtml(){
-  // FC-00121: one small grid for the view shown: Pay, Bonuses and Paid by Total / Deposit / Check / Cash.
+  // FC-00137: the report's figures as tiles: one big number each, colour-keyed like the report's
+  // columns; with bonuses each tile shows what is paid and, under it, pay + bonuses.
   const t=previewTotals(),m=v=>escHtml(_fmtUsd(v||0));
-  if(t.acct)return`<div class="pv-group"><div class="pv-lbl">Totals</div><table class="pv-grid"><tr><th></th><th>Amount</th></tr><tr><td>Gross pay</td><td>${m(t.pay)}</td></tr><tr><td>Bonuses by deposit</td><td>${m(t.bonuses)}</td></tr><tr class="pv-paid"><td>Total deposits</td><td>${m(t.deposits)}</td></tr></table><div class="pv-people"><b>${t.people}</b> people</div></div>`;
-  const row=(l,v,cls)=>`<tr${cls?' class="'+cls+'"':''}><td>${l}</td><td>${m(v.total!=null?v.total:v.amount)}</td><td>${m(v.deposit)}</td><td>${m(v.check)}</td><td>${m(v.cash)}</td></tr>`;
+  const tile=(cls,label,big,sub,title)=>`<div class="pv-tile ${cls}"${title?` title="${escHtml(title)}"`:''}><div class="pv-t-l">${label}</div><div class="pv-t-v">${big}</div>${sub?`<div class="pv-t-s">${sub}</div>`:''}</div>`;
+  const people=`<div class="pv-tile pv-t-people"><div class="pv-t-l">People</div><div class="pv-t-v">${t.people}</div></div>`;
+  if(t.acct)return`<div class="pv-tiles">${tile('pv-t-total','Total deposits',m(t.deposits),'','Every deposit on the accountant file')}${tile('pv-t-dep','Gross pay',m(t.pay))}${tile('pv-t-bonus','Bonuses by deposit',m(t.bonuses))}${people}</div>`;
   const hasB=!!(t.bonuses&&t.bonuses.amount);
-  return`<div class="pv-group"><div class="pv-lbl">Totals</div><table class="pv-grid"><tr><th></th><th>Total</th><th>Deposit</th><th>Check</th><th>Cash</th></tr>${row('Pay',t)}${hasB?row('Bonuses',t.bonuses)+row('Paid',t.paid,'pv-paid'):''}</table><div class="pv-people"><b>${t.people}</b> people</div></div>`;
+  const k=(cls,label,key)=>{const paid=key==='total'?(t.paid.amount!=null?t.paid.amount:t.paid.total):t.paid[key],pay=t[key],bon=key==='total'?t.bonuses.amount:t.bonuses[key];
+    return tile(cls,label,m(hasB?paid:pay),hasB&&bon?`pay ${m(pay)} + bonuses ${m(bon)}`:'');};
+  return`<div class="pv-tiles">${k('pv-t-total',hasB?'Total paid':'Total pay','total')}${k('pv-t-dep','Deposit','deposit')}${k('pv-t-check','Check','check')}${k('pv-t-cash','Cash','cash')}${people}</div>`;
 }
 // ---- FC-00077: the report's columns, as chips above the preview ----
 // One chip per column in the pool, in the report's order: tick to include, drag to move. The
@@ -15846,12 +15913,14 @@ function _regEntityPicker(p,ents){
   return`<details class="reg-ents"><summary title="Entities this person works at">${names.length?names.map(n=>`<span class="reg-pill">${escHtml(n)}</span>`).join(''):'<span class="reg-muted">none active</span>'}</summary><div class="reg-ents-list">${ents.map(e=>`<label><input type="checkbox"${on.has(e.id)?' checked':''} onchange="regToggleEntity('${id}',${e.id},this.checked)"> ${escHtml(e.name)}</label>`).join('')}</div></details>`;
 }
 function _regSubRowHtml(r,ents,linked,mainName){
+  return`<tr class="reg-sub${r.active?'':' reg-inactive'}" data-rec="${escHtml(r.id)}"><td></td><td colspan="10"><div class="reg-subline"><span class="reg-subent">${escHtml(r.entity)} <span class="reg-code">${escHtml(r.code)}</span></span>`+_regSubFields(r,ents,linked,mainName)+`</div></td></tr>`;
+}
+// FC-00138: one entity record's fields (pay method, pay, amounts, deposit, role, accountant amount).
+function _regSubFields(r,ents,linked,mainName){
   const id=escJs(r.id),flat=r.pay!=='Hourly',m=payMethod[r.id]||'deposit',payKey=r.pay==='Hourly'?'hourly':r.pay==='Flat'?'flat':'semi';
   const f=(label,html)=>`<span class="reg-f"><span class="reg-fl">${label}</span>${html}</span>`;
   const depEntSel=`<select class="reg-sel reg-dep" title="The entity that pays this person's deposit (cash stays with the entity they work at)" onchange="regSetDepEnt('${id}',this.value)"><option value=""${r.depEnt?'':' selected'}>${escHtml(r.entity)} (works here)</option>${ents.filter(e=>e.id!==r.entityId).map(e=>`<option value="${escHtml(e.name)}"${r.depEnt===e.name?' selected':''}>${escHtml(e.name)}</option>`).join('')}</select>`;
-  return`<tr class="reg-sub${r.active?'':' reg-inactive'}" data-rec="${escHtml(r.id)}"><td></td><td colspan="10"><div class="reg-subline">`+
-    `<span class="reg-subent">${escHtml(r.entity)} <span class="reg-code">${escHtml(r.code)}</span></span>`+
-    (_aliasNorm(r.name)!==_aliasNorm(mainName||r.name)?f('Saved name',`<span class="reg-saved" title="The name on schedules and timecards at this entity">${escHtml(r.name)}</span>`):'')+
+  return(_aliasNorm(r.name)!==_aliasNorm(mainName||r.name)?f('Saved name',`<span class="reg-saved" title="The name on schedules and timecards at this entity">${escHtml(r.name)}</span>`):'')+
     f('Former ID',`<span class="reg-former">${escHtml(r.id)}</span>`)+
     f('Pay Method',`<select class="reg-sel" onchange="regSetMethod('${id}',this.value)">${REG_METHODS.map(v=>`<option value="${v}"${m===v?' selected':''}>${escHtml(_WOW_METHOD[v])}</option>`).join('')}</select>`)+
     f('Pay',`<select class="reg-sel" onchange="regSetPay('${id}',this.value)">${REG_PAY.map(([v,l])=>`<option value="${v}"${payKey===v?' selected':''}>${l}</option>`).join('')}</select>`)+
@@ -15864,8 +15933,65 @@ function _regSubRowHtml(r,ents,linked,mainName){
     f('Role',_roleSelectHtml(r.role,`regSetRole('${id}',this.value)`))+ // FC-00104
     (r.nosched?'<span class="reg-pill reg-pill-ns" title="Paid every week, on no schedule">No schedule</span>':'')+
     (r.active?'':'<span class="reg-pill reg-pill-off">Inactive here</span>')+
-    (linked?`<button class="btn btn-small reg-unlink" onclick="unlinkPerson('${id}')" title="Give this entity's record its own TNG ID">Unlink</button>`:'')+
-    `</div></td></tr>`;
+    (linked?`<button class="btn btn-small reg-unlink" onclick="unlinkPerson('${id}')" title="Give this entity's record its own TNG ID">Unlink</button>`:'');
+}
+// ================================================================
+// FC-00138 — The register as one line per person that opens into grouped sections
+// ================================================================
+// The line shows who the person is and how they are paid (TNG ID, display name, full name, one chip
+// per entity with its pay method, the rate, tags). Opening it shows the same controls as before in
+// four groups: Name, Pay, Accountant file and reports, and one box per entity. Which people are
+// open is kept in memory for this visit only.
+const _regOpen=new Set();
+function regToggleOpen(key,open){if(open)_regOpen.add(String(key));else _regOpen.delete(String(key));}
+function regOpenAll(open){_registerVisiblePeople().forEach(p=>regToggleOpen(p.key,open));renderRegister();}
+function _regMoneyShort(v){return v==null||v===''?'':_fmtUsd(+v).replace(/\.00$/,'');}
+function _regEntChip(r){
+  const m=payMethod[r.id]||'deposit',bits=[_WOW_METHOD[m]||m];
+  if(r.pay!=='Hourly')bits.push((r.pay==='Semi-monthly'?'Semi-monthly ':'Flat ')+_regMoneyShort(r.flat));
+  return`<span class="rp-chip${r.active?'':' rp-chip-off'}" title="${escHtml(r.entity+' · '+bits.join(' · ')+(r.active?'':' · inactive here'))}"><b>${escHtml(r.code||r.entity)}</b> ${escHtml(bits.join(' · '))}${r.active?'':' <i>off</i>'}</span>`;
+}
+function _regTagsHtml(p){
+  const t=[],roles=new Set(p.recs.map(r=>_roleLabel(r.role)).filter(x=>x&&x!=='Employee'));
+  roles.forEach(x=>t.push(`<span class="rp-tag rp-tag-role">${escHtml(x)}</span>`));
+  if(p.type)t.push(`<span class="rp-tag">${escHtml(p.type)}</span>`);
+  if(p.recs.some(r=>r.nosched))t.push('<span class="rp-tag rp-tag-ns" title="Paid every week, on no schedule">No schedule</span>');
+  if(p.recs.some(r=>r.acctAmt!=null))t.push('<span class="rp-tag" title="A fixed weekly amount on the accountant file">Accountant amount</span>');
+  if(!p.active)t.push('<span class="rp-tag rp-tag-off">Inactive</span>');
+  return t.join('');
+}
+function _regPersonHtml(p,ents,openAll){
+  const id=escJs(p.id),ph=escHtml(p.name),key=String(p.key),open=openAll||_regOpen.has(key);
+  const fld=(label,html,hint)=>`<label class="rp-f"><span class="rp-fl">${label}</span>${html}${hint?`<span class="rp-hint">${hint}</span>`:''}</label>`;
+  const rate=p.hourly?(p.rate==null?'<span class="rp-rate rp-missing">no rate</span>':`<span class="rp-rate">${escHtml(_fmtUsd(+p.rate))}<small>/hr</small></span>`):'<span class="rp-rate rp-flat">flat</span>';
+  const linked=p.recs.length>1&&!!p.tng;
+  const sum=`<summary class="rp-sum">
+      <span class="rp-tng reg-tng">${escHtml(p.tng||'pending')}${p.tng?'':`<button class="mini-btn tng-give" onclick="event.preventDefault();giveTngIdById('${id}')" title="Number this person now (FC-00107)">Give TNG ID</button>`}</span>
+      <span class="rp-who"><b>${escHtml(p.displayName||p.name)}</b>${p.fullName&&_aliasNorm(p.fullName)!==_aliasNorm(p.displayName||p.name)?`<span class="rp-full">${escHtml(p.fullName)}</span>`:''}</span>
+      <span class="rp-chips">${p.recs.map(_regEntChip).join('')}</span>
+      ${rate}
+      <span class="rp-tags">${_regTagsHtml(p)}</span>
+      <span class="rp-open">Edit</span>
+    </summary>`;
+  const name=`<section class="rp-sec"><h5>Name</h5>
+      ${fld('Full name',`<input type="text" class="reg-txt reg-name-in" value="${escHtml(p.fullName)}" placeholder="${ph}" title="Full Name (blank: ${ph})" onchange="setPersonField('${id}','full_name',this.value)">`)}
+      ${fld('Display name',`<input type="text" class="reg-txt" value="${escHtml(p.displayName)}" placeholder="${ph}" title="Display Name: the name shown for this person (blank: ${ph})" onchange="setPersonField('${id}','display_name',this.value)">`,'shown on tabs and reports')}
+      ${fld('Works at',_regEntityPicker(p,ents))}
+    </section>`;
+  const pay=`<section class="rp-sec"><h5>Pay</h5>
+      ${fld('Hourly rate',p.hourly?`<input type="number" class="reg-num" min="0" step="0.01" value="${p.rate==null?'':p.rate}" placeholder="rate" title="One hourly rate for this person at every entity" onchange="regSetRate('${id}',this.value)">`:'<span class="reg-muted" title="Paid a flat amount">— paid a flat amount</span>','one rate at every entity')}
+      ${fld('Active',`<select class="reg-sel" onchange="setPersonActive('${id}',this.value==='yes')"><option value="yes"${p.active?' selected':''}>Yes</option><option value="no"${p.active?'':' selected'}>No</option></select>`)}
+      ${fld('On payroll report',_regPayrollRptSel(p))}
+    </section>`;
+  const acct=`<section class="rp-sec"><h5>Accountant file</h5>
+      ${fld('Accountant name',p.showAcct?`<input type="text" class="reg-txt" value="${escHtml(p.acctName)}" placeholder="${ph}" title="The name on the accountant file (blank: ${ph})" onchange="setPersonField('${id}','acct_name',this.value)">`:'<span class="reg-muted" title="Only for Deposit or Deposit + Cash">— not paid by deposit</span>')}
+      ${fld('Employment type',`<select class="reg-sel" onchange="setPersonField('${id}','acct_type',this.value)"><option value=""${p.type?'':' selected'}>—</option><option${p.type==='W2'?' selected':''}>W2</option><option${p.type==='1099'?' selected':''}>1099</option></select>`)}
+      ${fld('On accountant file',_regAcctFileSel(p))}
+      ${fld('Permanent note',`<input type="text" class="reg-txt reg-note-in" value="${escHtml(p.note)}" title="Permanent note: prints on the accountant file every week" onchange="setPersonField('${id}','acct_note',this.value)">`,'every week')}
+      ${fld('This week\'s note',_regWeekNoteHtml(p))}
+    </section>`;
+  const recs=p.recs.map(r=>`<section class="rp-sec rp-ent${r.active?'':' reg-inactive'}" data-rec="${escHtml(r.id)}"><h5>${escHtml(r.entity)} <span class="reg-code">${escHtml(r.code)}</span></h5><div class="reg-subline">${_regSubFields(r,ents,linked,p.name)}</div></section>`).join('');
+  return`<details class="rp${p.active?'':' reg-inactive'}" data-person="${escHtml(key)}"${open?' open':''} ontoggle="regToggleOpen(${escHtml(JSON.stringify(key))},this.open)">${sum}<div class="rp-body"><div class="rp-grid">${name}${pay}${acct}</div><div class="rp-ents">${recs}</div></div></details>`;
 }
 function renderRegister(){
   const host=document.getElementById('registerHost');if(!host)return;
@@ -15873,23 +15999,8 @@ function renderRegister(){
   if(_kpWrap(host,()=>renderRegister()))return; // FC-00091
   const people=_registerVisiblePeople();
   const ents=entities.filter(e=>e.name);
-  const body=people.map(p=>{
-    const id=escJs(p.id),ph=escHtml(p.name);
-    const main=`<tr class="reg-person${p.active?'':' reg-inactive'}" data-person="${escHtml(p.key)}">
-      <td class="reg-tng">${escHtml(p.tng||'pending')}${p.tng?'':`<button class="mini-btn tng-give" onclick="giveTngIdById('${id}')" title="Number this person now (FC-00107)">Give TNG ID</button>`}</td>
-      <td><input type="text" class="reg-txt reg-name-in" value="${escHtml(p.fullName)}" placeholder="${ph}" title="Full Name (blank: ${ph})" onchange="setPersonField('${id}','full_name',this.value)"></td>
-      <td><input type="text" class="reg-txt" value="${escHtml(p.displayName)}" placeholder="${ph}" title="Display Name: the name shown for this person (blank: ${ph})" onchange="setPersonField('${id}','display_name',this.value)"></td>
-      <td>${p.showAcct?`<input type="text" class="reg-txt" value="${escHtml(p.acctName)}" placeholder="${ph}" title="The name on the accountant file (blank: ${ph})" onchange="setPersonField('${id}','acct_name',this.value)">`:'<span class="reg-muted" title="Only for Deposit or Deposit + Cash">—</span>'}</td>
-      <td><select class="reg-sel" onchange="setPersonField('${id}','acct_type',this.value)"><option value=""${p.type?'':' selected'}>—</option><option${p.type==='W2'?' selected':''}>W2</option><option${p.type==='1099'?' selected':''}>1099</option></select></td>
-      <td>${_regAcctFileSel(p)}</td>
-      <td>${_regPayrollRptSel(p)}</td>
-      <td>${p.hourly?`<input type="number" class="reg-num" min="0" step="0.01" value="${p.rate==null?'':p.rate}" placeholder="rate" title="One hourly rate for this person at every entity" onchange="regSetRate('${id}',this.value)">`:'<span class="reg-muted" title="Paid a flat amount">—</span>'}</td>
-      <td><select class="reg-sel" onchange="setPersonActive('${id}',this.value==='yes')"><option value="yes"${p.active?' selected':''}>Yes</option><option value="no"${p.active?'':' selected'}>No</option></select></td>
-      <td><input type="text" class="reg-txt reg-note-in" value="${escHtml(p.note)}" title="Permanent note: prints on the accountant file every week" onchange="setPersonField('${id}','acct_note',this.value)"></td>
-      <td>${_regWeekNoteHtml(p)}</td>
-      <td>${_regEntityPicker(p,ents)}</td></tr>`;
-    return main+p.recs.map(r=>_regSubRowHtml(r,ents,p.recs.length>1&&!!p.tng,p.name)).join('');
-  }).join('');
+  const openAll=people.length<=3&&!!_regFilter.q; // FC-00138: a search down to a few people opens them
+  const body=people.map(p=>_regPersonHtml(p,ents,openAll)).join('');
   const cands=samePersonCandidates();
   const entOf=r=>escHtml(_regEntName(r.entity));
   const candHtml=cands.length?`<div class="reg-cands"><b>Same person at two entities?</b> Link only the ones that are one person; each keeps its own pay method at each entity, and the hourly rate is one per person.<ul>${cands.map(c=>`<li><span>${escHtml(c.a.canonical_name)} <span class="reg-muted">${entOf(c.a)} · ${escHtml(c.a.tng||'pending')}</span> and ${escHtml(c.b.canonical_name)} <span class="reg-muted">${entOf(c.b)} · ${escHtml(c.b.tng||'pending')}</span></span> <button class="btn btn-small" onclick="linkSamePerson('${escJs(c.a.id)}','${escJs(c.b.id)}')">Link as one person</button> <button class="btn btn-small" title="They are two people: this pair is not suggested again (kept in the Employee Register file)" onclick="markNotSamePerson('${escJs(c.a.id)}','${escJs(c.b.id)}')">Not the same person</button></li>`).join('')}</ul></div>`:'';
@@ -15904,8 +16015,9 @@ function renderRegister(){
       <select class="reg-sel" onchange="setRegisterFilter('entity',this.value)"><option value="">All entities</option>${ents.map(e=>`<option value="${e.id}"${String(_regFilter.entity)===String(e.id)?' selected':''}>${escHtml(e.name)}</option>`).join('')}</select>
       <select class="reg-sel" onchange="setRegisterFilter('status',this.value)">${[['active','Active'],['inactive','Inactive'],['all','Active and inactive']].map(([v,l])=>`<option value="${v}"${_regFilter.status===v?' selected':''}>${l}</option>`).join('')}</select>
       <span class="reg-muted">${people.length} shown</span>
+      <span class="rp-head-btns"><button class="btn btn-small" onclick="regOpenAll(true)">Open all</button><button class="btn btn-small" onclick="regOpenAll(false)">Close all</button></span>
     </div>${candHtml}${_rateConflictHtml()}${_nsReminderHtml(false)}
-    <div class="reg-scroll"><table class="reg-table"><thead><tr><th>TNG ID</th><th>Full Name</th><th>Display Name</th><th>Accountant Name</th><th>Type</th><th>On accountant file</th><th>On payroll report</th><th>Rate</th><th>Active</th><th>Permanent Note</th><th>This Week's Note</th><th>Entity</th></tr></thead><tbody>${body||'<tr><td colspan="12" class="reg-empty">Nobody yet: load the Employee Register (settings file) or a schedule.</td></tr>'}</tbody></table></div>
+    <div class="rp-list"><div class="rp-head"><span>TNG ID</span><span>Name</span><span>Works at · pay method</span><span style="text-align:right">Rate</span><span></span><span></span></div>${body||'<div class="reg-empty">Nobody yet: load the Employee Register file (top of this tab), start a new week from a Weekly Snapshot, or add someone below.</div>'}</div>
     ${_regAddHtml()}
     <div class="reg-codes">Entity codes (fixed once someone is numbered under them): ${ents.map(e=>escHtml(e.name)+' <b>'+escHtml(_entityCodeFor(e.id))+'</b>').join(' · ')||'—'}</div>
   </div>

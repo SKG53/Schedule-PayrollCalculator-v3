@@ -52,7 +52,7 @@ test('test_register_shows_both_note_boxes', () => {
   const api = setup();
   api.setTab('register');
   const h = api.__sandbox.document.getElementById('registerHost').innerHTML;
-  assert.match(h, /<th>Permanent Note<\/th><th>This Week's Note<\/th>/);
+  assert.match(h, /<span class="rp-fl">Permanent note<\/span>[\s\S]*<span class="rp-fl">This week's note<\/span>/); // FC-00138
   assert.match(h, /onchange="setPersonWeekNote\('[^']+',this\.value\)"/);
   assert.match(h, /title="Permanent note: prints on the accountant file every week"/);
 });

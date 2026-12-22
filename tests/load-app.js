@@ -606,7 +606,9 @@ function loadApp(opts) {
       _normMgmt, _roleLabel, isExecutive, roleOf, setRole, regSetRole, _roleSelectHtml, _reportModel, _acctSpec, PAYROLL_SETTINGS_HEADERS,
       // FC-00113 to FC-00120
       payDatesShown, setPayDatesShown, _reportDatesLine, _ingestToolSettings, renderFc00013PreviewPanel, previewTotals, _pvControlsHtml, payCardKey, setPayCardKey, renderDownloadsPanel, _syncDownloads, exportCardNow, defaultPacketName, packetName, setPacketName, packetPlan, buildPacketFiles, downloadPacket, buildSnapshot, openSnapshotData, guideStatus, guideTick, guideOn, setGuideMode, toggleGuideMode, _guideHtml, renderGuide, currentTheme, toggleTheme, applyTheme, openReadme, closeReadme, setPayDateByHand,
-      // FC-00132 to FC-00136
+      // FC-00137, FC-00138
+    regToggleOpen, regOpenAll, renderRegister, setRegisterFilter, registerPeople, previewTotals, _fmtUsd,
+    // FC-00132 to FC-00136
     newEmpDefaultDisplay, newEmpDisplayName, payrollSortModeOf, setPayrollSortMode,
     // FC-00121 to FC-00131
       dayTilesData, _dayTilesHtml, _pvViewLabel, _pvTotalsHtml, _settingsAdvancedHtml, renderSettingsAdvanced, _tabGuideHtml, renderTabGuides, applyBreakAll, _breakAllHtml, intakeProgress, setIntakeEntity, _intakeTabsHtml, renderIntake, renderReviewSummary, startNewWeekFromSnapshot, _carryFromSnapshot, _noteBlankState, fileLabelState, _markSaved, EXP_ORDER, PACKET_FOLDERS, getUndoLabel: () => (session.checkpoints||[]).slice(-1)[0], getActiveIntakeIdx: () => activeIntakeIdx, setDirty: v => { _dirty = v; }, getDirty: () => _dirty,

@@ -15,14 +15,14 @@ test('fc121_all_label_and_totals_grid', () => {
   api.renderFc00013PreviewPanel();
   let h = api.__sandbox.document.getElementById('fc13PreviewHost').innerHTML;
   assert.match(h, /onclick="setPreviewKey\('payroll'\)">ALL<\/button>/);
-  assert.match(h, /class="pv-lbl">Totals<\/div><table class="pv-grid">/);
+  assert.match(h, /<div class="pv-tiles">/); // FC-00137: tiles replace the grid
   assert.ok(h.indexOf('pv-opts') < h.indexOf('pv-sum'), 'FC-00135: options first, totals in their own box');
-  assert.doesNotMatch(h, /<tr class="pv-paid">/, 'no Paid row without bonuses');
+  assert.match(h, /<div class="pv-t-l">Total pay<\/div>/, 'no bonuses: Total pay'); assert.doesNotMatch(h, /class="pv-t-s"/);
   api.addBonus(0, 'Avery Atest', { type: 'specialty', amount: 50, pay: 'deposit' });
   api.renderFc00013PreviewPanel();
   h = api.__sandbox.document.getElementById('fc13PreviewHost').innerHTML;
-  assert.match(h, /<tr><td>Bonuses<\/td><td>\$50\.00<\/td><td>\$50\.00<\/td>/);
-  assert.match(h, /<tr class="pv-paid"><td>Paid<\/td>/);
+  assert.match(h, /<div class="pv-t-l">Total paid<\/div>/);
+  assert.match(h, /<div class="pv-t-s">pay \$[\d,.]+ \+ bonuses \$50\.00<\/div>/);
 });
 
 test('fc122_exports_tab_holds_preview_and_files', () => {

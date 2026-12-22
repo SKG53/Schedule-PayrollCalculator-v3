@@ -51,7 +51,7 @@ test('fc114_preview_controls_and_totals', () => {
   assert.equal(t.total, 525 + 510 + 510 + 150 + 532 + 320);
   assert.equal(t.bonuses.amount, 50);
   assert.equal(t.paid.deposit, Math.round((t.deposit + 50) * 100) / 100);
-  assert.match(h, /class="pv-grid"/); // FC-00121: a grid under Show
+  assert.match(h, /class="pv-tiles"/); // FC-00137: the totals as tiles
   // One entity: its own totals.
   api.setPreviewKey('payroll:1');
   assert.equal(api.previewTotals().people, 1);
