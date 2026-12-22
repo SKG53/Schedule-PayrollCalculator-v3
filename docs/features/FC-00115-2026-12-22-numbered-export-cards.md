@@ -1,6 +1,6 @@
 # FC-00115 — Export cards numbered in order, one payroll card with a dropdown, no batch ticks, red PDF
 
-**Date:** 2026-12-22 · **Slice:** M · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-22 · **Slice:** M · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 1. The cards are numbered in the order to export them: **1 Payroll report, 2 Reviewed timecards, 3 Accountant file, 4 Employee Register, 5 Tool Settings, 6 Weekly Snapshot.**
@@ -42,3 +42,6 @@ None.
 ## Tests
 `tests/fc00113_120_exports_guide.test.js` (fc115); fc00040, fc00059, fc00081, fc00093, fc00109 updated.
 
+## As built (2026-12-22)
+- Built on main `51b8b00` with FC-00112 to FC-00120 together.
+- As specified.

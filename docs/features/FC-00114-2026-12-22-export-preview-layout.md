@@ -1,6 +1,6 @@
 # FC-00114 — The Export preview, reorganized: what to show, what is on it, its columns, its totals
 
-**Date:** 2026-12-22 · **Slice:** M · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-22 · **Slice:** M · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The preview's controls are one panel in three labelled groups:
@@ -43,3 +43,6 @@ None.
 ## Tests
 `tests/fc00113_120_exports_guide.test.js` (fc114); fc00092 updated for the Show buttons.
 
+## As built (2026-12-22)
+- Built on main `51b8b00` with FC-00112 to FC-00120 together.
+- The Columns group starts folded; its state is kept while the page is open.

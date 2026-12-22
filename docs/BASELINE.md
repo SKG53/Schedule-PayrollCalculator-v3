@@ -816,3 +816,18 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 - Register file: last columns Accountant Amount, Accountant From (older files: left as is).
 - Report columns `acctAmt` (Accountant) and `acctDiff` (Difference), auto like Deposit Entity; Excel Difference is a live ROUND(Deposit+Check+Cash−Total); the PDF's type shrinks by the room they take.
 - `_acctLine`: kind salary, salary = the amount.
+
+## Added by FC-00112 to FC-00120 (2026-12-22)
+
+- FC-00112: every export row carries `_payBd` (pay before bonuses, Accountant amount applied); `_reportData()` gives the payroll reports' rows with `_breakdown = _payBd` and `_fullBd`. The main table never includes a bonus; Bonus is not in the column pool (older settings words ignore it).
+- FC-00112: the bonus table (`_bonusModel` → `_bonusFlatRows`) is drawn by `_writeBonusXl` (Bonuses sheet after Report; PAY reads the Report sheet's all-entity totals; live SUMs), `_writeBonusPdf` (its own page) and `_bonusPreviewModel` (under the preview). Summary PAY, BONUSES, [BONUSES NOT SHOWN — ENTITY], PAID; PAID equals what `payParts` pays. "Rounded with pay" lines carry any rounding. Cash envelope = full cash, for people with a cash bonus.
+- FC-00112: Tool Setting "Payroll report · Bonuses hidden for" (entity names or None): hidden entities are not listed but counted.
+- FC-00112: accountant file: no Bonus column; Gross Total = `payGross` (pay); `gross` stays pay + deposit bonus for the tie-out; deposit bonuses listed below (same columns, own PDF page) with PAY — GROSS TOTAL ABOVE, BONUSES, TOTAL DEPOSITS; `acctSelfCheck` checks the bonus table and pay + bonuses = deposits; a bonus's note is on its bonus line ("(paid by check)" kept).
+- FC-00113: Tool Settings "Payroll report · Pay-date line" and "Accountant file · Pay-date line" (Show/Hide); `_reportDatesLine()` is the payroll reports' line.
+- FC-00114: the preview panel's Show / On the report / Columns groups and `previewTotals()`.
+- FC-00115: export cards in `EXP_ORDER`, numbered; one payroll card (`payCardKey`) following `setPreviewKey`; no In batch row (`EXP_CARD_ROWS` 6); `.btn-pdf` red. `downloadSelected` / `downloadZip` / `_dlTicks` remain.
+- FC-00116: `packetPlan` / `buildPacketFiles` / `downloadPacket`: one zip named `packetName()` (default "TNG Weekly PR MM.DD.YY-MM.DD.YY", editable per week as `fileName:packet|<week>`), numbered folders; missing files named.
+- FC-00117: snapshot label Weekly Snapshot, suffix WeeklySnapshot; any older snapshot opens.
+- FC-00118: Guide Mode drawer (`GUIDE_STEPS` 14, `GUIDE_EXCEPTIONS`), preference `tng_guide`; hand ticks in memory only.
+- FC-00119: theme preference `tng_theme`; `html[data-theme=dark]`; previews and files unchanged.
+- FC-00120: Settings → Read me (`#readmeOverlay`).

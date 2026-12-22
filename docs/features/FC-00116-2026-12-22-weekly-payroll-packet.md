@@ -1,6 +1,6 @@
 # FC-00116 — Weekly Payroll Packet: every file of the week in one zip, in numbered folders
 
-**Date:** 2026-12-22 · **Slice:** M · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-22 · **Slice:** M · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 A **Weekly Payroll Packet** box under the cards: an editable zip name (default **TNG Weekly PR MM.DD.YY-MM.DD.YY** for the run week; kept for the week like a card's file name; Reset) and **Download Weekly Payroll Packet**. Inside, one folder named like the zip:
@@ -47,3 +47,6 @@ None.
 ## Tests
 `tests/fc00113_120_exports_guide.test.js` (fc116, 2).
 
+## As built (2026-12-22)
+- Built on main `51b8b00` with FC-00112 to FC-00120 together.
+- As specified.

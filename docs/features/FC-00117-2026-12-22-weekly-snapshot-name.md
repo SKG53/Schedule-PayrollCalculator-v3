@@ -1,6 +1,6 @@
 # FC-00117 — The Snapshot is called the Weekly Snapshot
 
-**Date:** 2026-12-22 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-22 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The snapshot is renamed **Weekly Snapshot** everywhere a person sees it: the header buttons (Save Weekly Snapshot, Open Weekly Snapshot), card 6, its button, the toasts and the file name suffix (`…_WeeklySnapshot.json`). The file's contents and schema are unchanged, so older `…_Snapshot.json` files open as before.
@@ -38,3 +38,6 @@ None.
 ## Tests
 `tests/fc00113_120_exports_guide.test.js` (fc117); fc00040 and fc00093 updated for the suffix.
 
+## As built (2026-12-22)
+- Built on main `51b8b00` with FC-00112 to FC-00120 together.
+- As specified.

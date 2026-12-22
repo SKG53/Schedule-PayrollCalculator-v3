@@ -1,6 +1,6 @@
 # FC-00113 — Show or hide the pay-date line on the reports
 
-**Date:** 2026-12-22 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-22 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 Two Tool Settings, Show or Hide: **Payroll report · Pay-date line** (the "Deposit paid … | Cash and Check paid …" line under the title of every payroll report: preview, Excel, PDF, Bonuses sheet) and **Accountant file · Pay-date line** ("Deposit paid …" on the accountant file). Both are ticks under "On the report" on the Export preview (the one for the report shown). Default Show. They ride in the Tool Settings file and the snapshot, with History and Undo.
@@ -39,3 +39,6 @@ None.
 ## Tests
 `tests/fc00113_120_exports_guide.test.js` (fc113).
 
+## As built (2026-12-22)
+- Built on main `51b8b00` with FC-00112 to FC-00120 together.
+- As specified.
