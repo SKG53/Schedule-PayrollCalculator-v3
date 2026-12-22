@@ -87,6 +87,7 @@ test('test_tabs_reachable_without_schedule_but_entity_name_still_required', () =
   // Entity name gate: cannot leave the Schedules tab while unnamed, schedule or no schedule.
   let alerted = false;
   api.__sandbox.alert = () => { alerted = true; };
+  api.setTab('schedule'); // FC-00124: the tool opens on Start; the gate is on leaving Schedules
   api.setTab('intake');
   assert.equal(alerted, true, 'should alert when entity is unnamed');
   assert.equal(api.getCurrentTab(), 'schedule', 'tab switch should be blocked while unnamed');

@@ -124,7 +124,7 @@ test('test_one_refresh_all_instead_of_one_per_card', () => {
 test('test_every_card_has_the_same_rows_in_the_same_order', () => {
   const api = setup();
   const html = panel(api);
-  api.DOWNLOADS.filter(d => !d.key.startsWith('payroll:')).forEach(d => { // FC-00115: the entity reports are the payroll card's dropdown
+  api.DOWNLOADS.filter(d => !d.key.startsWith('payroll:') && d.key !== 'toolsettings').forEach(d => { // FC-00124: Tool Settings ride in the snapshot // FC-00115: the entity reports are the payroll card's dropdown
     const one = cardOf(html, d.key);
     const seen = [...one.matchAll(/<div class="(?:dl-desc )?(exp-[a-z]+)/g)].map(m => m[1]).filter(c => ROWS.includes(c));
     assert.deepEqual(seen.filter((c, i) => seen.indexOf(c) === i), ROWS, d.key);

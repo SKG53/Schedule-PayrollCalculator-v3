@@ -39,6 +39,108 @@ html[data-theme=dark] .rc-chip.on{background:#1E3A6E;border-color:#3B82F6}
 html[data-theme=dark] .reg-cands,html[data-theme=dark] .ns-remind,html[data-theme=dark] .snapshot-reattach,html[data-theme=dark] .wow-warn,html[data-theme=dark] .wd-group.wd-unsure,html[data-theme=dark] .wd-bar.ready,html[data-theme=dark] .wd-bar.waiting,html[data-theme=dark] .stage-sec.stage-block,html[data-theme=dark] table.review tr.day-out td,html[data-theme=dark] table.review tr.reread-row td,html[data-theme=dark] .undo-btn,html[data-theme=dark] .reg-week-older,html[data-theme=dark] .reg-week-unknown,html[data-theme=dark] .week-filter-banner,html[data-theme=dark] .inactive-excluded-banner,html[data-theme=dark] .acct-never-note,html[data-theme=dark] .snp-chip,html[data-theme=dark] .key-status,html[data-theme=dark] .new-badge{--text:#1A1A18;--text2:#6B6960;--text3:#9E9B90;--surface:#FFF;--bg:#FAFAF8;--border:#E5E3DC;color:var(--text)}
 /* FC-00118: Guide Mode */
 .guide-toggle.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* FC-00127: each tab's directions come from Guide Mode */
+.instructions{display:none}
+.tab-guide{border:2px solid var(--blue);border-radius:12px;padding:14px 18px;margin:0 0 16px;background:var(--surface)}
+.tg-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tg-head b{font-size:20px}
+.tg-sub{color:var(--blue);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.tg-next{margin-left:auto;font-size:14px;padding:8px 16px}
+.tg-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tg-step{display:flex;gap:12px;align-items:flex-start}
+.tg-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.tg-step.done .tg-n{background:var(--green)}
+.tg-step.done .tg-t{color:var(--text3);text-decoration:line-through}
+.tg-note .tg-n{background:var(--blue)}
+.tg-t{font-size:17px;font-weight:600}
+.tg-h{font-size:15px;color:var(--text2);line-height:1.45}
+/* FC-00124: Start tab */
+.start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:6px}
+.start-card{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.start-card.start-main{border:2px solid var(--blue)}
+.start-card h3{font-size:18px;margin-bottom:6px}
+.start-card p{color:var(--text2);font-size:14px;line-height:1.5;margin-bottom:12px}
+.btn-big{font-size:15px;padding:10px 18px;display:inline-block;cursor:pointer}
+.start-or,.exp-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--text3)}
+.start-or::before,.start-or::after,.exp-or::before,.exp-or::after{content:'';flex:1;border-top:1px solid var(--border)}
+.start-or span,.exp-or span{font-size:20px;font-weight:800;color:var(--text);letter-spacing:2px}
+.exp-or em{font-style:normal;font-size:12px}
+/* FC-00125: the open file, and the More menu */
+.file-label{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:320px;padding:3px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:11px;line-height:1.3}
+.file-label .fl-name{font-family:'IBM Plex Mono',monospace;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.file-label .fl-state{font-weight:700}
+.file-label.fl-unsaved{border-color:var(--amber);background:#FFFBEB}
+.file-label.fl-unsaved .fl-state{color:#B45309}
+.file-label.fl-saved .fl-state{color:var(--green)}
+.file-label.fl-none .fl-name{color:var(--text3)}
+html[data-theme=dark] .file-label.fl-unsaved{background:#3A2A12}
+html[data-theme=dark] .file-label.fl-unsaved .fl-state{color:#FBBF24}
+.more-wrap{position:relative;display:inline-block}
+.more-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:950;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:210px;padding:4px}
+.mm-item{display:block;width:100%;text-align:left;padding:8px 12px;border:none;background:transparent;color:var(--text);font-family:'Outfit',sans-serif;font-size:13px;cursor:pointer;border-radius:6px}
+.mm-item:hover{background:var(--bg)}
+/* FC-00126 */
+.settings-adv{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.settings-adv summary{cursor:pointer;font-weight:600;font-size:13px}
+.adv-sec{margin:12px 0;padding:10px 12px;border:1px solid var(--border);border-radius:8px}
+.adv-h{font-weight:700;font-size:13px;margin-bottom:4px}
+.adv-sec label,.adv-sec .rc-bar,.adv-sec .rc-bar *{text-transform:none;letter-spacing:normal}
+/* FC-00121: totals grid */
+.pv-grid{border-collapse:collapse;font-size:12px;font-family:'IBM Plex Mono',monospace}
+.pv-grid th{font-family:'Outfit',sans-serif;font-weight:600;color:var(--text3);text-align:right;padding:2px 10px}
+.pv-grid td{text-align:right;padding:3px 10px;border-top:1px solid var(--border)}
+.pv-grid td:first-child,.pv-grid th:first-child{text-align:left;font-family:'Outfit',sans-serif;font-weight:600;color:var(--text2)}
+.pv-grid tr.pv-paid td{font-weight:700;color:var(--text);border-top:2px solid var(--text)}
+.pv-people{align-self:center;font-size:12px;color:var(--text2);padding:0 8px}
+.pv-people b{font-size:16px;color:var(--text)}
+/* FC-00123: the packet's numbered contents */
+.exp-packet-list{list-style:none;margin:6px 0 0;padding:0;columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 14px}
+.exp-packet-list li{display:flex;align-items:center;gap:8px;font-size:13px}
+.pk-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12px}
+.pk-fmt{color:var(--text3);font-size:12px}
+/* FC-00128 */
+.break-all-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:13px}
+.break-all-bar input{width:70px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-family:'IBM Plex Mono',monospace;text-align:right;background:var(--surface);color:var(--text)}
+.break-all-bar.break-unset{border-color:#FDBA74;background:#FFF7ED}
+html[data-theme=dark] .break-all-bar.break-unset{background:#3A2A12;border-color:#9A5B12}
+.break-all-each{color:var(--text3);font-size:12px}
+/* FC-00129: day tiles */
+.day-tiles{display:grid;grid-template-columns:repeat(7,minmax(90px,1fr));gap:6px;margin:8px 0 2px}
+.day-tile{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);text-decoration:none;color:var(--text);font-size:11px}
+.day-tile:hover{border-color:var(--blue)}
+.dt-day{font-weight:700;font-size:12px}
+.dt-bars{display:flex;flex-direction:column;gap:2px}
+.dt-bar{display:block;height:6px;border-radius:3px;min-width:2px}
+.dt-sched{background:#C8C5BC}
+.dt-nums{font-family:'IBM Plex Mono',monospace;color:var(--text2)}
+.dt-vs{color:var(--text3);font-family:'Outfit',sans-serif}
+.dt-state{font-weight:700}
+.st-ok .dt-act{background:var(--green)} .st-ok .dt-state{color:var(--green)}
+.st-pending .dt-act{background:#F59E0B} .st-pending .dt-state{color:#B45309} .st-pending{border-color:#FCD34D}
+.st-missing{border-color:#FCA5A5;background:#FEF2F2} .st-missing .dt-state{color:var(--red)} .st-missing .dt-act{background:var(--red)}
+.st-extra .dt-act{background:var(--blue)} .st-extra .dt-state{color:var(--blue)}
+.st-off{opacity:.55} .st-off .dt-state{color:var(--text3)}
+html[data-theme=dark] .st-missing{background:#3A1414}
+.day-tiles-key{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--text3);margin-bottom:6px}
+.day-tiles-key .k{display:inline-block;width:14px;height:6px;border-radius:3px;margin-left:4px}
+.k-sched{background:#C8C5BC}.k-ok{background:var(--green)}.k-pending{background:#F59E0B}.k-missing{background:var(--red)}.k-extra{background:var(--blue)}
+/* FC-00130: progress */
+.review-progress{flex-direction:column;align-items:stretch!important;gap:8px}
+.rp-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rp-big{font-size:18px;font-weight:700}
+.rp-bar{height:10px;border-radius:5px;background:var(--grid-line);overflow:hidden}
+.rp-bar span{display:block;height:100%;background:#F59E0B}
+.rp-done .rp-bar span{background:var(--green)}
+.rp-done .rp-big{color:var(--green)}
+.done-tick{color:var(--green);font-weight:700;margin-left:4px}
+.ip-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.ip-open{background:#FEF3C7;color:#92400E}.ip-done{background:#DCFCE7;color:#166534}.ip-none{background:var(--grid-line);color:var(--text3)}
+/* FC-00131: folds */
+.intake-fold{margin:0 0 10px}
+.intake-fold>summary{cursor:pointer;font-weight:600;font-size:13px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);list-style:revert}
+.intake-fold[open]>summary{margin-bottom:10px}
+.iu-sum{font-weight:400;color:var(--text3);margin-left:6px}
+.intake-ent-tabs{margin-bottom:14px}
 .guide-drawer{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:92vw;overflow-y:auto;background:var(--surface);border-left:1px solid var(--border);box-shadow:-6px 0 24px rgba(0,0,0,.12);z-index:900;padding:14px 16px;font-size:13px}
 body.guide-open #appContainer{margin-right:360px}
 @media (max-width:1100px){body.guide-open #appContainer{margin-right:0}}
@@ -1034,6 +1136,8 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
       <p class="hint">Override the dropdowns above. Use this if Google releases a newer model.</p>
     </details>
 
+    <details class="settings-adv" id="settingsAdvanced"><summary>Advanced <span class="hint" style="display:inline">· report columns, names on exports, file labels, editable copy · these apply at once</span></summary><div id="settingsAdvancedHost"></div></details>
+
     <div class="actions">
       <button class="btn" onclick="closeSettings()">Cancel</button>
       <button class="btn btn-primary" onclick="saveSettings()">Save</button>
@@ -1142,24 +1246,65 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
     <div class="header-actions">
       <span id="ocrStatus" class="ocr-status"></span>
       <span id="undoBar"></span>
+      <span id="fileLabel" class="file-label fl-none" title="The file the tool has open"><span class="fl-name">No file open</span><span class="fl-state"></span></span>
       <button class="btn" onclick="saveSnapshot()" title="Weekly Snapshot: download one file holding this whole session — every screen, edit and approval. Images are referenced by fingerprint, not copied.">Save Weekly Snapshot</button>
-      <label class="btn" title="Open a Weekly Snapshot (or an older Snapshot) file and put every screen back exactly as it was saved" style="display:inline-block">Open Weekly Snapshot<input type="file" id="snapshotInput" accept=".json,application/json" style="display:none" onchange="openSnapshotFile(this.files[0]);this.value=''"></label>
-      <button class="btn" onclick="openHistory()" title="Every change made this session, with Revert per line">History</button>
-      <button class="btn" onclick="openSettings()">Settings</button>
       <button class="btn guide-toggle" id="guideToggleBtn" onclick="toggleGuideMode()" title="Guide Mode: the weekly run as a checklist, with what to do when something is off">Guide Mode</button>
-      <button class="btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch to dark mode">☾ Dark mode</button>
+      <span class="more-wrap"><button class="btn" onclick="toggleMoreMenu()" title="Open, History, Settings, Dark mode">More ▾</button>
+        <span id="moreMenu" class="more-menu" style="display:none">
+      <label class="mm-item" title="Open a Weekly Snapshot (or an older Snapshot) file and put every screen back exactly as it was saved" style="display:inline-block">Open Weekly Snapshot<input type="file" id="snapshotInput" accept=".json,application/json" style="display:none" onchange="toggleMoreMenu(false);openSnapshotFile(this.files[0]);this.value=''"></label>
+          <button class="mm-item" onclick="toggleMoreMenu(false);openHistory()" title="Every change made this session, with Revert per line">History</button>
+          <button class="mm-item" onclick="toggleMoreMenu(false);openSettings()">Settings</button>
+          <button class="mm-item" id="themeToggleBtn" onclick="toggleMoreMenu(false);toggleTheme()" title="Switch to dark mode">☾ Dark mode</button>
+        </span></span>
     </div>
   </div>
 
   <div class="tab-bar">
-    <button class="tab-btn active" id="tab-schedule" onclick="setTab('schedule')">1. Schedules</button>
-    <button class="tab-btn" id="tab-intake" onclick="setTab('intake')">2. Actuals Intake</button>
-    <button class="tab-btn" id="tab-payroll" onclick="setTab('payroll')">3. Payroll</button>
+    <button class="tab-btn active" id="tab-start" onclick="setTab('start')">1. Start</button>
+    <button class="tab-btn" id="tab-schedule" onclick="setTab('schedule')">2. Schedules</button>
+    <button class="tab-btn" id="tab-intake" onclick="setTab('intake')">3. Actuals Intake</button>
+    <button class="tab-btn" id="tab-payroll" onclick="setTab('payroll')">4. Payroll</button>
+    <button class="tab-btn" id="tab-exports" onclick="setTab('exports')">5. Exports</button>
     <button class="tab-btn" id="tab-register" onclick="setTab('register')">Employee Register</button>
+  </div>
+
+  <!-- ===== START TAB (FC-00124) ===== -->
+  <div id="startTab">
+    <div id="tabGuide_start"></div>
+    <div class="start-grid">
+      <div class="start-card start-main" id="startNewWeekCard">
+        <h3>Start a new week</h3>
+        <p>Pick last week's <b>Weekly Snapshot</b>. Everyone, their rates, pay methods, bonuses and every setting come in; last week's hours, timecards and schedules don't. Check the Employee Register preview, then Apply.</p>
+        <label class="btn btn-primary btn-big">Choose last week's Weekly Snapshot<input type="file" id="startWeekInput" accept=".json,application/json" style="display:none" onchange="startNewWeekFile(this.files[0]);this.value=''"></label>
+      </div>
+      <div class="start-card">
+        <h3>Continue a saved week</h3>
+        <p>Open a Weekly Snapshot to carry on exactly where it was saved: every screen, edit and approval.</p>
+        <label class="btn btn-big">Open Weekly Snapshot<input type="file" accept=".json,application/json" style="display:none" onchange="openSnapshotFile(this.files[0]);this.value=''"></label>
+      </div>
+    </div>
+    <div class="start-or"><span>OR</span></div>
+    <!-- FC-00124: loading a register file by hand, on the Start tab -->
+    <div class="toolbar" id="payrollToolbar" style="display:flex;margin-top:16px;flex-direction:column;align-items:stretch;gap:8px">
+      <!-- FC-00050: the per-report export buttons are gone; every export is on the Downloads list. -->
+      <div class="export-group-section">
+        <h4>Load an Employee Register file</h4>
+        <div class="export-row" style="flex-wrap:wrap;gap:8px;align-items:center">
+          <div class="export-label">Load a settings file</div>
+          <button class="btn" onclick="document.getElementById('payrollSettingsImportInput').click()" title="Re-import a Wage / Payroll Settings .xlsx. Per-day breaks are restored when the file has them and 'Include per-day breaks' is ticked on the Settings card below.">Load Employee Register (.xlsx)</button>
+          <input type="file" id="payrollSettingsImportInput" accept=".xlsx,.xls" style="display:none" onchange="if(this.files[0]){importPayrollSettingsFile(this.files[0],_settingsWithBreaks());this.value='';}">
+          <label style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" id="settingsImportBreaksToggle" style="width:auto;margin:0" onchange="setSettingsBreaksPref(this.checked)"> Include per-day breaks</label>
+        </div>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px;line-height:1.5">Last week's Employee Register (.xlsx), if you start from it instead of the snapshot. An older Tool Settings file loads here too. <strong>Include per-day breaks</strong> restores per-day break values when the file has them.</div>
+      </div>
+    </div>
+
+
   </div>
 
   <!-- ===== INTAKE TAB ===== -->
   <div id="intakeTab" style="display:none">
+    <div id="tabGuide_intake"></div>
     <div class="instructions">
       <strong>How to use:</strong>
       <ol>
@@ -1175,7 +1320,8 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
   </div>
 
   <!-- ===== SCHEDULE TAB ===== -->
-  <div id="scheduleTab">
+  <div id="scheduleTab" style="display:none">
+    <div id="tabGuide_schedule"></div>
     <div class="instructions">
       <strong>How to use:</strong>
       <ol>
@@ -1248,12 +1394,14 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
 
   <!-- ===== EMPLOYEE REGISTER TAB (FC-00078) ===== -->
   <div id="registerTab" style="display:none">
+    <div id="tabGuide_register"></div>
     <div class="instructions"><strong>Employee Register.</strong> Everyone the tool knows: one row per person, with a line under it for each entity they work at. The TNG ID is the person across the whole group and never changes; Former ID is their record at that entity. Everything except the TNG ID and Former ID can be changed here; every change is in History and can be undone. Load it each week as the settings file; download it as Excel (the file you load next week), PDF or CSV.</div>
     <div id="registerHost"></div>
   </div>
 
   <!-- ===== PAYROLL TAB ===== -->
   <div id="payrollTab" style="display:none">
+    <div id="tabGuide_payroll"></div>
     <div class="instructions">
       <strong>How to use:</strong>
       <ol>
@@ -1274,24 +1422,15 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
     <!-- Per-entity payroll content rendered here -->
     <div id="payrollEntityContent"></div>
 
-    <!-- Export buttons — moved to the BOTTOM so the all-entity preview sits just above them. -->
-    <div class="toolbar" id="payrollToolbar" style="display:none;margin-top:16px;flex-direction:column;align-items:stretch;gap:8px">
-      <!-- FC-00050: the per-report export buttons are gone; every export is on the Downloads list. -->
-      <div class="export-group-section">
-        <h4>Wage / Payroll Calculation Settings</h4>
-        <div class="export-row" style="flex-wrap:wrap;gap:8px;align-items:center">
-          <div class="export-label">Load a settings file</div>
-          <button class="btn" onclick="document.getElementById('payrollSettingsImportInput').click()" title="Re-import a Wage / Payroll Settings .xlsx. Per-day breaks are restored when the file has them and 'Include per-day breaks' is ticked on the Settings card below.">Import Settings (.xlsx)</button>
-          <input type="file" id="payrollSettingsImportInput" accept=".xlsx,.xls" style="display:none" onchange="if(this.files[0]){importPayrollSettingsFile(this.files[0],_settingsWithBreaks());this.value='';}">
-          <label style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" id="settingsImportBreaksToggle" style="width:auto;margin:0" onchange="setSettingsBreaksPref(this.checked)"> Include per-day breaks</label>
-        </div>
-        <div style="font-size:11px;color:var(--text3);margin-top:4px;line-height:1.5">Exporting the settings file is on the <b>Settings file</b> card in Exports below (FC-00059). <strong>Include per-day breaks</strong> (here or there, they are one setting) also decides whether an import restores per-day Override/Actual values and the entity default break.</div>
-      </div>
-    </div>
-
     <!-- FC-00041: Since last week (read-only comparison with last week's snapshot) -->
     <div id="wowHost"></div>
 
+  </div>
+
+  <!-- ===== EXPORTS TAB (FC-00122) ===== -->
+  <div id="exportsTab" style="display:none">
+    <div id="tabGuide_exports"></div>
+    <div id="fc13PreviewHost"></div>
     <!-- FC-00040: Downloads (every export on one list) -->
     <div id="downloadsHost"></div>
   </div>
@@ -1418,7 +1557,7 @@ let entities=session.entities;
 let activeEntityIdx=0;
 let activePayrollEntityIdx=0;
 let actualsMode='separate'; // always 'separate' now (uploads moved to Intake tab per entity)
-let currentView='employee',currentTab='schedule',flagView='employee',activeEmp=null;
+let currentView='employee',currentTab='start',flagView='employee',activeEmp=null;
 function getCurrentTab(){return currentTab}
 let actualDays=session.actualDays; // combined mode global   // [{empName,entityName,date,dayIdx,pairs:[{in,out,outAdj,minutes}]}]
 let wageRates=session.wageRates;    // key: stable employee id from wKey(entityId, empName)
@@ -2930,6 +3069,7 @@ function _checkpoint(label,meta){
   return cp;
 }
 function _checkpointDone(cp){
+  if(typeof _markDirty==='function')_markDirty(); // FC-00125
   cp.afterSig=_stateSig(_captureState());
   cp.afterSeq=session.seq;
   // Nothing changed (declined, failed, no match): there is nothing to undo.
@@ -3003,6 +3143,7 @@ function renderUndoBar(){
 // These changes are made by the review screen itself; _record only writes the log line.
 // _applyChange knows how to invert each of them for a per-line Revert.
 function _record(change){
+  if(typeof _markDirty==='function')_markDirty(); // FC-00125
   const entry=_nextLogEntry(change);
   session.log.push(entry);
   _refreshHistoryIfOpen();
@@ -3368,7 +3509,7 @@ async function saveSnapshot(){
   const snap=await buildSnapshot();
   const name=(snap.fileStem||'Session')+'_WeeklySnapshot.json'; // FC-00117
   _downloadText(JSON.stringify(snap),name,'application/json');
-  _lastSavedSig=_snapshotSig();
+  _lastSavedSig=_snapshotSig();_markSaved(name); // FC-00125
   showToast('Weekly Snapshot saved · '+name+(snap.images.length?' · '+snap.images.length+' image'+(snap.images.length===1?'':'s')+' referenced':''),'ok');
   return snap;
 }
@@ -3419,7 +3560,7 @@ function openSnapshotData(snap,label){
   {let hi=0;Object.keys(session.roster.byId||{}).forEach(k=>{const r=session.roster.byId[k];if(r&&r.tng)hi=Math.max(hi,_tngNum(r.tng));});hi=Math.max(hi,session._tngHigh||0);_noteBrowserTngHigh(hi);} // FC-00083
   session._tngFreshAnswer=null; // FC-00088: a newly opened file is asked about again
   _rerenderAll();
-  _lastSavedSig=_snapshotSig();
+  _lastSavedSig=_snapshotSig();_markSaved(label||'Weekly Snapshot'); // FC-00125
   const missing=missingImages();
   showToast('Snapshot opened'+(missing.length?' · '+missing.length+' image'+(missing.length===1?'':'s')+' to re-attach on Actuals Intake':''),'ok');
   return{ok:true,missing:missing.length};
@@ -4585,7 +4726,7 @@ async function exportCardNow(key,fmt){
   if(!files)return null;
   if(!files.length){showToast('Nothing to export yet','err');return files;}
   files.forEach(_saveBytes);
-  if(files.some(f=>f.snapshot))_lastSavedSig=_snapshotSig();
+  if(files.some(f=>f.snapshot)){_lastSavedSig=_snapshotSig();_markSaved(files.find(f=>f.snapshot).name);} // FC-00125
   showToast('Downloaded '+files.map(f=>f.name).join(', '),'ok');
   return files;
 }
@@ -4607,7 +4748,7 @@ function _saveBytes(f){
 //   5 Tool Settings/  6 Weekly Snapshot/
 // Each file keeps its card's name. A file that cannot be written yet (say, the accountant file
 // before every deposit person has a type) is left out and named in the message.
-const PACKET_FOLDERS={payroll:'1 Payroll Report Combined',timecards:'2 Reviewed Timecards',accountant:'3 Accountant File',settings:'4 Employee Register',toolsettings:'5 Tool Settings',snapshot:'6 Weekly Snapshot'};
+const PACKET_FOLDERS={payroll:'1 Payroll Report Combined',timecards:'2 Reviewed Timecards',accountant:'3 Accountant File',settings:'4 Employee Register',snapshot:'5 Weekly Snapshot'}; // FC-00124: no Tool Settings file
 function _packetDate(iso){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||''));return m?m[2]+'.'+m[3]+'.'+m[1].slice(2):'';}
 function defaultPacketName(){const wk=_runWeekIsos();return'TNG Weekly PR'+(wk?' '+_packetDate(wk.start)+'-'+_packetDate(wk.end):'');}
 function packetName(){const v=(session.toolSettings||{})[_fileNameKey('packet')];return(typeof v==='string'&&v)?v:defaultPacketName();}
@@ -4631,7 +4772,7 @@ function packetPlan(){
     plan.push({key:'payroll:'+id,fmt:'xlsx',folder:f},{key:'payroll:'+id,fmt:'pdf',folder:f});});
   if(has('timecards'))plan.push({key:'timecards',fmt:'xlsx',folder:PACKET_FOLDERS.timecards});
   if(has('accountant'))plan.push({key:'accountant',fmt:'xlsx',folder:PACKET_FOLDERS.accountant},{key:'accountant',fmt:'pdf',folder:PACKET_FOLDERS.accountant});
-  ['settings','toolsettings','snapshot'].forEach(k=>{const d=DOWNLOADS.find(x=>x.key===k);if(d&&!d.disabled)plan.push({key:k,fmt:Object.keys(d.formats)[0],folder:PACKET_FOLDERS[k]});});
+  ['settings','snapshot'].forEach(k=>{const d=DOWNLOADS.find(x=>x.key===k);if(d&&!d.disabled)plan.push({key:k,fmt:Object.keys(d.formats)[0],folder:PACKET_FOLDERS[k]});});
   return plan;
 }
 // Builds the packet's files in memory: {name, files:[{path,data,type}], missing:[labels]}.
@@ -4657,15 +4798,15 @@ async function downloadPacket(){
   pk.files.forEach(f=>zip.file(f.path,f.data));
   const blob=await zip.generateAsync({type:'blob'});
   _saveBytes({name:pk.name+'.zip',data:blob,type:'application/zip'});
-  if(pk.files.some(f=>f.snapshot))_lastSavedSig=_snapshotSig();
+  if(pk.files.some(f=>f.snapshot)){_lastSavedSig=_snapshotSig();_markSaved(pk.files.find(f=>f.snapshot).path.split('/').pop());} // FC-00125
   showToast('Saved '+pk.name+'.zip · '+pk.files.length+' file'+(pk.files.length===1?'':'s')+(pk.missing.length?' · not included: '+pk.missing.join(', '):''),pk.missing.length?'err':'ok');
   return pk;
 }
 function _packetHtml(){
   const plan=packetPlan(),edited=!!(session.toolSettings||{})[_fileNameKey('packet')];
   const by={};plan.forEach(p=>{const top=p.folder.split('/')[0];(by[top]=by[top]||new Set()).add(_FMT_LABEL[p.fmt]+(p.folder.includes('/Entity Reports/')?' per entity':''));});
-  const list=Object.keys(by).map(f=>`<li><b>${escHtml(f)}</b> — ${escHtml([...by[f]].join(', '))}</li>`).join('');
-  return`<div class="exp-packet"><div class="exp-title">Weekly Payroll Packet <span class="exp-packet-sub">every file above, in one zip</span></div>
+  const list=Object.keys(by).map(f=>{const m=/^(\d+)\s+(.*)$/.exec(f)||[0,'',f];return`<li><span class="pk-num">${escHtml(m[1])}</span><b>${escHtml(m[2])}</b><span class="pk-fmt">${escHtml([...by[f]].join(' · '))}</span></li>`;}).join(''); // FC-00123: numbered badges
+  return`<div class="exp-packet"><div class="exp-title">Weekly Payroll Packet <span class="exp-packet-sub">every file below, in one zip</span></div>
     <div class="exp-packet-row"><label>Zip name <input type="text" class="exp-packet-name${edited?' edited':''}" value="${escHtml(packetName())}" spellcheck="false" onchange="setPacketName(this.value)" title="This week's packet name; .zip is added"></label><span class="exp-ext">.zip</span>${edited?'<button class="btn exp-reset" onclick="setPacketName(\'\')">Reset</button>':''}
     <button class="btn btn-primary" onclick="downloadPacket()" title="Writes every file and saves one zip">Download Weekly Payroll Packet</button></div>
     <ul class="exp-packet-list">${list}</ul></div>`;
@@ -4713,7 +4854,7 @@ function _downloadsHtml(){
 const EXP_CARD_ROWS=6; // FC-00115: "In batch" is gone
 // FC-00115: the cards in the order to export them. Card 1 is the payroll report: Combined or one
 // entity, chosen on the card or on the Export preview (they follow each other).
-const EXP_ORDER=['payroll','timecards','accountant','settings','toolsettings','snapshot'];
+const EXP_ORDER=['payroll','timecards','accountant','settings','snapshot']; // FC-00124: Tool Settings ride in the Weekly Snapshot
 let _payCardKeyV='payroll';
 function payCardKey(){if(_payCardKeyV!=='payroll'&&!(_scopeOfKey(_payCardKeyV)||[]).length)_payCardKeyV='payroll';return _payCardKeyV;}
 function setPayCardKey(k){
@@ -4764,13 +4905,15 @@ function _expCardHtml(d){
 }
 function _downloadsHtmlInner(){
   _syncDownloads();
-  let h='<div class="dl-panel exp-panel"><div class="wow-head"><h3>Exports</h3><span class="wow-src">Export in this order, 1 to 6: each card is one file with its own buttons. The Weekly Payroll Packet at the bottom saves all of them at once in one zip. Payroll files first ask about any row that is not approved. Changed something elsewhere? Press Refresh all.</span><button class="btn exp-refresh-all" onclick="refreshAllExportCards()" title="Check every card again with the tool\'s current data. Downloads always use the current data.">↻ Refresh all</button></div>'; // FC-00109
-  h+='<div class="exp-settings">'+_nameControlsHtml();
+  let h='<div class="dl-panel exp-panel"><div class="wow-head"><h3>Exports</h3><span class="wow-src">The Weekly Payroll Packet saves every file at once, in one zip. Or save one file at a time, 1 to 5. Payroll files first ask about any row that is not approved. Changed something elsewhere? Press Refresh all.</span><button class="btn exp-refresh-all" onclick="refreshAllExportCards()" title="Check every card again with the tool\'s current data. Downloads always use the current data.">↻ Refresh all</button></div>'; // FC-00109
+  void _nameControlsHtml; // FC-00126: names on exports and file labels are in Settings → Advanced
+  h+='<div class="exp-settings" style="display:none">';
   h+='<div class="dl-labels">File labels: '+entities.map((e,i)=>`<label>${escHtml(e.name||'Entity '+(i+1))} <input type="text" value="${escHtml(_entityFileLabel(e))}" onchange="setEntityFileLabel(${i},this.value)"></label>`).join(' ')+'</div></div>';
+  h+=_packetHtml()+'<div class="exp-or"><span>OR</span><em>save one file at a time</em></div>'; // FC-00123: the packet first
   h+='<div class="exp-cards">';
   const pk=payCardKey(); // FC-00115: one payroll card; the per-entity reports are its dropdown
   EXP_ORDER.map(k=>k==='payroll'?pk:k).forEach(k=>{const d=DOWNLOADS.find(x=>x.key===k);if(d)h+=_expCardHtml(d);});
-  h+='</div>'+_packetHtml(); // FC-00116
+  h+='</div>';
   h+='</div>';
   return h;
 }
@@ -4898,7 +5041,7 @@ function _lineNameSelectHtml(key){
   const v=exportNameMode(key);
   return`<div class="dl-line-names">Names <select onchange="setExportNameMode('${key}',this.value)">${Object.keys(NAME_MODE_LABEL).map(c=>`<option value="${c}" ${c===v?'selected':''}>${NAME_MODE_LABEL[c]}</option>`).join('')}</select></div>`;
 }
-function renderDownloadsPanel(){const host=document.getElementById('downloadsHost');if(host)_keepPlace(host,()=>{host.innerHTML=_downloadsHtml();});} // FC-00091
+function renderDownloadsPanel(){const host=document.getElementById('downloadsHost');if(host)_keepPlace(host,()=>{host.innerHTML=_downloadsHtml();});renderSettingsAdvanced();} // FC-00091; FC-00126
 function recompute(opts){
   const idx=entities.findIndex(e=>e.id===(opts&&opts.entity));
   if(idx<0)return null;
@@ -5734,6 +5877,7 @@ function setTab(tab){
   }
   currentTab=tab;
   if(guideOn())setTimeout(renderGuide,0); // FC-00118: the guide follows the tab
+  ['start','exports'].forEach(t=>{const b=document.getElementById('tab-'+t);if(b)b.classList.toggle('active',tab===t);const c=document.getElementById(t+'Tab');if(c)c.style.display=tab===t?'block':'none';}); // FC-00122, FC-00124
   document.getElementById('tab-schedule').classList.toggle('active',tab==='schedule');
   document.getElementById('tab-intake').classList.toggle('active',tab==='intake');
   document.getElementById('tab-payroll').classList.toggle('active',tab==='payroll');
@@ -5744,6 +5888,8 @@ function setTab(tab){
   if(tab==='intake')renderIntake();
   if(tab==='payroll'){syncActualsFromReview();renderPayroll();}
   if(tab==='register')renderRegister();
+  if(tab==='exports'){syncActualsFromReview();renderFc00013PreviewPanel();renderDownloadsPanel();} // FC-00122
+  renderTabGuides(); // FC-00127
 }
 
 // ================================================================
@@ -6312,6 +6458,7 @@ function renderPayrollEntityContent(idx){
   const _fc32Calc=computePayrollForEntity(idx);
   container.innerHTML=`
     ${_payDatesBarHtml()}
+    ${_breakAllHtml()}
     ${_dupBannerHtml()}
     ${_nsPayrollReminderHtml()}
     ${_shortWeekHtml()}
@@ -6554,12 +6701,13 @@ function renderFc00013PreviewPanel(){
     ?`<div class="inactive-excluded-banner" style="background:#FEF2F2;color:#991B1B;border:1px solid #F87171;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px">⚠ Left out — Active unchecked but has hours or pay this week: ${escHtml(_fc35.payText)}. Check Active in Payroll Calculation to pay them.${_fc35.list.length>_fc35.withPay.length?` Also left out: ${escHtml(_fc35.list.filter(x=>!(x.hours>0||x.pay>0)).map(x=>x.empName).join(', '))}.`:''}</div>`
     :`<div class="inactive-excluded-banner" style="background:#F4F3EE;color:#57534E;border:1px solid #D6D3CD;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px">Left out (Active unchecked): ${escHtml(_fc35.list.map(x=>x.empName).join(', '))}.</div>`);
   void _chooser; // FC-00114: the controls below replace the one dropdown
-  host.innerHTML=(tableHtml?`<div class="fc13-preview-panel">${_fc32Note}${_fc35Note}${_nvNote}<h3>Export preview <span class="fc13-readonly-badge">read-only</span>${copyBtn}</h3>${_pvControlsHtml(_choices,_pk,_acctView)}${_pvTotalsHtml(_acctView)}<div class="fc13-preview-scroll">${tableHtml}</div></div>`:'')+_fc24ScratchPanelHtml();
+  void copyBtn; // FC-00126: the editable copy is made from Settings → Advanced
+  host.innerHTML=(tableHtml?`<div class="fc13-preview-panel">${_fc32Note}${_fc35Note}${_nvNote}<h3>Export preview <span class="fc13-readonly-badge">read-only</span></h3>${_pvControlsHtml(_choices,_pk,_acctView)}<div class="fc13-preview-scroll">${tableHtml}</div></div>`:'')+_fc24ScratchPanelHtml();
 }
 
 // ---- FC-00114: the preview's controls, in three groups: what to show, what is on it, its columns ----
 let _pvColsOpen=false;
-function _pvViewLabel(k){if(k==='payroll')return'All entities (combined)';if(k==='accountant')return'Accountant file';const sc=_scopeOfKey(k)||[];const e=entities.find(x=>x.id===sc[0]);return(e&&e.name)||'Entity';}
+function _pvViewLabel(k){if(k==='payroll')return'ALL';if(k==='accountant')return'Accountant file';const sc=_scopeOfKey(k)||[];const e=entities.find(x=>x.id===sc[0]);return(e&&e.name)||'Entity';}
 function _pvControlsHtml(choices,pk,acctView){
   const seg=choices.map(d=>`<button class="pv-seg-btn${d.key===pk?' on':''}" onclick="setPreviewKey('${escJs(d.key)}')">${escHtml(_pvViewLabel(d.key))}</button>`).join('');
   const show=`<div class="pv-group"><div class="pv-lbl">Show</div><div class="pv-seg">${seg}</div></div>`;
@@ -6573,8 +6721,8 @@ function _pvControlsHtml(choices,pk,acctView){
     if(withB.length)items.push(`<span class="pv-sub" title="Untick to leave an entity's bonuses out of the bonus table; a line still gives their total">Bonus table:</span>`+withB.map(id=>{const e=entities.find(x=>x.id===id);return`<label class="pv-tog"><input type="checkbox" ${isBonusHidden(id)?'':'checked'} onchange="setBonusHidden(${JSON.stringify(id).replace(/"/g,'&quot;')},!this.checked)"> ${escHtml((e&&e.name)||'Entity')} <span class="pv-amt">${escHtml(_fmtUsd(_entityBonusTotal(id)))}</span></label>`;}).join(''));
   }
   const vis=`<div class="pv-group"><div class="pv-lbl">On the report</div><div class="pv-items">${items.join('')}</div></div>`;
-  const cols=acctView?'':`<details class="pv-group pv-cols"${_pvColsOpen?' open':''} ontoggle="_pvColsOpen=this.open"><summary><span class="pv-lbl">Columns</span> <span class="pv-sub">${escHtml(_reportColsNoteText().replace(/^Columns: /,''))} · tick to show, drag to move</span></summary>${_reportColsBarHtml()}</details>`;
-  return`<div class="pv-controls">${show}${vis}${cols}</div>`;
+  const cols=acctView?'':`<div class="pv-group pv-cols-note"><div class="pv-lbl">Columns</div><div class="pv-items"><span class="pv-sub">${escHtml(_reportColsNoteText().replace(/^Columns: /,'').replace(/, chosen in Settings → Advanced/,''))} · change them in <a href="#" onclick="openSettings();const d=document.getElementById('settingsAdvanced');if(d)d.open=true;return false">Settings → Advanced</a></span></div></div>`; // FC-00126
+  return`<div class="pv-controls">${show}${_pvTotalsHtml(acctView)}${vis}${cols}</div>`; // FC-00121: the totals right under Show
 }
 // This run's bonuses at an entity (every way of payment).
 function _entityBonusTotal(entId){
@@ -6602,10 +6750,12 @@ function previewTotals(){
   }finally{_exportScope=prev;}
 }
 function _pvTotalsHtml(){
-  const t=previewTotals(),chip=(l,v,tip)=>`<span class="pv-tot" title="${escHtml(tip||'')}"><span class="pv-tot-l">${escHtml(l)}</span> ${escHtml(v)}</span>`;
-  if(t.acct)return`<div class="pv-totals">${chip('People',String(t.people))}${chip('Gross pay',_fmtUsd(t.pay),'The Gross Total column')}${chip('Bonuses by deposit',_fmtUsd(t.bonuses))}${chip('Total deposits',_fmtUsd(t.deposits),'Pay + bonuses: what the accountant deposits')}</div>`;
-  return`<div class="pv-totals">${chip('People',String(t.people))}${chip('Total pay',_fmtUsd(t.total),'The main table\'s Total: pay before bonuses')}${chip('Deposit',_fmtUsd(t.deposit))}${chip('Check',_fmtUsd(t.check))}${chip('Cash',_fmtUsd(t.cash))}`+
-    (t.bonuses.amount?chip('Bonuses',_fmtUsd(t.bonuses.amount))+chip('Paid · Deposit',_fmtUsd(t.paid.deposit),'Pay + bonuses')+chip('Paid · Check',_fmtUsd(t.paid.check),'Pay + bonuses')+chip('Paid · Cash',_fmtUsd(t.paid.cash),'Pay + bonuses: the cash envelopes'):'')+'</div>';
+  // FC-00121: one small grid for the view shown: Pay, Bonuses and Paid by Total / Deposit / Check / Cash.
+  const t=previewTotals(),m=v=>escHtml(_fmtUsd(v||0));
+  if(t.acct)return`<div class="pv-group"><div class="pv-lbl">Totals</div><table class="pv-grid"><tr><th></th><th>Amount</th></tr><tr><td>Gross pay</td><td>${m(t.pay)}</td></tr><tr><td>Bonuses by deposit</td><td>${m(t.bonuses)}</td></tr><tr class="pv-paid"><td>Total deposits</td><td>${m(t.deposits)}</td></tr></table><div class="pv-people"><b>${t.people}</b> people</div></div>`;
+  const row=(l,v,cls)=>`<tr${cls?' class="'+cls+'"':''}><td>${l}</td><td>${m(v.total!=null?v.total:v.amount)}</td><td>${m(v.deposit)}</td><td>${m(v.check)}</td><td>${m(v.cash)}</td></tr>`;
+  const hasB=!!(t.bonuses&&t.bonuses.amount);
+  return`<div class="pv-group"><div class="pv-lbl">Totals</div><table class="pv-grid"><tr><th></th><th>Total</th><th>Deposit</th><th>Check</th><th>Cash</th></tr>${row('Pay',t)}${hasB?row('Bonuses',t.bonuses)+row('Paid',t.paid,'pv-paid'):''}</table><div class="pv-people"><b>${t.people}</b> people</div></div>`;
 }
 // ---- FC-00077: the report's columns, as chips above the preview ----
 // One chip per column in the pool, in the report's order: tick to include, drag to move. The
@@ -6622,7 +6772,7 @@ function _reportColsBarHtml(){
   return`<div class="rc-bar" id="reportColsBar"><span class="rc-bar-lbl">Columns</span>${chips}<button class="btn rc-reset" onclick="resetReportColumns()" title="Back to the standard columns and order">Reset</button></div>${note}`;
 }
 function _listWords(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
-function _reportColsNoteText(){const l=reportColumns();return'Columns: '+_reportLayoutKeys(false).keys.length+' of '+l.length+', chosen and ordered on the Export preview';} // FC-00085: counts what the report shows (Deposit Entity only when used)
+function _reportColsNoteText(){const l=reportColumns();return'Columns: '+_reportLayoutKeys(false).keys.length+' of '+l.length+', chosen in Settings → Advanced';} // FC-00126 // FC-00085: counts what the report shows (Deposit Entity only when used)
 let _rcDragKey=null;
 function _rcDragStart(ev,key){_rcDragKey=key;try{ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',key);}catch(_){}const el=ev.currentTarget||ev.target;if(el&&el.classList)el.classList.add('dragging');}
 function _rcSide(ev){const el=ev.currentTarget;if(!el||!el.getBoundingClientRect)return'before';const r=el.getBoundingClientRect();return ev.clientX<r.left+r.width/2?'before':'after';}
@@ -7671,8 +7821,8 @@ function _guideRows(){let n=0;entities.forEach(e=>{n+=((e.intake&&e.intake.revie
 function _guideImages(){let n=0;entities.forEach(e=>{const i=e.intake;if(i)n+=(i.timecardFiles||[]).length+(i.easyclockFiles||[]).length+(i.mixedFiles||[]).length;});return n;}
 // The steps: [id, tab, selector, title, how, auto(): true/false/null (null: tick by hand), detail()]
 const GUIDE_STEPS=[
-  ['open','schedule','','Open the tool','Use the same browser every week: your Gemini key and these settings are saved in this browser only.',()=>true],
-  ['register','payroll','#payrollToolbar','Load last week\'s Employee Register','Payroll tab, bottom: Load a settings file → pick last week\'s Employee Register (.xlsx). It brings back every person, TNG ID, rate, pay method and bonus. Load the Tool Settings file the same way if you saved one.',
+  ['open','start','','Open the tool','Use the same browser every week: your Gemini key and these settings are saved in this browser only.',()=>true],
+  ['register','start','#startNewWeekCard','Start from last week\'s Weekly Snapshot','Start tab: Start a new week → pick last week\'s Weekly Snapshot. Check the Employee Register preview and press Apply. (Or load last week\'s Employee Register file below it.)',
     ()=>Object.keys((session.roster||{}).byId||{}).length>0,()=>{const n=Object.keys((session.roster||{}).byId||{}).length;return n?n+' people loaded':'';}],
   ['schedules','schedule','#dropZone','Load this week\'s schedules','Schedules tab: upload each entity\'s schedule for this week (.xlsx), one entity tab each. Check each entity\'s name and the week\'s dates.',
     ()=>entities.some(e=>(e.employees||[]).length>0&&e.dateLabels&&e.dateLabels[0]),()=>{const n=entities.filter(e=>(e.employees||[]).length).length;return n?n+' entit'+(n===1?'y':'ies')+' with a schedule':'';}],
@@ -7684,9 +7834,9 @@ const GUIDE_STEPS=[
   ['approve','intake','#intakeContent','Approve the clock-ins','Approve each row once it matches the card. An unapproved row is not paid; the exports stop and ask about it.',()=>_guideRows()>0&&!unpaidReviewRows().length,()=>{const n=_guideRows()?unpaidReviewRows().length:0;return n?n+' not approved yet':'';}],
   ['breaks','payroll','.payroll-break-bar','Confirm the break minutes','Payroll tab, each entity: the minutes taken off each day for breaks. Most weeks of the last few months used 0.',()=>entities.filter(e=>(e.employees||[]).length||(e.actualDays||[]).length).every(e=>e.breakMinutesSet)],
   ['rates','payroll','#payrollEntityContent','Confirm each person\'s rate, pay type and total','Payroll tab, each entity: rate (or Flat amount), pay method (Cash, Deposit, Deposit + Cash, Contract Check) and the total. Red/green hours show more/less than the schedule.',()=>{try{const st=downloadStatus('payroll');return!!(st&&st.ok);}catch(_){return false;}}],
-  ['preview','payroll','#fc13PreviewHost','Review the export tables','Payroll tab, Export preview: look at All entities and each entity, the bonus table under it, and the Accountant file. The totals line shows pay, bonuses and what is paid.',null],
-  ['refresh','payroll','#downloadsHost','Refresh the exports','Exports: press Refresh all. Every card should say Ready; a card that says Not ready tells you what to fix.',()=>Object.keys(_dlChecked).length>0],
-  ['export','payroll','#downloadsHost','Save the files','Download the Weekly Payroll Packet (all files in one zip), or each card 1–6. Save them in this week\'s folder (TNG Payroll\\Weekly\\<the week>).',()=>_lastSavedSig!=null]
+  ['preview','exports','#fc13PreviewHost','Review the export tables','Exports tab: look at ALL, each entity, the bonus table under it, and the Accountant file. Totals shows pay, bonuses and what is paid.',null],
+  ['refresh','exports','#downloadsHost','Refresh the exports','Exports: press Refresh all. Every card should say Ready; a card that says Not ready tells you what to fix.',()=>Object.keys(_dlChecked).length>0],
+  ['export','exports','#downloadsHost','Save the files','Download the Weekly Payroll Packet (all files in one zip), or each file 1–5. Save them in this week\'s folder (TNG Payroll\\Weekly\\<the week>).',()=>_lastSavedSig!=null]
 ];
 // When something is off: [title, what to do]
 const GUIDE_EXCEPTIONS=[
@@ -7711,7 +7861,7 @@ function guideGo(id){
   if(st[2]&&typeof document!=='undefined'){setTimeout(()=>{const el=document.querySelector(st[2]);if(el&&el.scrollIntoView){el.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});el.classList.add('guide-flash');setTimeout(()=>el.classList.remove('guide-flash'),1600);}},60);}
   renderGuide();
 }
-const _GUIDE_TAB={schedule:'Schedules',intake:'Actuals Intake',payroll:'Payroll',register:'Employee Register'};
+const _GUIDE_TAB={start:'Start',schedule:'Schedules',intake:'Actuals Intake',payroll:'Payroll',exports:'Exports',register:'Employee Register'};
 function _guideHtml(){
   const st=guideStatus(),done=st.filter(x=>x.done).length,next=st.find(x=>!x.done);
   const steps=GUIDE_STEPS.map((g,i)=>{
@@ -7737,8 +7887,8 @@ function renderGuide(){
   if(document.body&&document.body.classList)document.body.classList.toggle('guide-open',on);
   if(!host)return;
   host.style.display=on?'block':'none';
-  if(!on){if(_guideTimer){clearInterval(_guideTimer);_guideTimer=null;}return;}
-  const sc=host.scrollTop;host.innerHTML=_guideHtml();host.scrollTop=sc;
+  if(!on){if(_guideTimer){clearInterval(_guideTimer);_guideTimer=null;}renderTabGuides();return;}
+  const sc=host.scrollTop;host.innerHTML=_guideHtml();host.scrollTop=sc;renderTabGuides(); // FC-00127
   if(!_guideTimer&&typeof setInterval==='function')_guideTimer=setInterval(()=>{if(!guideOn()||!document.getElementById('guideDrawer'))return;if(document.activeElement&&host.contains(document.activeElement))return;const s2=host.scrollTop;host.innerHTML=_guideHtml();host.scrollTop=s2;},2500);
 }
 
@@ -7747,6 +7897,244 @@ function renderGuide(){
 // ================================================================
 function openReadme(){const o=document.getElementById('readmeOverlay');if(o){o.style.display='flex';const b=document.getElementById('readmeBody');if(b)b.scrollTop=0;}}
 function closeReadme(){const o=document.getElementById('readmeOverlay');if(o)o.style.display='none';}
+// ================================================================
+// FC-00124 — Start a new week from last week's Weekly Snapshot
+// ================================================================
+// The snapshot is opened, its Employee Register and Tool Settings are written in memory exactly as
+// their files would be, the tool is put back to empty, the Tool Settings are loaded and the
+// register goes through the usual Load preview (Apply). Last week's hours, timecards, schedules,
+// pay dates and notes are not carried; everyone, their rates, pay methods, bonuses and every
+// setting are. The Tool Settings file is not needed any more (an older one still loads).
+let _blankState=null,_blankParts=null;
+function _noteBlankState(){try{_blankState=_cloneState(_captureState());_blankParts=JSON.parse(JSON.stringify(_snapshotPartsData()));}catch(_){_blankState=null;}}
+function _restoreBlank(){
+  if(!_blankState)return false;
+  _restoreState(_cloneState(_blankState),{ui:true});
+  const parts=_blankParts||{};
+  Object.keys(_snapshotParts).forEach(k=>_snapshotParts[k].load(parts[k]===undefined?null:JSON.parse(JSON.stringify(parts[k]))));
+  return true;
+}
+// What the new week takes from the snapshot: {registerBuf, toolRows}. Leaves the tool as it was.
+async function _carryFromSnapshot(snap){
+  const keep=_cloneState(_captureState()),keepParts=JSON.parse(JSON.stringify(_snapshotPartsData()));
+  try{
+    _applySnapshot(snap);
+    const cap=await _captureOne(()=>exportPayrollSettingsExcel(false));
+    const toolRows=_toolSettingsRows();
+    // The entities, named as last week, with nothing of last week in them: the register then matches
+    // them at once, and each one's schedule goes in its own tab.
+    const blank7=()=>['','','','','','',''];
+    const shells=entities.filter(e=>(e.name||'').trim()).map(e=>({id:e.id,name:e.name,code:e.code||'',codeLocked:!!e.codeLocked,employees:[],dateLabels:blank7(),newDateLabels:blank7(),newWeekStartVal:'',breakMinutes:e.breakMinutes||0,breakMinutesSet:false,actualDays:[]}));
+    return{registerBuf:cap[0]?cap[0].data:null,registerName:cap[0]?cap[0].name:'',toolRows,shells};
+  }finally{
+    _restoreState(keep,{ui:true});
+    Object.keys(_snapshotParts).forEach(k=>_snapshotParts[k].load(keepParts[k]===undefined?null:keepParts[k]));
+  }
+}
+async function startNewWeekFromSnapshot(snap,label){
+  const err=_validateSnapshot(snap);
+  if(err){if(!_simulating)alert(err);return{ok:false,error:err};}
+  if(_busyForSnapshot()){showToast('An action is still running. Start the new week when it finishes.','err');return{ok:false,error:'busy'};}
+  if(_sessionHasData()&&!confirm('Start a new week?\n\nEverything in the tool now is cleared; the people, rates, pay methods, bonuses and settings come from '+(label||'the Weekly Snapshot')+'. Undo can take it back.'))return{ok:false,error:'declined'};
+  const carry=await _carryFromSnapshot(snap);
+  if(!carry.registerBuf){showToast('That snapshot has no employees to start from','err');return{ok:false,error:'empty'};}
+  _withCheckpoint('Start new week'+(label?' · '+label:''),()=>{
+    _restoreBlank();
+    if(carry.shells&&carry.shells.length){entities.length=0;carry.shells.forEach(e=>entities.push(e));nextEntityId=Math.max(nextEntityId,...carry.shells.map(e=>e.id+1));activeEntityIdx=0;activePayrollEntityIdx=0;activeIntakeIdx=0;}
+    _ingestToolSettings(carry.toolRows);
+  });
+  _loadedFile={name:'',from:label||'',fresh:true};_markDirty();
+  _rerenderAll();
+  const file=(typeof File!=='undefined')?new File([carry.registerBuf],carry.registerName||'EmployeeRegister.xlsx'):new Blob([carry.registerBuf]);
+  if(!file.name)file.name=carry.registerName||'EmployeeRegister.xlsx';
+  importPayrollSettingsFile(file,false);
+  if(!_simulating){setTab('start');showToast('New week started from '+(label||'the snapshot')+' · check the Employee Register preview and press Apply','ok');}
+  return{ok:true,toolRows:carry.toolRows.length};
+}
+function startNewWeekFile(file){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{let snap;try{snap=JSON.parse(String(r.result));}catch(e){alert('This file is not a Weekly Snapshot from this tool.');return;}startNewWeekFromSnapshot(snap,file.name);};
+  r.readAsText(file);
+}
+
+// ================================================================
+// FC-00125 — The file the tool has open, and whether it is saved
+// ================================================================
+let _loadedFile={name:'',from:'',fresh:false};
+let _dirty=false;
+function _markDirty(){_dirty=true;renderFileLabel();}
+function _markSaved(name){_dirty=false;if(name)_loadedFile={name,from:'',fresh:false};renderFileLabel();}
+function fileLabelState(){
+  const has=_sessionHasData();
+  if(!_loadedFile.name&&!_loadedFile.fresh)return{text:has?'Not saved yet':'No file open',state:has?'unsaved':'none'};
+  const nm=_loadedFile.name||('New week (from '+(_loadedFile.from||'snapshot')+')');
+  return{text:nm,state:_dirty?'unsaved':'saved'};
+}
+function renderFileLabel(){
+  if(typeof document==='undefined')return;
+  const el=document.getElementById('fileLabel');if(!el)return;
+  const s=fileLabelState();
+  el.className='file-label fl-'+s.state;
+  el.title=s.state==='unsaved'?'Changes since this file was opened or saved: save a Weekly Snapshot to keep them':(s.state==='saved'?'Everything is saved in this file':'Open a Weekly Snapshot, or start a new week on the Start tab');
+  el.innerHTML=`<span class="fl-name">${escHtml(s.text)}</span><span class="fl-state">${s.state==='unsaved'?'Unsaved changes':s.state==='saved'?'Saved ✓':''}</span>`;
+}
+function toggleMoreMenu(open){
+  if(typeof document==='undefined')return;
+  const m=document.getElementById('moreMenu');if(!m)return;
+  const on=open==null?m.style.display!=='block':!!open;
+  m.style.display=on?'block':'none';
+}
+
+// ================================================================
+// FC-00126 — Settings → Advanced: report columns, names on exports, file labels, editable copy
+// ================================================================
+function _settingsAdvancedHtml(){
+  const labels='<div class="dl-labels">'+entities.map((e,i)=>`<label>${escHtml(e.name||'Entity '+(i+1))} <input type="text" value="${escHtml(_entityFileLabel(e))}" onchange="setEntityFileLabel(${i},this.value)"></label>`).join(' ')+'</div>';
+  return`<div class="adv-sec"><div class="adv-h">Payroll report columns</div><div class="hint">Tick to show, drag to move. Saved in the Weekly Snapshot.</div>${_reportColsBarHtml()}</div>
+    <div class="adv-sec"><div class="adv-h">Names on exports</div>${_nameControlsHtml()}</div>
+    <div class="adv-sec"><div class="adv-h">File labels</div><div class="hint">The first part of every file name, per entity.</div>${entities.length?labels:'<div class="hint">No entities yet.</div>'}</div>
+    <div class="adv-sec"><div class="adv-h">Editable copy</div><div class="hint">A copy of the payroll preview you can type into and export, without changing any data.</div><button class="btn" onclick="closeSettings();setTab('exports');_fc24MakeCopy()">Make an editable copy</button></div>`;
+}
+function renderSettingsAdvanced(){
+  if(typeof document==='undefined')return;
+  const h=document.getElementById('settingsAdvancedHost');if(!h)return;
+  const o=document.getElementById('settingsOverlay');if(o&&o.style&&o.style.display==='none')return;
+  _keepPlace(h,()=>{h.innerHTML=_settingsAdvancedHtml();});
+}
+
+// ================================================================
+// FC-00127 — Each tab's directions come from Guide Mode: big, short, only while it is on
+// ================================================================
+const TAB_GUIDE_NEXT={start:['schedule','Schedules'],schedule:['intake','Actuals Intake'],intake:['payroll','Payroll'],payroll:['exports','Exports'],exports:null,register:null};
+const TAB_GUIDE_TITLE={start:'Start',schedule:'Schedules',intake:'Actuals Intake',payroll:'Payroll',exports:'Exports',register:'Employee Register'};
+const TAB_GUIDE_EXTRA={
+  schedule:['Name every entity before you leave this tab.'],
+  payroll:['Red hours: more than scheduled (pay more). Green: less.'],
+  register:['Employment type (W2 / 1099), accountant name and notes, Accountant amount and role are set here.','Save it from Exports (card 4).']
+};
+function _tabGuideHtml(tab){
+  const st=guideStatus();
+  const steps=GUIDE_STEPS.map((g,i)=>({g,i,s:st[i]})).filter(x=>x.g[1]===tab);
+  const extra=TAB_GUIDE_EXTRA[tab]||[];
+  if(!steps.length&&!extra.length)return'';
+  const next=TAB_GUIDE_NEXT[tab];
+  const items=steps.map(({g,i,s})=>`<li class="tg-step${s.done?' done':''}"><span class="tg-n">${s.done?'✓':i+1}</span><div><div class="tg-t">${escHtml(g[3])}</div><div class="tg-h">${escHtml(g[4])}</div></div></li>`).join('')+extra.map(t=>`<li class="tg-step tg-note"><span class="tg-n">i</span><div><div class="tg-h">${escHtml(t)}</div></div></li>`).join('');
+  return`<div class="tab-guide"><div class="tg-head"><b>${escHtml(TAB_GUIDE_TITLE[tab]||'')}</b><span class="tg-sub">Guide Mode</span>${next?`<button class="btn btn-primary tg-next" onclick="setTab('${next[0]}')">Next: ${escHtml(next[1])} →</button>`:''}</div><ol class="tg-steps">${items}</ol></div>`;
+}
+function renderTabGuides(){
+  if(typeof document==='undefined')return;
+  const on=guideOn();
+  Object.keys(TAB_GUIDE_TITLE).forEach(t=>{const h=document.getElementById('tabGuide_'+t);if(h)h.innerHTML=on?_tabGuideHtml(t):'';});
+}
+
+// ================================================================
+// FC-00128 — One break value for every entity
+// ================================================================
+function _breakEntities(){return entities.map((e,i)=>({e,i})).filter(x=>(x.e.employees||[]).length||(x.e.actualDays||[]).length||((x.e.intake&&x.e.intake.reviewRows)||[]).length);}
+function _breakAllHtml(){
+  const list=_breakEntities();if(list.length<2)return'';
+  const vals=[...new Set(list.map(x=>Number(x.e.breakMinutes||0)))],same=vals.length===1;
+  const allSet=list.every(x=>x.e.breakMinutesSet);
+  const each=list.map(x=>`${escHtml(x.e.name||'Entity '+(x.i+1))} ${Number(x.e.breakMinutes||0)} min${x.e.breakMinutesSet?' ✓':''}`).join(' · ');
+  return`<div class="break-all-bar${allSet?'':' break-unset'}"><b>Break minutes per shift, all entities</b>
+    <input type="number" min="0" step="1" id="breakAllInput" value="${same?vals[0]:''}" placeholder="${same?'':'mixed'}">
+    <button class="btn btn-small btn-primary" onclick="applyBreakAll(document.getElementById('breakAllInput').value)" title="Set and confirm this value for every entity">Apply to all</button>
+    <span class="break-all-each">${each}</span></div>`;
+}
+// Sets and confirms the value for every entity with data. An entity with per-day overrides keeps
+// them (its default changes, its overridden days do not), as "Keep overrides" does on one entity.
+function applyBreakAll(val){
+  const m=parseFloat(val);
+  if(String(val).trim()===''||isNaN(m)||m<0){showToast('Type the break minutes (0 or more) first','err');return false;}
+  const list=_breakEntities();if(!list.length)return false;
+  _withCheckpoint('Break minutes for all entities · '+m+' min',()=>{
+    list.forEach(({e})=>{
+      const old=Number(e.breakMinutes||0);
+      if(old!==m)dispatch({type:'entityBreak',screen:'payroll',target:{kind:'employee',entity:e.id,field:'entityBreak'},from:old,to:m});
+      e.breakMinutesSet=true;
+    });
+  });
+  if(!_simulating){renderPayroll();showToast('Break set to '+m+' min for '+list.length+' entities','ok');}
+  return true;
+}
+
+// ================================================================
+// FC-00129 — A person's week as day tiles: scheduled against punched, colour by state
+// ================================================================
+// Each day: a grey bar for the scheduled hours and a coloured bar for the punched hours. Green =
+// approved; amber = read, not approved yet; red = scheduled, no punches at all; blue = punched on a
+// day that is not scheduled; grey = off. A click goes to that day's rows.
+function dayTilesData(ent,idx,key){
+  const isos=_reviewWeekIsos(ent);if(!isos)return null;
+  const ph=_intakePersonHours(_intakeHours(idx,key),ent,key);
+  const se=(ent.employees||[]).find(e=>e&&e.name===key);
+  const rows=((ent.intake&&ent.intake.reviewRows)||[]).filter(r=>r&&!r.leftOut&&reviewBucketKey(r,ent)===key);
+  return isos.map((iso,i)=>{
+    const shift=se?String((se.shifts||[])[i]||'').trim():''; // by the week's position, as scheduledNoPunchDays reads it
+    const ps=shift?parseShift(shift):null;
+    const sched=ps?_r2(calcHours(ps)):0;
+    const day=rows.filter(r=>r.date===iso),pending=day.some(r=>!r.approved);
+    const d=ph&&ph.days[i]||{paid:0,all:0};
+    const act=_r2(d.all||0),paid=_r2(d.paid||0);
+    let state='off';
+    if(day.length)state=pending?'pending':(sched?'ok':'extra');
+    else if(sched)state='missing';
+    return{iso,shift,sched,act,paid,state,rows:day.length};
+  });
+}
+const DAY_TILE_WORDS={ok:'Approved',pending:'To approve',missing:'No punches',extra:'Not scheduled',off:'Off'};
+function _dayTilesHtml(ent,idx,key){
+  const t=dayTilesData(ent,idx,key);if(!t)return'';
+  const max=Math.max(8,...t.map(x=>Math.max(x.sched,x.act)));
+  const w=h=>Math.min(100,Math.round(100*h/max));
+  const tiles=t.map(x=>`<a href="#" class="day-tile st-${x.state}" data-iso="${escHtml(x.iso)}" onclick="scrollToReviewDay('${escHtml(x.iso)}');return false" title="${escHtml(_isoDayLabel(x.iso))}${x.shift?' · scheduled '+x.shift:''}">
+      <span class="dt-day">${escHtml(_isoDayLabel(x.iso).replace(/\s+\d{4}$/,''))}</span>
+      <span class="dt-bars"><span class="dt-bar dt-sched" style="width:${w(x.sched)}%"></span><span class="dt-bar dt-act" style="width:${w(x.act)}%"></span></span>
+      <span class="dt-nums">${x.sched?fmtHmm(x.sched):'—'} <span class="dt-vs">vs</span> ${x.rows?fmtHmm(x.act):'—'}</span>
+      <span class="dt-state">${DAY_TILE_WORDS[x.state]}</span></a>`).join('');
+  return`<div class="day-tiles">${tiles}</div><div class="day-tiles-key"><span class="k k-sched"></span>scheduled <span class="k k-ok"></span>approved <span class="k k-pending"></span>to approve <span class="k k-missing"></span>no punches <span class="k k-extra"></span>not scheduled</div>`;
+}
+
+// ================================================================
+// FC-00130 / FC-00131 — Actuals Intake: one entity at a time, its progress plain to see,
+// the upload area folded once OCR is done
+// ================================================================
+let activeIntakeIdx=0;
+const _intakeOpen={}; // idx -> the upload area's open state, once chosen
+let _weekDropOpen=null;
+function intakeProgress(ent){
+  const rows=((ent&&ent.intake&&ent.intake.reviewRows)||[]).filter(r=>r&&!r.leftOut);
+  const total=rows.length,approved=rows.filter(r=>r.approved).length,need=rows.filter(r=>r.needsReview&&!r.approved).length;
+  return{total,approved,need,left:total-approved,pct:total?Math.round(100*approved/total):0,done:total>0&&approved===total};
+}
+function setIntakeEntity(i){activeIntakeIdx=i;renderIntake();}
+function _intakeTabsHtml(){
+  if(entities.length<2)return'';
+  return'<div class="entity-tab-bar intake-ent-tabs">'+entities.map((e,i)=>{
+    const p=intakeProgress(e);
+    const badge=!p.total?'<span class="ip-badge ip-none">no rows</span>':(p.done?'<span class="ip-badge ip-done">✓ Done</span>':`<span class="ip-badge ip-open">${p.approved}/${p.total}</span>`);
+    return`<button class="entity-tab${i===activeIntakeIdx?' active':''}" onclick="setIntakeEntity(${i})">${escHtml(e.name||'Entity '+(i+1))} ${badge}</button>`;
+  }).join('')+'</div>';
+}
+function _intakeUploadOpen(ent,idx){
+  if(idx in _intakeOpen)return _intakeOpen[idx];
+  const i=ent.intake;const queued=(i.timecardFiles||[]).length+(i.easyclockFiles||[]).length+(i.mixedFiles||[]).length;
+  return!(i.reviewRows.length>0&&!i.ocrInProgress&&!queued);
+}
+function _intakeUploadSummary(ent){
+  const i=ent.intake,jobs=Array.isArray(i._ocrJobs)?i._ocrJobs:[];
+  const read=jobs.filter(j=>j&&j.status==='done').length,failed=jobs.filter(j=>j&&j.status==='err').length;
+  const queued=(i.timecardFiles||[]).length+(i.easyclockFiles||[]).length+(i.mixedFiles||[]).length;
+  const parts=[];
+  if(i.ocrInProgress)parts.push('OCR running…');
+  if(read)parts.push(read+' image'+(read===1?'':'s')+' read ✓');
+  if(failed)parts.push(failed+' failed');
+  if(queued)parts.push(queued+' waiting for OCR');
+  if(!parts.length)parts.push(i.reviewRows.length?i.reviewRows.length+' rows loaded':'nothing uploaded yet');
+  return parts.join(' · ');
+}
+
 
 function getTcModel(){return _prefGet('pv26_tc_model_custom')||_prefGet('pv26_tc_model')||'gemini-2.5-pro'}
 function getEcModel(){return _prefGet('pv26_ec_model_custom')||_prefGet('pv26_ec_model')||'gemini-2.5-flash'}
@@ -7777,6 +8165,7 @@ function updateKeyStatusBadge(){
 }
 function openSettings(){
   document.getElementById('settingsOverlay').style.display='flex';
+  renderSettingsAdvanced(); // FC-00126
   document.getElementById('apiKeyInput').value=_prefGet('pv26_api_key')||'';
   {const pi=document.getElementById('ocrParallelInput');if(pi)pi.value=String(ocrParallel());} // FC-00068
   updateKeyStatusBadge();
@@ -7866,8 +8255,12 @@ function renderIntake(){
     return;
   }
   // Top-level toolbar: import a previously-exported Actuals Intake .xlsx to skip OCR
-  let html=`<div id="ocrRunBar" class="ocr-run-host">${_ocrRunHtml()}</div>`+_reattachBannerHtml()+_dupBannerHtml()+_weekDropZoneHtml(); // FC-00053, FC-00063
+  if(activeIntakeIdx>=entities.length)activeIntakeIdx=0;
+  const _anyRows=entities.some(e=>e.intake&&(e.intake.reviewRows||[]).length);
+  const _wdOpen=_weekDropOpen==null?!_anyRows:_weekDropOpen;
+  let html=`<div id="ocrRunBar" class="ocr-run-host">${_ocrRunHtml()}</div>`+_reattachBannerHtml()+_dupBannerHtml()+`<details class="intake-fold" id="weekDropFold"${_wdOpen?' open':''} ontoggle="_weekDropOpen=this.open"><summary>Upload the week's folder, or import an Actuals file</summary>`+_weekDropZoneHtml(); // FC-00053, FC-00063; FC-00131: folds away once rows are in
   html+='<div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px"><button class="btn" onclick="document.getElementById(\'actualsIntakeImportInput\').click()" title="Re-import a previously exported Actuals Intake .xlsx — restores approved rows so payroll can be calculated without redoing OCR" style="font-size:12px;padding:6px 14px">⤴ Import Actuals Intake (.xlsx)</button></div>';
+  html+='</details>'+_intakeTabsHtml(); // FC-00130: one entity at a time
   entities.forEach((ent,idx)=>{
     ensureIntakeState(ent);
     const name=ent.name||('Entity '+(idx+1));
@@ -7876,8 +8269,10 @@ function renderIntake(){
     const ecCount=ent.intake.easyclockFiles.length;
     const breakSet=ent.breakMinutes!=null&&ent.breakMinutes!=='';
     const xlsxLoaded=(ent.actualDays||[]).length>0;
-    html+=`<div class="intake-entity-block" id="intakeBlock_${idx}">
+    const _hide=entities.length>1&&idx!==activeIntakeIdx;
+    html+=`<div class="intake-entity-block" id="intakeBlock_${idx}"${_hide?' style="display:none"':''}>
       <h3>${escHtml(name)} <span style="font-weight:400;color:var(--text3);font-size:13px">— ${empCount>0?empCount+' scheduled employees':'no schedule loaded'}</span></h3>
+      <details class="intake-fold intake-upload" id="intakeUpload_${idx}"${_intakeUploadOpen(ent,idx)?' open':''} ontoggle="_intakeOpen[${idx}]=this.open"><summary>Upload &amp; OCR <span class="iu-sum">${escHtml(_intakeUploadSummary(ent))}</span></summary>
       <div class="roster-note">${empCount>0?'Roster comes from this entity\'s schedule. Anyone clocked in but not on the schedule will be flagged.':'No schedule loaded for this entity — every timecard name lands under Unrecognized until matched by roster, alias, or name. You can add a schedule later; it will merge in without losing approved rows.'}</div>
 
       <div class="intake-drop-row" style="display:flex;flex-wrap:wrap;gap:8px">
@@ -7912,10 +8307,11 @@ function renderIntake(){
       <div class="progress-bar ${ent.intake.ocrInProgress?'active':''}" id="progressBar_${idx}"><div class="progress-fill" id="progressFill_${idx}" style="width:0%"></div></div>
       <div class="status-line" id="statusLine_${idx}">${ent.intake.lastOcrError?'<span style="color:var(--red)">'+escHtml(ent.intake.lastOcrError)+'</span>':''}</div>
       <div class="ocr-file-list" id="ocrFileList_${idx}"></div>
+      </details>
 
       <div class="ocr-results ${ent.intake.reviewRows.length>0||ent.intake.ocrDone?'active':''}" id="ocrResults_${idx}">
         ${renderReviewSummary(ent)}
-        <div class="review-legend"><strong>Legend</strong><span><span class="legend-abbr">TC</span> = Timecard photo</span><span><span class="legend-abbr">EC</span> = EasyClocking</span><span><span class="legend-abbr">MN</span> = Manual</span><span><span class="legend-blue">9:00 AM</span> = changed or typed by hand</span><span><span class="warn-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber)"></span> = rows not approved yet</span></div>
+        <details class="intake-fold legend-fold"><summary>Legend</summary><div class="review-legend"><strong>Legend</strong><span><span class="legend-abbr">TC</span> = Timecard photo</span><span><span class="legend-abbr">EC</span> = EasyClocking</span><span><span class="legend-abbr">MN</span> = Manual</span><span><span class="legend-blue">9:00 AM</span> = changed or typed by hand</span><span><span class="warn-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber)"></span> = rows not approved yet</span></div></details>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap"><button class="btn" onclick="addManualRowEntity(${idx})" title="Add a row for an employee not already in the table" style="font-size:12px;padding:5px 12px">✚ Add employee row</button><button class="btn" onclick="scrollToIntakeUpload(${idx})" title="Upload additional timecards for this entity without losing any approved or edited rows — new rows join the queue marked as new" style="font-size:12px;padding:5px 12px">📎 Add more timecards</button><span style="font-size:11px;color:var(--text3)">Use when an entire employee is missing</span><span style="flex:1"></span><button class="btn" onclick="document.getElementById('actualsIntakeImportInput').click()" title="Re-import a previously exported Actuals Intake .xlsx — restores approved rows so payroll can be calculated without redoing OCR" style="font-size:12px;padding:5px 12px">⤴ Import Actuals (.xlsx)</button><button class="btn btn-green" onclick="exportActualsIntakeExcel()" title="Export reviewed actuals across all entities — re-importable, includes both approved and unapproved rows (unapproved rows are clearly marked)" style="font-size:12px;padding:5px 14px">📥 Export Actuals (.xlsx)</button></div>
         <div id="reviewTable_${idx}">${renderReviewTableHtml(ent,idx)}</div>
       </div>
@@ -7964,6 +8360,8 @@ function wireIntakeDrop(dropId,inputId,cb){
 // upload affordance, which flows into the same addIntakeFiles/runOcrForEntity pipeline
 // (now append-safe) as the very first upload.
 function scrollToIntakeUpload(idx){
+  if(activeIntakeIdx!==idx&&entities[idx]){activeIntakeIdx=idx;_intakeOpen[idx]=true;renderIntake();} // FC-00130
+  else{_intakeOpen[idx]=true;const d=typeof document!=='undefined'&&document.getElementById('intakeUpload_'+idx);if(d)d.open=true;}
   const el=document.getElementById('mixDrop_'+idx)||document.getElementById('tcDrop_'+idx);
   if(!el)return;
   if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
@@ -9384,17 +9782,18 @@ function levenshtein(a,b){
 function renderReviewSummary(ent){
   const rows=ent.intake.reviewRows;
   if(rows.length===0)return '';
-  const tot=rows.length;
-  const need=rows.filter(r=>r.needsReview&&!r.approved).length;
-  const app=rows.filter(r=>r.approved).length;
-  const idx=entities.indexOf(ent);
-  return `<div class="review-summary">
+  const p=intakeProgress(ent),idx=entities.indexOf(ent);
+  const tot=rows.length,need=rows.filter(r=>r.needsReview&&!r.approved).length,app=rows.filter(r=>r.approved).length;
+  // FC-00130: how far the entity is, plain to see.
+  return `<div class="review-summary review-progress${p.done?' rp-done':''}">
+    <div class="rp-top"><span class="rp-big">${p.done?'✓ All '+p.total+' rows approved':p.approved+' of '+p.total+' rows approved'}</span>
     <span class="chip total">Total rows: ${tot}</span>
     <span class="chip review">Needs review: ${need}</span>
     <span class="chip approved">Approved: ${app}</span>
     <span class="spacer"></span>
     <button class="btn" onclick="approveAll(${idx})" title="Mark every row approved (keeps current values)">Approve all</button>
-    <button class="btn" onclick="unapproveAll(${idx})" title="Unapprove every row but keep your edits">Unapprove all</button>
+    <button class="btn" onclick="unapproveAll(${idx})" title="Unapprove every row but keep your edits">Unapprove all</button></div>
+    <div class="rp-bar"><span style="width:${p.pct}%"></span></div>
   </div>`;
 }
 
@@ -9623,7 +10022,7 @@ function renderReviewTableHtml(ent,idx){
   // FC-00057: every row needs a person's approval, so the dot shows on anyone with a row that is
   // not approved yet (left-out rows are decided; ignored people are not paid from their cards).
   const _dotN=(n,b)=>(ent.intake.ignoredEmployees&&ent.intake.ignoredEmployees[n])?0:b.filter(r=>!r.approved&&!r.leftOut).length;
-  const _dot=n=>n>0?'<span class="warn-dot" title="'+n+' row'+(n===1?'':'s')+' not approved yet"></span>':'';
+  const _dot=n=>n>0?'<span class="warn-dot" title="'+n+' row'+(n===1?'':'s')+' not approved yet"></span>':'<span class="done-tick" title="Every row approved">✓</span>'; // FC-00130
   schedNames.forEach(n=>{
     const b=buckets.get(n)||[];
     const needs=_dotN(n,b);
@@ -9683,12 +10082,9 @@ function renderReviewTableHtml(ent,idx){
     const miss=scheduledNoPunchDays(ent,activeKey);
     const _pbl=paidBeforeRowsFor(ent).filter(x=>reviewBucketKey(x.row,ent)===activeKey); // FC-00066
     if(_pbl.length)html+=`<div class="paid-before-note" style="margin-top:6px;padding:5px 8px;border-radius:6px;background:#FFFBEB;color:#92400E;font-size:12px;font-weight:600">Not paid again (already paid in an earlier run): ${_pbl.map(x=>escHtml(_isoDayLabel(x.date)+' · paid in the '+x.run+' run')).join(' · ')}</div>`;
-    // FC-00069: each missing day in its own box, with that day's scheduled shift; a click goes to the day.
-    if(miss.length){
-      const _se=(ent.employees||[]).find(e=>e&&e.name===activeKey);
-      const chips=miss.map(iso=>{const di=_dayIdxOfIso(iso);const sh=_se&&di!=null?String(_se.shifts[di]||'').trim():'';return`<a href="#" class="snp-chip" data-iso="${escHtml(iso)}" onclick="scrollToReviewDay('${escHtml(iso)}');return false" title="Go to ${escHtml(_isoDayLabel(iso))}">${escHtml(_isoDayLabel(iso))}${sh?`<span class="snp-shift">${escHtml(sh.replace(/\s*-\s*/,' – '))}</span>`:''}</a>`;}).join('');
-      html+=`<div class="sched-no-punch" style="margin-top:6px;padding:6px 8px;border-radius:6px;background:#FEF2F2;color:var(--red);font-size:12px;font-weight:600">Scheduled, no approved punches · ${miss.length} day${miss.length===1?'':'s'}<div class="snp-chips">${chips}</div></div>`;
-    }
+    // FC-00129: the week as day tiles (scheduled against punched); replaces FC-00069's red boxes.
+    void miss;
+    if(_dayView&&!isIgnored)html+=_dayTilesHtml(ent,idx,activeKey);
   }
 
   // FC-00048: Unrecognized rows grouped by the name OCR read — one button per group, so two new
@@ -15931,6 +16327,8 @@ syncEntityHeader();
 renderSettingsFirstBar(); // FC-00047: the prompt is there from the start
 applyTheme(); // FC-00119
 renderGuide(); // FC-00118
+_noteBlankState(); // FC-00124: the empty tool, for Start a new week
+renderFileLabel(); // FC-00125
 // FC-00037: closing or refreshing with changes since the last snapshot asks first.
 window.addEventListener('beforeunload',_onBeforeUnload);
 </script>

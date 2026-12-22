@@ -44,14 +44,14 @@ test('fc114_preview_controls_and_totals', () => {
   const h = api.__sandbox.document.getElementById('fc13PreviewHost').innerHTML;
   assert.match(h, /class="pv-controls"/);
   assert.match(h, />Show</); assert.match(h, />On the report</); assert.match(h, /class="pv-lbl">Columns/);
-  assert.match(h, /All entities \(combined\)/); assert.match(h, /Accountant file/);
+  assert.match(h, />ALL</); assert.match(h, /Accountant file/); // FC-00121
   assert.match(h, /Pay-date line/); assert.match(h, /Entities in combined:/); assert.match(h, /Bonus table:/);
   const t = api.previewTotals();
   assert.equal(t.people, 6);
   assert.equal(t.total, 525 + 510 + 510 + 150 + 532 + 320);
   assert.equal(t.bonuses.amount, 50);
   assert.equal(t.paid.deposit, Math.round((t.deposit + 50) * 100) / 100);
-  assert.match(h, /class="pv-totals"/);
+  assert.match(h, /class="pv-grid"/); // FC-00121: a grid under Show
   // One entity: its own totals.
   api.setPreviewKey('payroll:1');
   assert.equal(api.previewTotals().people, 1);
@@ -70,7 +70,7 @@ test('fc115_numbered_cards_one_payroll_card_no_batch_red_pdf', () => {
   const api = setup();
   const h = html(api);
   const nums = [...h.matchAll(/class="exp-num">(\d)<\/span>([^<]+)</g)].map(m => m[1] + ' ' + m[2]);
-  assert.deepEqual(nums, ['1 Payroll report', '2 Reviewed timecards', '3 Accountant file', '4 Employee Register', '5 Tool Settings', '6 Weekly Snapshot']);
+  assert.deepEqual(nums, ['1 Payroll report', '2 Reviewed timecards', '3 Accountant file', '4 Employee Register', '5 Weekly Snapshot']);
   assert.doesNotMatch(h, /In batch/);
   assert.match(h, /class="btn btn-pdf"/);
   assert.equal((h.match(/data-key="payroll:/g) || []).length, 0, 'per-entity cards are the dropdown');
@@ -97,7 +97,7 @@ test('fc116_weekly_payroll_packet_folders_and_name', async () => {
     '1 Payroll Report Combined xlsx', '1 Payroll Report Combined pdf',
     '1 Payroll Report Combined/Entity Reports/Alpha Test xlsx', '1 Payroll Report Combined/Entity Reports/Alpha Test pdf',
     '1 Payroll Report Combined/Entity Reports/Beta Test xlsx', '1 Payroll Report Combined/Entity Reports/Beta Test pdf',
-    '2 Reviewed Timecards xlsx', '3 Accountant File xlsx', '3 Accountant File pdf', '4 Employee Register xlsx', '5 Tool Settings xlsx', '6 Weekly Snapshot json']);
+    '2 Reviewed Timecards xlsx', '3 Accountant File xlsx', '3 Accountant File pdf', '4 Employee Register xlsx', '5 Weekly Snapshot json']); // FC-00124: no Tool Settings file
   const zips = [], saved = [];
   api.__sandbox.JSZip = class { constructor() { this.files = {}; zips.push(this); } file(n, d) { this.files[n] = d; } async generateAsync() { return new api.__sandbox.Blob(); } };
   api.__sandbox.URL = { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} };
@@ -107,10 +107,10 @@ test('fc116_weekly_payroll_packet_folders_and_name', async () => {
   assert.deepEqual(pk.missing, ['Reviewed timecards (Excel)'], 'the fixture has hours but no timecard rows to list');
   assert.deepEqual(saved, ['TNG Weekly PR 08.09.26-08.15.26.zip']);
   const paths = Object.keys(zips[0].files);
-  assert.equal(paths.length, 11);
+  assert.equal(paths.length, 10);
   assert.ok(paths.every(p => p.startsWith('TNG Weekly PR 08.09.26-08.15.26/')), 'one folder inside');
   assert.ok(paths.some(p => /\/1 Payroll Report Combined\/Entity Reports\/Beta Test\/.+\.pdf$/.test(p)));
-  assert.ok(paths.some(p => /\/6 Weekly Snapshot\/.+_WeeklySnapshot\.json$/.test(p)));
+  assert.ok(paths.some(p => /\/5 Weekly Snapshot\/.+_WeeklySnapshot\.json$/.test(p)));
   // The name is editable for the week; Reset goes back.
   assert.equal(api.setPacketName('Week 33 packet.zip'), true);
   assert.equal(api.packetName(), 'Week 33 packet');

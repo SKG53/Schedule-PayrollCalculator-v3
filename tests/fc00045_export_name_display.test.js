@@ -82,7 +82,7 @@ test('test_same_for_all_vs_per_export_toggle', async () => {
   assert.equal(api.exportNameMode('timecards'), 'firstLast', 'an export with no own choice follows "all"');
   assert.equal(api.exportNameMode('payroll'), 'first');
   const html = api.__sandbox.document.getElementById('downloadsHost').innerHTML;
-  assert.match(html, /Per export/);
+  assert.match(api._settingsAdvancedHtml(), /Per export/); // FC-00126: in Settings → Advanced
   // FC-00050: only the payroll report prints names by choice now.
   assert.equal((html.match(/class="dl-line-names"/g) || []).length, 1, 'one name choice, on the payroll line');
   api.setExportNameScope('all');

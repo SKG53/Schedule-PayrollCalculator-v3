@@ -67,7 +67,8 @@ test('test_preview_panel_offers_copy_and_renders_editable_scratch', () => {
   const api = setup();
   api.renderFc00013PreviewPanel();
   const host = api.__sandbox.document.getElementById('fc13PreviewHost');
-  assert.match(host.innerHTML, /Make editable copy/);
+  assert.doesNotMatch(host.innerHTML, /Make editable copy/, 'FC-00126: made from Settings → Advanced');
+  assert.match(api._settingsAdvancedHtml(), /_fc24MakeCopy\(\)/);
   assert.doesNotMatch(host.innerHTML, /contenteditable/, 'read-only preview stays read-only');
   api._fc24MakeCopy();
   assert.match(host.innerHTML, /fc24-scratch-panel/);
