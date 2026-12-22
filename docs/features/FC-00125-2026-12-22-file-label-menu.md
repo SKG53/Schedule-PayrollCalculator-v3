@@ -1,6 +1,6 @@
 # FC-00125 — The open file in the header; History, Open, Settings and Dark mode in More
 
-**Date:** 2026-12-22 · **Slice:** S · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-22 · **Slice:** S · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 The header shows the file the tool has open (the Weekly Snapshot's name, "New week (from …)", or "No file open"), with **Saved ✓** or **Unsaved changes** (amber). Any change marks it unsaved; saving or opening a snapshot marks it saved. Undo, Save Weekly Snapshot and Guide Mode stay as buttons; Open Weekly Snapshot, History, Settings and Dark mode are in **More ▾**.
@@ -37,3 +37,5 @@ None.
 ## Tests
 `tests/fc00121_131_layout.test.js`; older tests updated where the layout moved (fc00008, fc00024, fc00045, fc00051, fc00069, fc00071, fc00093, fc00113–120).
 
+## As built (2026-12-22)
+- Built on main `4c71a9a` with FC-00121 to FC-00131 together; checked in a browser on the real Dec 13–19 week.

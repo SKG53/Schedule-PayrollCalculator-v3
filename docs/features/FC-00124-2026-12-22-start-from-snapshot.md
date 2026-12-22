@@ -1,6 +1,6 @@
 # FC-00124 — Start each week from one file: the Weekly Snapshot
 
-**Date:** 2026-12-22 · **Slice:** M · **Risk:** Medium · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-22 · **Slice:** M · **Risk:** Medium · **Status:** done · **Affected entities:** All
 
 ## What
 A **1. Start** tab, where the tool opens: **Start a new week** (pick last week's Weekly Snapshot) or **Continue a saved week** (open a Weekly Snapshot); below an OR, loading an Employee Register file by hand (an older Tool Settings file loads there too). Start a new week reads the snapshot, writes its Employee Register in memory as the file would be, takes its Tool Settings, then clears the tool: the entities keep their names (and codes), with no schedule, hours, timecards, pay dates or notes, and the break to confirm. The Tool Settings are loaded and the register goes through the usual preview (Apply). One Undo takes it back. Tool Settings no longer have their own file: they ride in the Weekly Snapshot (packet and cards 1–5). The Employee Register stays its own file.
@@ -37,3 +37,5 @@ None.
 ## Tests
 `tests/fc00121_131_layout.test.js`; older tests updated where the layout moved (fc00008, fc00024, fc00045, fc00051, fc00069, fc00071, fc00093, fc00113–120).
 
+## As built (2026-12-22)
+- Built on main `4c71a9a` with FC-00121 to FC-00131 together; checked in a browser on the real Dec 13–19 week.

@@ -1,6 +1,6 @@
 # FC-00131 — Actuals Intake: one entity at a time, the upload area folded after OCR
 
-**Date:** 2026-12-22 · **Slice:** M · **Risk:** Low · **Status:** approved · **Affected entities:** All
+**Date:** 2026-12-22 · **Slice:** M · **Risk:** Low · **Status:** done · **Affected entities:** All
 
 ## What
 Entity tabs (like Payroll) show one entity at a time. Once rows are in, the week-folder box and each entity's upload and OCR area fold into one line ("Upload & OCR · 9 images read ✓"); they open again with a click, while OCR runs, or with Add more timecards. The legend folds too. Only the review stays open.
@@ -37,3 +37,5 @@ None.
 ## Tests
 `tests/fc00121_131_layout.test.js`; older tests updated where the layout moved (fc00008, fc00024, fc00045, fc00051, fc00069, fc00071, fc00093, fc00113–120).
 
+## As built (2026-12-22)
+- Built on main `4c71a9a` with FC-00121 to FC-00131 together; checked in a browser on the real Dec 13–19 week.

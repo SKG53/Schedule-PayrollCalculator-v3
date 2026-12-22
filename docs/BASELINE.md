@@ -831,3 +831,16 @@ pre-export prompt is the unconfirmed-break `confirm()`, which the user answers.
 - FC-00118: Guide Mode drawer (`GUIDE_STEPS` 14, `GUIDE_EXCEPTIONS`), preference `tng_guide`; hand ticks in memory only.
 - FC-00119: theme preference `tng_theme`; `html[data-theme=dark]`; previews and files unchanged.
 - FC-00120: Settings → Read me (`#readmeOverlay`).
+
+## Added by FC-00121 to FC-00131 (2026-12-22)
+
+- Tabs: 1. Start (where the tool opens), 2. Schedules, 3. Actuals Intake, 4. Payroll, 5. Exports, Employee Register. Leaving Schedules still needs every entity named.
+- FC-00124: `startNewWeekFromSnapshot(snap,label)`: register + Tool Settings taken from the snapshot, tool reset to the blank state noted at load (`_noteBlankState`), entities kept by name/code with no week data and the break unconfirmed, Tool Settings ingested, register through the normal Load preview; one checkpoint. Files and packet are 1–5 (no Tool Settings file); `exportToolSettingsExcel` and loading a Tool Settings file remain.
+- FC-00125: header file label (`fileLabelState`): snapshot name or New week (from …), Saved / Unsaved changes; `_record` and `_checkpointDone` mark unsaved; save/open marks saved. More menu: Open Weekly Snapshot, History, Settings, Dark mode.
+- FC-00126: report column chips, names on exports, file labels and Make an editable copy live in Settings → Advanced (`renderSettingsAdvanced`).
+- FC-00127: `.instructions` boxes hidden; with Guide Mode on each tab shows `_tabGuideHtml(tab)`.
+- FC-00121: Show button "ALL"; totals grid under Show.
+- FC-00122/123: preview and files on the Exports tab; packet first, OR, cards.
+- FC-00128: `applyBreakAll(v)` sets and confirms every entity with data (one checkpoint).
+- FC-00129: `dayTilesData` / `_dayTilesHtml`: 7 tiles per person (ok / pending / missing / extra / off); `scheduledNoPunchDays` unchanged.
+- FC-00130/131: `intakeProgress`, entity tabs (`activeIntakeIdx`), folds for the week folder, each entity's upload/OCR area and the legend.
