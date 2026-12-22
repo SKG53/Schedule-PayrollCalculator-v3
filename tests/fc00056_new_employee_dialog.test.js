@@ -106,7 +106,7 @@ test('test_new_person_gets_a_tab_before_any_row', () => {
   api.openNewEmployeeDialog(0, {}); api.setNewEmpField('first', 'Ozzie'); api.setNewEmpField('last', 'Lark');
   api.createNewEmployeeFromDialog();
   const html = api.renderReviewTableHtml(e, 0);
-  assert.match(html, /Ozzie Lark <span style="font-size:10px;color:var\(--text3\)">\(not on schedule\)<\/span><span class="cnt">0<\/span>/);
+  assert.match(html, /OZZIE <span style="font-size:10px;color:var\(--text3\)">\(not on schedule\)<\/span><span class="cnt">0<\/span>/); // FC-00133: the tab shows the display name (first name in capitals by default)
   assert.equal(e.intake.activeEmpTab, 'Ozzie Lark');
   assert.equal((html.match(/class="day-head"/g) || []).length, 7, 'their week, ready for punches');
   assert.match(html, /\+ New employee<\/button>/, 'the tab bar offers + New employee');

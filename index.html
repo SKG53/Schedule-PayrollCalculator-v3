@@ -58,7 +58,25 @@ html[data-theme=dark] .reg-cands,html[data-theme=dark] .ns-remind,html[data-them
 .start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:6px}
 .start-card{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
 .start-card.start-main{border:2px solid var(--blue)}
-.start-card h3{font-size:18px;margin-bottom:6px}
+.start-card h3{font-size:20px;margin-bottom:6px}
+.start-q{font-size:22px;margin:4px 0 14px}
+#newEmpBody label input,#newEmpBody label select{width:100%;box-sizing:border-box;display:block;margin-top:4px}
+#newEmpBody input[type=number]{padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);outline:none}
+.ne-where{border:1px solid var(--border);border-radius:8px;padding:10px 12px;line-height:1.6;background:var(--bg)}
+.ne-h{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:2px}
+.ne-todo{color:var(--amber);margin-top:4px}
+.ne-ok{color:var(--green);margin-top:4px}
+.start-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.start-tag.st-grey{background:var(--text3)}
+.start-when{font-weight:600;color:var(--text)!important}
+.start-list{font-size:14px;line-height:1.6;margin:0 0 10px;padding-left:2px;color:var(--text2)}
+.start-list>div:not(:first-child){padding-left:20px}
+.sl-in{color:var(--green);font-weight:700}
+.sl-out{color:var(--red);font-weight:700}
+.start-then{font-size:13px!important;margin-bottom:12px}
+.start-foot{font-size:12px;color:var(--text3);margin-top:14px}
+.reg-load summary em{font-style:normal;color:var(--text3);font-weight:400;font-size:12px;margin-left:6px}
+
 .start-card p{color:var(--text2);font-size:14px;line-height:1.5;margin-bottom:12px}
 .btn-big{font-size:15px;padding:10px 18px;display:inline-block;cursor:pointer}
 .start-or,.exp-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--text3)}
@@ -714,6 +732,12 @@ table.review input.box-edited{background:#BFDBFE;border-color:#2563EB;color:#1E3
 .exp-packet-name.edited{border-color:var(--amber)}
 .exp-packet-list{margin:0 0 0 18px;font-size:12px;color:var(--text2);columns:2}
 .pv-controls{display:flex;flex-direction:column;gap:8px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg)} /* FC-00114 */
+.pv-boxes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:start} /* FC-00135 */
+@media(max-width:900px){.pv-boxes{grid-template-columns:1fr}}
+.pv-boxes .pv-controls{margin:0 0 10px;height:calc(100% - 10px);box-sizing:border-box}
+.pv-box-h{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text3);margin-bottom:2px}
+.pv-sum{background:var(--surface)!important;border-color:var(--blue)!important}
+.pv-sum .pv-lbl{display:none}
 .pv-group{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .pv-lbl{font-weight:700;font-size:12px;color:var(--text);min-width:96px;padding-top:4px}
 .pv-seg{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:8px;overflow:hidden}
@@ -1272,35 +1296,28 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
   <!-- ===== START TAB (FC-00124) ===== -->
   <div id="startTab">
     <div id="tabGuide_start"></div>
+    <!-- FC-00132: two plain choices; when to use each, what comes in, what doesn't -->
+    <h2 class="start-q">Which week are you working on?</h2>
     <div class="start-grid">
       <div class="start-card start-main" id="startNewWeekCard">
-        <h3>Start a new week</h3>
-        <p>Pick last week's <b>Weekly Snapshot</b>. Everyone, their rates, pay methods, bonuses and every setting come in; last week's hours, timecards and schedules don't. Check the Employee Register preview, then Apply.</p>
+        <div class="start-tag">Every week · start here</div>
+        <h3>A new week</h3>
+        <p class="start-when">Use this at the start of every payroll week.</p>
+        <div class="start-list"><div class="sl-in">✓ Comes in from last week's snapshot</div><div>Everyone, their rates, pay methods and bonuses</div><div>Tool settings (report columns, pay-date line, labels)</div></div>
+        <div class="start-list"><div class="sl-out">✗ Left behind</div><div>Last week's hours, timecards and schedules</div><div>Pay dates, notes and the break confirmation</div></div>
+        <p class="start-then">Then: check the Employee Register preview and press <b>Apply</b>.</p>
         <label class="btn btn-primary btn-big">Choose last week's Weekly Snapshot<input type="file" id="startWeekInput" accept=".json,application/json" style="display:none" onchange="startNewWeekFile(this.files[0]);this.value=''"></label>
       </div>
-      <div class="start-card">
-        <h3>Continue a saved week</h3>
-        <p>Open a Weekly Snapshot to carry on exactly where it was saved: every screen, edit and approval.</p>
-        <label class="btn btn-big">Open Weekly Snapshot<input type="file" accept=".json,application/json" style="display:none" onchange="openSnapshotFile(this.files[0]);this.value=''"></label>
+      <div class="start-card" id="continueWeekCard">
+        <div class="start-tag st-grey">Same week · pick up again</div>
+        <h3>A week already in progress</h3>
+        <p class="start-when">Use this to carry on a week you stopped part-way, or to look at or fix a finished week.</p>
+        <div class="start-list"><div class="sl-in">✓ Everything exactly as it was saved</div><div>That week's hours, timecards, edits and approvals</div><div>Pay dates, notes, bonuses and every setting</div></div>
+        <p class="start-then">Pick that week's own snapshot, not last week's.</p>
+        <label class="btn btn-big">Open this week's Weekly Snapshot<input type="file" accept=".json,application/json" style="display:none" onchange="openSnapshotFile(this.files[0]);this.value=''"></label>
       </div>
     </div>
-    <div class="start-or"><span>OR</span></div>
-    <!-- FC-00124: loading a register file by hand, on the Start tab -->
-    <div class="toolbar" id="payrollToolbar" style="display:flex;margin-top:16px;flex-direction:column;align-items:stretch;gap:8px">
-      <!-- FC-00050: the per-report export buttons are gone; every export is on the Downloads list. -->
-      <div class="export-group-section">
-        <h4>Load an Employee Register file</h4>
-        <div class="export-row" style="flex-wrap:wrap;gap:8px;align-items:center">
-          <div class="export-label">Load a settings file</div>
-          <button class="btn" onclick="document.getElementById('payrollSettingsImportInput').click()" title="Re-import a Wage / Payroll Settings .xlsx. Per-day breaks are restored when the file has them and 'Include per-day breaks' is ticked on the Settings card below.">Load Employee Register (.xlsx)</button>
-          <input type="file" id="payrollSettingsImportInput" accept=".xlsx,.xls" style="display:none" onchange="if(this.files[0]){importPayrollSettingsFile(this.files[0],_settingsWithBreaks());this.value='';}">
-          <label style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" id="settingsImportBreaksToggle" style="width:auto;margin:0" onchange="setSettingsBreaksPref(this.checked)"> Include per-day breaks</label>
-        </div>
-        <div style="font-size:11px;color:var(--text3);margin-top:4px;line-height:1.5">Last week's Employee Register (.xlsx), if you start from it instead of the snapshot. An older Tool Settings file loads here too. <strong>Include per-day breaks</strong> restores per-day break values when the file has them.</div>
-      </div>
-    </div>
-
-
+    <p class="start-foot">No Weekly Snapshot at all? Load an Employee Register file on the <a href="#" onclick="setTab('register');document.getElementById('regLoadFold').open=true;return false">Employee Register</a> tab.</p>
   </div>
 
   <!-- ===== INTAKE TAB ===== -->
@@ -1397,6 +1414,21 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
   <div id="registerTab" style="display:none">
     <div id="tabGuide_register"></div>
     <div class="instructions"><strong>Employee Register.</strong> Everyone the tool knows: one row per person, with a line under it for each entity they work at. The TNG ID is the person across the whole group and never changes; Former ID is their record at that entity. Everything except the TNG ID and Former ID can be changed here; every change is in History and can be undone. Load it each week as the settings file; download it as Excel (the file you load next week), PDF or CSV.</div>
+    <!-- FC-00132: loading a register file by hand lives with the register -->
+    <details class="intake-fold reg-load" id="regLoadFold"><summary>Load an Employee Register file <em>only when there is no Weekly Snapshot</em></summary>
+    <div class="toolbar" id="payrollToolbar" style="display:flex;margin-top:8px;flex-direction:column;align-items:stretch;gap:8px">
+      <!-- FC-00050: the per-report export buttons are gone; every export is on the Downloads list. -->
+      <div class="export-group-section">
+        <div class="export-row" style="flex-wrap:wrap;gap:8px;align-items:center">
+          <div class="export-label">Load a settings file</div>
+          <button class="btn" onclick="document.getElementById('payrollSettingsImportInput').click()" title="Re-import a Wage / Payroll Settings .xlsx. Per-day breaks are restored when the file has them and 'Include per-day breaks' is ticked on the Settings card below.">Load Employee Register (.xlsx)</button>
+          <input type="file" id="payrollSettingsImportInput" accept=".xlsx,.xls" style="display:none" onchange="if(this.files[0]){importPayrollSettingsFile(this.files[0],_settingsWithBreaks());this.value='';}">
+          <label style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" id="settingsImportBreaksToggle" style="width:auto;margin:0" onchange="setSettingsBreaksPref(this.checked)"> Include per-day breaks</label>
+        </div>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px;line-height:1.5">Only when there is no Weekly Snapshot to start from (Start tab). It adds the people and their pay settings to what is open. An older Tool Settings file loads here too. <strong>Include per-day breaks</strong> restores per-day break values when the file has them.</div>
+      </div>
+    </div>
+    </details>
     <div id="registerHost"></div>
   </div>
 
@@ -6446,7 +6478,7 @@ function renderPayrollEntityContent(idx){
   const{results,orphanRows}=computePayrollForEntity(idx);
   let allRows=results.concat(orphanRows);
   // Apply user-selected display sort BEFORE building _flatRows so index correspondence holds.
-  if((payrollSortMode[ent.id]||'name')==='paytype'){
+  if(payrollSortModeOf(ent.id)==='paytype'){
     allRows=sortRowsByPayType(ent.id,allRows);
   }
   _flatRows=allRows.map(r=>({entityIdx:idx,entityName:ent.name,row:r}));
@@ -6473,8 +6505,8 @@ function renderPayrollEntityContent(idx){
         ${_fc19PalettePickerHtml(ent,idx)}
       </span>
       <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px"><span style="color:var(--text3);text-transform:uppercase;letter-spacing:0.4px;font-weight:600">Sort:</span>
-        <button class="btn btn-small${(payrollSortMode[ent.id]||'name')==='name'?' btn-primary':''}" onclick="setPayrollSortMode(${idx},'name')" title="Schedule order (default)">Schedule order</button>
-        <button class="btn btn-small${payrollSortMode[ent.id]==='paytype'?' btn-primary':''}" onclick="setPayrollSortMode(${idx},'paytype')" title="Group by Cash → Cash + Deposit → Deposit">Group by Pay Type</button>
+        <button class="btn btn-small${payrollSortModeOf(ent.id)==='name'?' btn-primary':''}" onclick="setPayrollSortMode(${idx},'name')" title="Schedule order">Schedule order</button>
+        <button class="btn btn-small${payrollSortModeOf(ent.id)==='paytype'?' btn-primary':''}" onclick="setPayrollSortMode(${idx},'paytype')" title="Group by Cash → Cash + Deposit → Deposit (default)">Group by Pay Type</button>
       </span>
     </div>
     <div class="payroll-break-bar${ent.breakMinutesSet?'':' break-unset'}">
@@ -6545,7 +6577,7 @@ function _acctPreviewModel(){
   const css=a=>'#'+(a||'FFFFFFFF').slice(2),RC=REPORT_COLORS,tdAuto='Auto-calculated';
   const tdName='Accountant Name, Employment Type, Permanent Note, This Week\'s Note and On accountant file are set on the Employee Register';
   const rows=[{kind:'title',entityId:null,cells:[_acctTitle()],bgs:[''],tips:['Edit date range in the schedule for that entity']}];
-  if(spec.datesLine)rows.push({kind:'note',entityId:null,cells:[spec.datesLine],bgs:[''],tips:['Set under Pay dates at the top of the Payroll tab; shown or hidden on the Export preview']}); // FC-00113
+  if(spec.datesLine)rows.push({kind:'note',dates:true,entityId:null,cells:[spec.datesLine],bgs:[''],tips:['Set under Pay dates at the top of the Payroll tab; shown or hidden on the Export preview']}); // FC-00113
   rows.push({kind:'hdr',entityId:null,cells:spec.headers.slice(),bgs:fill('#FFFFFF'),tips:fill(tdAuto)});
   _reportModel(spec,data,{noNotes:true}).rows.forEach(x=>{
     if(x.kind==='band'){
@@ -6591,7 +6623,7 @@ function _fc13PreviewModelInner(){
   const rows=[];
   rows.push({kind:'title',entityId:null,cells:[titleFull],bgs:[''],tips:[tdTitle]});
   const _pdl=_reportDatesLine(); // FC-00073; FC-00113: may be off
-  if(_pdl)rows.push({kind:'note',entityId:null,cells:[_pdl],bgs:[''],tips:['Set under Pay dates at the top of the Payroll tab']}); // FC-00093
+  if(_pdl)rows.push({kind:'note',dates:true,entityId:null,cells:[_pdl],bgs:[''],tips:['Set under Pay dates at the top of the Payroll tab']}); // FC-00093
   // FC-00080: the same blocks as the files (entity band, Employees, Management, totals).
   const RC=REPORT_COLORS,cashI=C.cash!=null?C.cash:-1;
   rows.push({kind:'hdr',entityId:null,cells:spec.headers.slice(),bgs:spec.headers.map((h,ci)=>ci===cashI?argbToCss(RC.cashData):'#FFFFFF'),tips:fill(tdAuto)});
@@ -6646,7 +6678,9 @@ function _fc13ModelTableHtml(model,editable){
     }else if(row.kind==='blank'){
       html+=`<tr class="fc13-blank-row"><td colspan="${n}" title="${escHtml(row.tips[0])}">&nbsp;</td></tr>`;
     }else if(row.kind==='note'){
-      html+=`<tr class="fc13-note-row"><td colspan="${n}" style="font-style:italic;font-size:10px;color:#555">${escHtml(row.cells[0])}</td></tr>`;
+      // FC-00136: the pay-date line sits centered and bold, as on the Excel and PDF
+      html+=row.dates?`<tr class="fc13-note-row fc13-dates-row"><td colspan="${n}" style="text-align:center;font-weight:700;font-size:12px;color:#111;padding:4px 0 8px">${escHtml(row.cells[0])}</td></tr>`
+        :`<tr class="fc13-note-row"><td colspan="${n}" style="font-style:italic;font-size:10px;color:#555">${escHtml(row.cells[0])}</td></tr>`;
     }else if(row.kind==='section'){ // FC-00072: the Executive PR block's label (an older editable copy)
       html+=`<tr class="fc13-section-row"><td colspan="${n}" style="font-weight:700;background:${row.bgs[0]||'#E8E8E4'}">${escHtml(row.cells[0])}</td></tr>`;
     }else if(row.kind==='band'||row.kind==='group'){ // FC-00080: the entity's band and its group headings
@@ -6723,7 +6757,9 @@ function _pvControlsHtml(choices,pk,acctView){
   }
   const vis=`<div class="pv-group"><div class="pv-lbl">On the report</div><div class="pv-items">${items.join('')}</div></div>`;
   const cols=acctView?'':`<div class="pv-group pv-cols-note"><div class="pv-lbl">Columns</div><div class="pv-items"><span class="pv-sub">${escHtml(_reportColsNoteText().replace(/^Columns: /,'').replace(/, chosen in Settings → Advanced/,''))} · change them in <a href="#" onclick="openSettings();const d=document.getElementById('settingsAdvanced');if(d)d.open=true;return false">Settings → Advanced</a></span></div></div>`; // FC-00126
-  return`<div class="pv-controls">${show}${_pvTotalsHtml(acctView)}${vis}${cols}</div>`; // FC-00121: the totals right under Show
+  // FC-00135: the settings that change the report in one box; what the report adds up to in its own box.
+  return`<div class="pv-boxes"><div class="pv-controls pv-opts"><div class="pv-box-h">Report options</div>${show}${vis}${cols}</div>`+
+    `<div class="pv-controls pv-sum"><div class="pv-box-h">On this report · ${escHtml(_pvViewLabel(pk))}</div>${_pvTotalsHtml(acctView)}</div></div>`;
 }
 // This run's bonuses at an entity (every way of payment).
 function _entityBonusTotal(entId){
@@ -6890,7 +6926,9 @@ async function _fc24ExportScratchExcel(){
     }else if(row.kind==='blank'){
       ws.addRow([]);
     }else if(row.kind==='note'){
-      const nr=ws.addRow([row.cells[0]]);nr.getCell(1).font={name:'Arial',italic:true,size:9,color:{argb:'FF555555'}};ws.mergeCells(nr.number,1,nr.number,n);
+      const nr=ws.addRow([row.cells[0]]);ws.mergeCells(nr.number,1,nr.number,n);
+      if(row.dates){nr.getCell(1).font={name:'Arial',bold:true,size:11};nr.getCell(1).alignment={horizontal:'center'};} // FC-00136
+      else nr.getCell(1).font={name:'Arial',italic:true,size:9,color:{argb:'FF555555'}};
     }else if(row.kind==='section'){ // FC-00072
       const nr=ws.addRow([row.cells[0]]);nr.getCell(1).font={name:'Arial',bold:true,size:10};paint(nr.getCell(1),row,1);ws.mergeCells(nr.number,1,nr.number,n);
     }else if(row.kind==='band'||row.kind==='group'){ // FC-00080
@@ -7000,6 +7038,8 @@ async function _fc24ExportScratchPdf(){
 // Render the all-entity preview table + grand total just above the Export button.
 // FC-00059: the all-entity preview is merged into the one export preview (same rows, same totals,
 // the not-confirmed flag kept). The host is cleared; the old builder stays as _allEntityPreviewHtml.
+// FC-00134: every entity opens grouped by pay type unless Schedule order was chosen.
+function payrollSortModeOf(entId){return payrollSortMode[entId]==='name'?'name':'paytype';}
 function renderAllEntityPreview(){
   const host=document.getElementById('allEntityPreviewHost');
   if(host)host.innerHTML='';
@@ -7032,7 +7072,7 @@ function _allEntityPreviewHtml(){
     let allRows=results.concat(orphanRows).concat(flatExtras).filter(r=>_paysThisRun(ent.id,r)); // FC-00035, FC-00066
     if(allRows.length===0)return;
     // Mirror the user's display-sort choice into the all-entity preview so what they see matches export order.
-    if(payrollSortMode[ent.id]==='paytype')allRows=sortRowsByPayType(ent.id,allRows);
+    if(payrollSortModeOf(ent.id)==='paytype')allRows=sortRowsByPayType(ent.id,allRows);
     let entH=0,entPay=0,entDep=0,entCash=0,entFinal=0;
     const spanCount=allRows.length+1;
     allRows.forEach((r,i)=>{
@@ -7776,7 +7816,7 @@ function resetRowBreakOverride(rowIdx,dayIdx){
 // ---- Display sort by pay type (Cash → Cash+Deposit → Deposit) ----
 function setPayrollSortMode(entityIdx,mode){
   const ent=entities[entityIdx];if(!ent)return;
-  dispatch({type:'sortMode',screen:'payroll',target:{kind:'employee',entity:ent.id,field:'sortMode'},from:payrollSortMode[ent.id]||'name',to:mode==='paytype'?'paytype':'name'});
+  dispatch({type:'sortMode',screen:'payroll',target:{kind:'employee',entity:ent.id,field:'sortMode'},from:payrollSortModeOf(ent.id),to:mode==='paytype'?'paytype':'name'});
   renderPayrollEntityContent(entityIdx);
 }
 
@@ -7823,7 +7863,7 @@ function _guideImages(){let n=0;entities.forEach(e=>{const i=e.intake;if(i)n+=(i
 // The steps: [id, tab, selector, title, how, auto(): true/false/null (null: tick by hand), detail()]
 const GUIDE_STEPS=[
   ['open','start','','Open the tool','Use the same browser every week: your Gemini key and these settings are saved in this browser only.',()=>true],
-  ['register','start','#startNewWeekCard','Start from last week\'s Weekly Snapshot','Start tab: Start a new week → pick last week\'s Weekly Snapshot. Check the Employee Register preview and press Apply. (Or load last week\'s Employee Register file below it.)',
+  ['register','start','#startNewWeekCard','Start from last week\'s Weekly Snapshot','Start tab: Start a new week → pick last week\'s Weekly Snapshot. Check the Employee Register preview and press Apply. (No snapshot? Load an Employee Register file on the Employee Register tab.)',
     ()=>Object.keys((session.roster||{}).byId||{}).length>0,()=>{const n=Object.keys((session.roster||{}).byId||{}).length;return n?n+' people loaded':'';}],
   ['schedules','schedule','#dropZone','Load this week\'s schedules','Schedules tab: upload each entity\'s schedule for this week (.xlsx), one entity tab each. Check each entity\'s name and the week\'s dates.',
     ()=>entities.some(e=>(e.employees||[]).length>0&&e.dateLabels&&e.dateLabels[0]),()=>{const n=entities.filter(e=>(e.employees||[]).length).length;return n?n+' entit'+(n===1?'y':'ies')+' with a schedule':'';}],
@@ -9882,6 +9922,11 @@ function addNewEmployee(entIdx,name,fromSpelling,extra){
     // FC-00086: the register's Add employee also sets the deposit part and the Management tick.
     if(extra.method==='both'&&extra.deposit!=null&&extra.deposit!=='')setSplitDeposit(ent.id,rec.canonical_name,+extra.deposit,{typed:true,isWhole:Math.abs(Math.round(+extra.deposit)-(+extra.deposit))<1e-9});
     if(extra.mgmt&&rec.mgmt!=='Yes')dispatch({type:'rosterFieldSet',screen:'register',target:{kind:'employee',entity:ent.id,id:rec.id,field:'mgmt'},from:rec.mgmt,to:'Yes',meta:{empName:rec.canonical_name}});
+    // FC-00133: the dialog's display name, employment type and accountant name, in the same Undo step
+    [['display_name',extra.display],['acct_type',extra.acctType?_normAcctType(extra.acctType):''],['acct_name',extra.acctName]].forEach(([f,v])=>{
+      v=String(v==null?'':v).replace(/\s+/g,' ').trim();
+      if(v&&String(rec[f]==null?'':rec[f])!==v)dispatch({type:'rosterFieldSet',screen:'intake',target:{kind:'employee',entity:ent.id,id:rec.id,field:f},from:rec[f],to:v,meta:{empName:rec.canonical_name}});
+    });
     ent.intake.activeEmpTab=rec.canonical_name;
   });
   if(currentTab==='intake'){refreshReviewTable(entIdx);}
@@ -9918,23 +9963,32 @@ function openNewEmployeeDialog(entIdx,opts){
   opts=opts||{};
   const sp=String(opts.spelling||'').trim();
   const parts=sp.split(/\s+/).filter(Boolean);
-  _newEmp={entIdx,rowId:opts.rowId||null,spelling:sp,group:!!opts.group,first:_cleanNamePart(parts[0]||''),last:_cleanNamePart(parts.slice(1).join(' ')),rate:'',method:'',error:''};
+  _newEmp={entIdx,rowId:opts.rowId||null,spelling:sp,group:!!opts.group,first:_cleanNamePart(parts[0]||''),last:_cleanNamePart(parts.slice(1).join(' ')),rate:'',method:'',display:'',displayTyped:false,acctType:'',acctName:'',error:''}; // FC-00133
   _renderNewEmp(true);
   setTimeout(()=>{const f=document.getElementById('newEmpFirst');if(f&&f.focus)f.focus();},0);
   return true;
 }
 function closeNewEmployeeDialog(){_newEmp=null;_renderNewEmp(false);}
-function setNewEmpField(k,v){if(!_newEmp)return;_newEmp[k]=v;_newEmp.error='';_renderNewEmpPreview();}
+function setNewEmpField(k,v){if(!_newEmp)return;_newEmp[k]=v;_newEmp.error='';
+  if(k==='display')_newEmp.displayTyped=String(v||'').trim()!=='';
+  if(k==='first'&&!_newEmp.displayTyped){const el=document.getElementById('newEmpDisplay');if(el)el.value=newEmpDefaultDisplay(_newEmp.first);}
+  _renderNewEmpPreview();}
+// FC-00133: the name shown on tabs and reports starts as the first name in capitals; typing replaces it.
+function newEmpDefaultDisplay(first){return _cleanNamePart(first).split(' ')[0].toUpperCase();}
+function newEmpDisplayName(d){d=d||_newEmp;if(!d)return'';const t=String(d.display||'').replace(/\s+/g,' ').trim();return d.displayTyped&&t?t:newEmpDefaultDisplay(d.first);}
 function _newEmpHtml(){
   const d=_newEmp;if(!d)return'';
   const ent=entities[d.entIdx];
   const loaded=_settingsLoadedThisSession();
-  let h=`<p class="sub">Entity: <b>${escHtml(ent.name||'')}</b>. Full first name and full last name. If the last name is not known, leave it blank and <b>${escHtml(_entityFileLabel(ent))}</b> is used.</p>`;
+  let h=`<p class="sub">Adding to <b>${escHtml(ent.name||'')}</b>. Full name: full first name and full last name (no last name known? leave it blank and <b>${escHtml(_entityFileLabel(ent))}</b> is used). Display name: how the name shows on tabs and reports.</p>`;
   h+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
     <label>First name<input id="newEmpFirst" type="text" value="${escHtml(d.first)}" oninput="setNewEmpField('first',this.value)" onkeydown="if(event.key==='Enter')createNewEmployeeFromDialog()"></label>
     <label>Last name<input id="newEmpLast" type="text" value="${escHtml(d.last)}" placeholder="${escHtml(_entityFileLabel(ent))}" oninput="setNewEmpField('last',this.value)" onkeydown="if(event.key==='Enter')createNewEmployeeFromDialog()"></label>
+    <label style="grid-column:1 / -1">Display name <span style="color:var(--text3);font-weight:400">(shown on tabs and reports)</span><input id="newEmpDisplay" type="text" value="${escHtml(d.displayTyped?d.display:newEmpDefaultDisplay(d.first))}" placeholder="FIRST NAME" oninput="setNewEmpField('display',this.value)"></label>
     <label>Wage / hour <span style="color:var(--text3);font-weight:400">(optional)</span><input id="newEmpRate" type="number" step="0.01" min="0" value="${escHtml(d.rate)}" oninput="setNewEmpField('rate',this.value)"></label>
     <label>Pay method <span style="color:var(--text3);font-weight:400">(optional)</span><select id="newEmpMethod" onchange="setNewEmpField('method',this.value)"><option value="">— set on Payroll —</option>${['cash','deposit','contract'].map(m=>`<option value="${m}" ${d.method===m?'selected':''}>${escHtml(methodLabel(m))}</option>`).join('')}</select></label>
+    <label>Employment type <span style="color:var(--text3);font-weight:400">(optional)</span><select id="newEmpType" onchange="setNewEmpField('acctType',this.value)"><option value="">— set later —</option>${['W2','1099'].map(v=>`<option value="${v}"${d.acctType===v?' selected':''}>${v}</option>`).join('')}</select></label>
+    <label>Accountant name <span style="color:var(--text3);font-weight:400">(optional)</span><input id="newEmpAcctName" type="text" value="${escHtml(d.acctName)}" placeholder="legal name, if different" oninput="setNewEmpField('acctName',this.value)"></label>
   </div>`;
   h+=`<div id="newEmpPreview" style="margin-top:12px;font-size:13px">${_newEmpPreviewHtml()}</div>`;
   if(!loaded)h+='<div style="font-size:11px;color:var(--amber);margin-top:6px">No settings file loaded yet: the ID is shown as it will be numbered now and is confirmed when last week\'s settings file is loaded.</div>';
@@ -9944,7 +9998,13 @@ function _newEmpHtml(){
 function _newEmpPreviewHtml(){
   const d=_newEmp;if(!d)return'';
   const full=newEmployeeFullName(d.entIdx,d.first,d.last);
-  let h=`Saved as: <b>${escHtml(full||'—')}</b> · ID <b class="mono">${escHtml(previewNextEmployeeId(d.entIdx,full))}</b> · TNG ID <b class="mono">${escHtml(previewNextTngId())}</b>`; // FC-00107: handed out on Create
+  const ent=entities[d.entIdx]||{};
+  const todo=[d.rate===''?'wage':'',d.method?'':'pay method',d.acctType?'':'employment type (W2 or 1099)',String(d.acctName||'').trim()?'':'accountant name'].filter(Boolean);
+  let h=`<div class="ne-where"><div class="ne-h">Where this goes</div>`+
+    `<div>Full name <b>${escHtml(full||'—')}</b> · shown as <b>${escHtml(newEmpDisplayName(d)||'—')}</b></div>`+
+    `<div>${escHtml(ent.name||'')} · ID <b class="mono">${escHtml(previewNextEmployeeId(d.entIdx,full))}</b> · TNG ID <b class="mono">${escHtml(previewNextTngId())}</b> (permanent)</div>`+
+    `<div>Saved on the <b>Employee Register</b>, and in the Employee Register file and Weekly Snapshot when you save them. Change anything later on the Employee Register tab.</div>`+
+    (todo.length?`<div class="ne-todo">Still to set: ${escHtml(todo.join(', '))} (here, on the Payroll tab or on the Employee Register).</div>`:`<div class="ne-ok">✓ Everything set.</div>`)+`</div>`; // FC-00107: handed out on Create
   if(d.spelling&&_aliasNorm(d.spelling)!==_aliasNorm(full))h+=`<div style="font-size:11px;color:var(--text3)">The card spelling “${escHtml(d.spelling)}” is kept as an alternate spelling.</div>`;
   if(d.error)h+=`<div style="color:var(--red);font-size:12px;margin-top:4px">${escHtml(d.error)}</div>`;
   return h;
@@ -9969,8 +10029,10 @@ function createNewEmployeeFromDialog(){
   if(existing&&existing.canonical_name&&(existing.fromFile||existing.addedNew||(ent.employees||[]).some(e=>e&&_resolveRecordNoMint(ent.id,e.name)===existing)))return fail(existing.canonical_name+' already exists ('+existing.id+'). Pick them in the Employee list instead.');
   const rateN=d.rate===''?null:parseFloat(d.rate);
   if(rateN!=null&&(isNaN(rateN)||rateN<0))return fail('The wage must be a number of 0 or more.');
-  const rec=addNewEmployee(d.entIdx,full,d.group?d.spelling:null,{rate:rateN,method:d.method||null,spelling:d.spelling,rowId:d.rowId});
+  const disp=newEmpDisplayName(d),aType=d.acctType,aName=String(d.acctName||'').trim();
+  const rec=addNewEmployee(d.entIdx,full,d.group?d.spelling:null,{rate:rateN,method:d.method||null,spelling:d.spelling,rowId:d.rowId,display:disp,acctType:aType,acctName:aName});
   if(!rec)return null;
+
   _newEmp=null;_renderNewEmp(false);
   const tng=_numberOnAdd(rec); // FC-00107
   showToast('Created '+rec.canonical_name+' · '+rec.id+(tng?' · '+tng:''),'ok');

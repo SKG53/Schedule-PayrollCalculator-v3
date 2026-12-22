@@ -16,7 +16,7 @@ test('fc121_all_label_and_totals_grid', () => {
   let h = api.__sandbox.document.getElementById('fc13PreviewHost').innerHTML;
   assert.match(h, /onclick="setPreviewKey\('payroll'\)">ALL<\/button>/);
   assert.match(h, /class="pv-lbl">Totals<\/div><table class="pv-grid">/);
-  assert.ok(h.indexOf('>Totals<') < h.indexOf('>On the report<'), 'the totals sit right under Show');
+  assert.ok(h.indexOf('pv-opts') < h.indexOf('pv-sum'), 'FC-00135: options first, totals in their own box');
   assert.doesNotMatch(h, /<tr class="pv-paid">/, 'no Paid row without bonuses');
   api.addBonus(0, 'Avery Atest', { type: 'specialty', amount: 50, pay: 'deposit' });
   api.renderFc00013PreviewPanel();

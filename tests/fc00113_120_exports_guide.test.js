@@ -42,7 +42,7 @@ test('fc114_preview_controls_and_totals', () => {
   api.addBonus(0, 'Avery Atest', { type: 'specialty', amount: 50, pay: 'deposit' });
   api.renderFc00013PreviewPanel();
   const h = api.__sandbox.document.getElementById('fc13PreviewHost').innerHTML;
-  assert.match(h, /class="pv-controls"/);
+  assert.match(h, /class="pv-controls pv-opts"/); // FC-00135
   assert.match(h, />Show</); assert.match(h, />On the report</); assert.match(h, /class="pv-lbl">Columns/);
   assert.match(h, />ALL</); assert.match(h, /Accountant file/); // FC-00121
   assert.match(h, /Pay-date line/); assert.match(h, /Entities in combined:/); assert.match(h, /Bonus table:/);
