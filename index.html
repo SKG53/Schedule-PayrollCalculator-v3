@@ -1158,7 +1158,7 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
       <p>Turn on <b>Guide Mode</b> (top right) for the checklist with a Go button for each step. In short:</p>
       <ol>
         <li>Open the tool in the usual browser.</li>
-        <li>Payroll tab → Load a settings file: last week's <b>Employee Register</b> (and the Tool Settings file, if one was saved).</li>
+        <li>Start tab → <b>Start a new week</b>: pick last week's Weekly Snapshot (it brings the people, rates, bonuses and settings, no hours). Or load an Employee Register file there.</li>
         <li>Schedules tab: this week's schedule for each entity.</li>
         <li>Fix anything wrong in EasyClocking, then screenshot it.</li>
         <li>Actuals Intake: drop the week's folder (one subfolder per entity).</li>
@@ -1166,18 +1166,20 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
         <li>Wait for OCR to finish.</li>
         <li>Check every card against its image and correct the times.</li>
         <li>Approve the clock-ins.</li>
-        <li>Payroll tab: confirm the break minutes (most recent weeks used 0).</li>
+        <li>Payroll tab: confirm the break minutes (one value for all entities, or each on its own).</li>
         <li>Confirm each person's rate, pay method and total.</li>
         <li>Review the Export preview: all entities, each entity, the bonus table and the accountant file.</li>
-        <li>Exports: Refresh all; every card should say Ready.</li>
-        <li>Download the <b>Weekly Payroll Packet</b> (or cards 1–6) and save it in this week's folder.</li>
+        <li>Exports tab: Refresh all; every card should say Ready.</li>
+        <li>Download the <b>Weekly Payroll Packet</b> (or files 1–5) and save it in this week's folder.</li>
       </ol>
 
       <h3>The tabs</h3>
       <ul>
-        <li><b>1. Schedules</b> — each entity's schedule for the week (name every entity before moving on). A schedule is optional, but it lets timecards match names and shows hours against the schedule.</li>
-        <li><b>2. Actuals Intake</b> — the timecard images and EasyClocking screenshots, read by OCR into one row per person per day. Rows are corrected and approved here. Only approved rows are paid.</li>
-        <li><b>3. Payroll</b> — per entity: breaks, rates, pay methods, totals, bonuses, pay dates; then the Export preview and the Exports.</li>
+        <li><b>1. Start</b> — start a new week from last week's Weekly Snapshot, continue a saved week, or load an Employee Register file.</li>
+        <li><b>2. Schedules</b> — each entity's schedule for the week (name every entity before moving on). A schedule is optional, but it lets timecards match names and shows hours against the schedule.</li>
+        <li><b>3. Actuals Intake</b> — one entity at a time: the timecard images and EasyClocking screenshots, read by OCR into one row per person per day. Rows are corrected and approved here. Only approved rows are paid.</li>
+        <li><b>4. Payroll</b> — per entity: breaks, rates, pay methods, totals, bonuses, pay dates.</li>
+        <li><b>5. Exports</b> — the Export preview, the Weekly Payroll Packet and files 1–5.</li>
         <li><b>Employee Register</b> — everyone the tool knows: TNG ID, entity records, role (Employee, Management, Executive), employment type, accountant name and notes, accountant amount, on the payroll report / accountant file choices.</li>
       </ul>
 
@@ -1186,9 +1188,8 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
         <li><b>1 Payroll report</b> — Combined (the ticked entities) or one entity, Excel and PDF. The main table is the pay before bonuses; bonuses have their own table (in the Excel, on the Bonuses sheet) with PAY, BONUSES and PAID.</li>
         <li><b>2 Reviewed timecards</b> — every punch row with its approval; it loads back on Actuals Intake.</li>
         <li><b>3 Accountant file</b> — everyone paid by deposit, by deposit entity; no cash or checks. Gross Total is the pay; deposit bonuses are listed below it; the total is every deposit.</li>
-        <li><b>4 Employee Register</b> — load it first next week.</li>
-        <li><b>5 Tool Settings</b> — report columns, the pay-date line and bonus table choices, warning levels, file labels, name style.</li>
-        <li><b>6 Weekly Snapshot</b> — the whole session in one file; Open Weekly Snapshot (top) puts every screen back as it was. Older "Snapshot" files open too.</li>
+        <li><b>4 Employee Register</b> — everyone the tool knows, on its own; it also rides in the Weekly Snapshot.</li>
+        <li><b>5 Weekly Snapshot</b> — the whole session in one file, Tool Settings included. Start a new week from it next week, or Open Weekly Snapshot (More) to put every screen back as it was. Older "Snapshot" and Tool Settings files open too.</li>
         <li><b>Weekly Payroll Packet</b> — all of the above in one zip, in numbered folders, named "TNG Weekly PR MM.DD.YY-MM.DD.YY" (editable).</li>
       </ul>
 
@@ -4515,11 +4516,11 @@ function _syncDownloads(){
     Object.assign({key:'accountant',label:'Accountant file',formats:{xlsx:true,pdf:false},suffix:'AccountantFile',run:{xlsx:()=>exportAccountantFile(),pdf:()=>exportAccountantPdf()}}, // FC-00074, FC-00081
       _dlDesc('Everyone paid by deposit, by entity; no cash, no checks. "On accountant file" on the Employee Register adds someone at $0 (Always) or leaves someone off (Never)','For the accountant','Ready when the deposit pay date is set and everyone has a type and a rate')),
     Object.assign({key:'settings',label:'Employee Register',formats:{xlsx:true},suffix:'EmployeeRegister',run:{xlsx:()=>exportPayrollSettingsExcel(_settingsWithBreaks())}},
-      _dlDesc('Every employee: TNG ID, rates, pay methods, bonuses, days paid','For you: load it first next week','Ready when there are employees')),
+      _dlDesc('Every employee: TNG ID, rates, pay methods, bonuses, days paid','For you; it also rides in the Weekly Snapshot','Ready when there are employees')),
     Object.assign({key:'toolsettings',label:'Tool Settings',formats:{xlsx:false},suffix:'ToolSettings',run:{xlsx:()=>exportToolSettingsExcel()}}, // FC-00083
       _dlDesc('Report columns, warning levels, file labels, name style; no employees','For you: load it with the same Load button','Ready any time; save it when you change a setting')),
     Object.assign({key:'snapshot',label:'Weekly Snapshot',formats:{json:true},suffix:'WeeklySnapshot'}, // FC-00117: was "Snapshot"; older files still open
-      _dlDesc('The whole session in one file','For you, to reopen every screen as it is now (Open Weekly Snapshot, at the top)','Ready when nothing is running'))
+      _dlDesc('The whole session in one file','For next week: Start a new week from it (Start tab). Or reopen every screen as it is now (More → Open)','Ready when nothing is running'))
   );
   DOWNLOADS.length=0;list.forEach(d=>DOWNLOADS.push(d));
   return DOWNLOADS;
