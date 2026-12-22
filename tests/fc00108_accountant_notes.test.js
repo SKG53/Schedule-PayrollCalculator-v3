@@ -14,7 +14,9 @@ test('test_permanent_this_week_and_bonus_notes_in_order', () => {
   api.addBonus(0, 'Avery Atest', { type: 'monthly', amount: 20, pay: 'deposit', note: 'Monthly bonus' });
   api.addBonus(0, 'Avery Atest', { type: 'specialty', amount: 5, pay: 'cash', note: 'Cash thanks' });
   completeAccountant(api);
-  assert.equal(note(api, 'Avery Atest'), 'Rate set in spring · Left early Friday · Monthly bonus');
+  assert.equal(note(api, 'Avery Atest'), 'Rate set in spring · Left early Friday'); // FC-00112: the bonus's note is on its bonus-table line
+  const bm = api._bonusModel(api._acctData(), { acct: true });
+  assert.equal(bm.ents[0].groups[0].people[0].lines[0].note, 'Monthly bonus');
   assert.equal(api.personWeekNote(id), 'Left early Friday');
 });
 

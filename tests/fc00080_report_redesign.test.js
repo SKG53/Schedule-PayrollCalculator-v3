@@ -150,5 +150,5 @@ test('test_zero_paid_person_prints_when_ticked_active', () => {
 test('test_old_saved_columns_move_to_the_new_layout', () => {
   const api = setup();
   api._ingestToolSettings([['Payroll report · Columns', 'Entity, Employee, Method, Hours, Over time, Rate, Actual Total, Deposit, Contract Check, Cash, Rounded Final, Diff, Mode (off), H:MM (off), Break (off), Scheduled Hours (off), Hours vs Schedule (off), Avg In vs Schedule (off), Avg Out vs Schedule (off), Accountant Name (off), Employment Type (off), Pay Date (off)']]);
-  assert.deepEqual(api._fc13PreviewModel().headers, ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Bonus', 'Total', 'Deposit', 'Check', 'Cash', 'Rounded Final', 'Diff']);
+  assert.deepEqual(api._fc13PreviewModel().headers, ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Total', 'Deposit', 'Check', 'Cash', 'Rounded Final', 'Diff']);
 });

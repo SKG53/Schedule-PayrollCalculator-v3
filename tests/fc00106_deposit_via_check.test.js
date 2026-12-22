@@ -36,9 +36,13 @@ test('test_accountant_file_bonus_and_note', () => {
   completeAccountant(api);
   const line = (n) => api._acctLine(rowOf(api, n));
   assert.equal(line('Avery Atest').bonus, 40);
-  assert.equal(line('Avery Atest').note, 'Year end (paid by check)');
-  assert.equal(line('Eden Etest').note, 'Bonus paid by check');
-  assert.equal(line('Avery Atest').gross, line('Avery Atest').deposit, 'gross ties to the deposit');
+  // FC-00112: a bonus's note is on its line in the bonus table below the accountant's table.
+  assert.equal(line('Avery Atest').note, '');
+  const bm = api._bonusModel(api._acctData(), { acct: true });
+  const notes = bm.ents[0].groups.flatMap(g => g.people.flatMap(p => p.lines.map(l => p.name + ': ' + l.note)));
+  assert.deepEqual(notes, ['Avery Atest: Year end (paid by check)', 'Eden Etest: Bonus paid by check']);
+  assert.equal(line('Avery Atest').gross, line('Avery Atest').deposit, 'gross (pay + bonus) ties to the deposit');
+  assert.equal(line('Avery Atest').payGross, 525, 'Gross Total on the file is the pay');
 });
 
 test('test_register_file_round_trips_it', () => {

@@ -91,24 +91,36 @@ function withBonuses(api) {
 }
 
 test('test_bonus_rows_are_live_formulas', async () => {
-  for (const variant of ['default', 'noCheckCol', 'noBonusCol']) {
+  // FC-00112: the main table is the pay before bonuses (still live formulas); the bonuses are on
+  // their own sheet, whose PAY row reads the main table, so PAID moves with any edit.
+  for (const variant of ['default', 'noCheckCol']) {
     const api = setup();
     withBonuses(api);
     if (variant === 'noCheckCol') api.setReportColumnOn('contract', false);
-    if (variant === 'noBonusCol') api.setReportColumnOn('bonus', false);
     await api.exportCombinedExcel();
     const wb = api.__lastExcelWorkbook, ws = wb.worksheets[0], C = api.COMBINED_COLS;
     assert.deepEqual(xlFormulaMismatches(wb, ws).bad, [], variant + ': every formula gives the tool\'s figure');
+    const bs = wb.worksheets.find(w => w.name === 'Bonuses');
+    assert.deepEqual(xlFormulaMismatches(wb, bs).bad, [], variant + ': every bonus formula agrees');
     ['Avery Atest', 'Bram Btest', 'Cora Ctest', 'Dane Dtest', 'Eden Etest'].forEach(n => {
       const r = ws.rows.find(x => x && x[1] && x[1].value === n);
       assert.ok(r[C.total + 1].value.formula, variant + ' ' + n + ': Total is a formula');
-      ['deposit', 'cash'].concat(C.contract != null ? ['contract'] : []).forEach(k => assert.ok(r[C[k] + 1].value && r[C[k] + 1].value.formula, variant + ' ' + n + ': ' + k + ' is a formula'));
+      ['deposit', 'cash'].concat(C.contract != null ? ['contract'] : []).filter(k => xlNum(r[C[k] + 1])).forEach(k => assert.ok(r[C[k] + 1].value && r[C[k] + 1].value.formula, variant + ' ' + n + ': ' + k + ' is a formula')); // every amount paid is live
     });
-    // The tool's own figures for each part.
     const pv = api._fc13PreviewModel();
     const cell = (n, k) => pv.rows.find(x => x.kind === 'data' && x.cells[0] === n).cells[C[k]];
-    assert.equal(cell('Eden Etest', 'total'), '$607.00', variant + ': 38 × 14 + 75');
-    assert.equal(cell('Eden Etest', 'cash'), '$20.00');
+    assert.equal(cell('Eden Etest', 'total'), '$532.00', variant + ': 38 × 14, the pay before bonuses');
+    assert.equal(cell('Eden Etest', 'cash'), '', 'no cash from the pay');
+    // PAID on the Bonuses sheet = what is paid, every part.
+    const paid = { deposit: 0, contract: 0, cash: 0 };
+    api._collectExportData().forEach(d => d.rows.forEach(r => { const p = api.payParts(r._breakdown); paid.deposit += p.deposit; paid.contract += p.contract; paid.cash += p.cash; }));
+    const pr = bs.rows.find(r => r && r[1] && r[1].value === 'PAID — PAY + BONUSES');
+    const hd = bs.rows.find(r => r && r[1] && r[1].value === 'Employee').map(c => c && c.value);
+    const at = (h) => xlNum(pr[hd.indexOf(h)]);
+    const r2 = (v) => Math.round(v * 100) / 100;
+    if (variant === 'default') { assert.equal(r2(at('Deposit')), r2(paid.deposit)); assert.equal(r2(at('Check')), r2(paid.contract)); }
+    else assert.equal(r2(at('Deposit')), r2(paid.deposit + paid.contract), 'left out, checks count under Deposit');
+    assert.equal(at('Cash'), paid.cash);
   }
 });
 
@@ -119,6 +131,11 @@ test('test_hours_sheet_edit_moves_a_bonus_row', async () => {
   await api.exportCombinedExcel();
   const wb = api.__lastExcelWorkbook, ws = wb.worksheets[0], C = api.COMBINED_COLS;
   const eden = ws.rows.find(r => r && r[1] && r[1].value === 'Eden Etest');
+  const bs = wb.worksheets.find(w => w.name === 'Bonuses');
+  const pr = bs.rows.find(r => r && r[1] && r[1].value === 'PAID — PAY + BONUSES');
+  const hd = bs.rows.find(r => r && r[1] && r[1].value === 'Employee').map(c => c && c.value);
+  const paidDep = () => xlEval(wb, bs, pr[hd.indexOf('Deposit')].value.formula);
+  const before = paidDep();
   // Six more hours on one day: 44 worked, 40 straight, 4 over time.
   const hs = wb.worksheets.find(w => w.name === 'Hours');
   const hdr = hs.rows.find(r => r && r[1] && r[1].value === 'Entity');
@@ -127,9 +144,9 @@ test('test_hours_sheet_edit_moves_a_bonus_row', async () => {
   const ev = (k) => xlEval(wb, ws, eden[C[k] + 1].value.formula);
   assert.equal(ev('hours'), 40);
   assert.equal(ev('ot'), 4);
-  assert.equal(ev('total'), 14 * (40 + 1.5 * 4) + 70, 'pay + both bonuses');
-  assert.equal(ev('deposit'), 14 * 46 + 50, 'pay + the deposit bonus');
-  assert.equal(ev('cash'), 20, 'the cash bonus');
+  assert.equal(ev('total'), 14 * (40 + 1.5 * 4), 'FC-00112: the pay, bonuses in their own table');
+  assert.equal(ev('deposit'), 14 * 46);
+  assert.equal(Math.round((paidDep() - before) * 100) / 100, 14 * 46 - 14 * 38, 'PAID follows the edit');
 });
 
 test('test_heading_on_every_pdf_page', async () => {

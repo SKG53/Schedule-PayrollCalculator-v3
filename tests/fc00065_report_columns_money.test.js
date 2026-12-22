@@ -32,10 +32,10 @@ test('test_no_hmm_column_in_excel_pdf_preview', async () => {
   assert.ok(!api.COMBINED_HEADERS.includes('H:MM'));
   api.setReportFinalDiff(true); // FC-00071
   await api.exportCombinedExcel();
-  assert.equal(api.COMBINED_HEADERS.length, 13); // FC-00077: Contract Check shows whenever it is ticked; FC-00080: Type and Bonus
+  assert.equal(api.COMBINED_HEADERS.length, 12); // FC-00077: Contract Check shows whenever it is ticked; FC-00080: Type; FC-00112: no Bonus column
   const wb = api.__lastExcelWorkbook, ws = wb.worksheets[0];
   const hdr = ws.rows.find(r => r && r[1] && r[1].value === 'Employee').slice(1).map(c => c.value);
-  assert.deepEqual(hdr, ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Bonus', 'Total', 'Deposit', 'Check', 'Cash', 'Rounded Final', 'Diff']);
+  assert.deepEqual(hdr, ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Total', 'Deposit', 'Check', 'Cash', 'Rounded Final', 'Diff']);
   assert.deepEqual(xlFormulaMismatches(wb, ws).bad, [], 'every formula still agrees');
   await api.exportCombinedPdf();
   const head = api.__lastAutoTableCalls[api.__lastAutoTableCalls.length - 1].options.head[0].map(c => (c && typeof c === 'object' ? c.content : c));

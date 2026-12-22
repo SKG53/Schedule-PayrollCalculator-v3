@@ -52,7 +52,8 @@ test('test_lists_every_export_with_defaults', () => {
   assert.deepEqual(ticks, { payroll: 'xlsx+pdf', 'payroll:0': '', 'payroll:1': '', timecards: 'xlsx', accountant: 'xlsx', settings: 'xlsx', toolsettings: '', snapshot: 'json' });
   api.renderDownloadsPanel();
   const html = api.__sandbox.document.getElementById('downloadsHost').innerHTML;
-  for (const t of ['Payroll report — combined', 'Payroll report — NIRVANA 11TH', 'Payroll report — ZION', 'Reviewed timecards', 'Employee Register', 'Snapshot', 'Download batch as files', 'Download batch as one zip', "exportCardNow('payroll','xlsx')", "exportCardNow('payroll','pdf')"]) assert.ok(html.includes(t), t);
+  // FC-00115: one Payroll report card with Combined and each entity in its dropdown; FC-00116: the packet replaces the batch buttons.
+  for (const t of ['Payroll report', 'Combined (ticked entities)', 'NIRVANA 11TH', 'ZION', 'Reviewed timecards', 'Employee Register', 'Weekly Snapshot', 'Download Weekly Payroll Packet', "exportCardNow('payroll','xlsx')", "exportCardNow('payroll','pdf')"]) assert.ok(html.includes(t), t);
   for (const t of ['Cash-only report', 'Manager schedule report', 'Time Card Data', 'Full report']) assert.ok(!html.includes(t), t + ' removed');
   assert.ok(html.includes('Accountant file'), 'FC-00074: the accountant file card');
 });
@@ -62,17 +63,17 @@ test('test_file_names_follow_convention', () => {
   assert.deepEqual(api.downloadFileNames('payroll'), [STEM + '_AllEmployeesPayroll.xlsx', STEM + '_AllEmployeesPayroll.pdf']);
   assert.deepEqual(api.downloadFileNames('timecards'), [STEM + '_AllEmployeesTimecards.xlsx']);
   assert.deepEqual(api.downloadFileNames('settings'), [STEM + '_EmployeeRegister.xlsx']);
-  assert.deepEqual(api.downloadFileNames('snapshot'), [STEM + '_Snapshot.json']);
+  assert.deepEqual(api.downloadFileNames('snapshot'), [STEM + '_WeeklySnapshot.json']);
   // An edited label is used everywhere and saved in the settings file.
   api.setEntityFileLabel(1, 'Zion Dist!');
-  assert.deepEqual(api.downloadFileNames('snapshot'), ['Nirvana_ZionDist_0809to0815_Snapshot.json']);
+  assert.deepEqual(api.downloadFileNames('snapshot'), ['Nirvana_ZionDist_0809to0815_WeeklySnapshot.json']);
   return api.exportToolSettingsExcel().then(() => { // FC-00083
     const ts = api.__lastExcelWorkbook.worksheets.find(w => w.name === 'Tool Settings');
     const rows = ts.rows.slice(2).map(r => [r[1].value, r[2].value]).filter(r => /^File label/.test(r[0]));
     assert.deepEqual(rows.at(-1), ['File label · ZION', 'ZionDist']);
     const { api: b } = setup();
     b._ingestToolSettings([['File label · ZION', 'ZionDist']]);
-    assert.deepEqual(b.downloadFileNames('snapshot'), ['Nirvana_ZionDist_0809to0815_Snapshot.json'], 'label comes back from the settings file');
+    assert.deepEqual(b.downloadFileNames('snapshot'), ['Nirvana_ZionDist_0809to0815_WeeklySnapshot.json'], 'label comes back from the settings file');
   });
 });
 
@@ -97,7 +98,7 @@ test('test_status_reports_unapproved_and_exclusions', () => {
 test('test_download_selected_writes_each_file', async () => {
   const { api, saved } = setup();
   const files = await api.downloadSelected();
-  assert.deepEqual(saved, [STEM + '_AllEmployeesPayroll.xlsx', STEM + '_AllEmployeesPayroll.pdf', STEM + '_AllEmployeesTimecards.xlsx', STEM + '_AccountantFile.xlsx', STEM + '_EmployeeRegister.xlsx', STEM + '_Snapshot.json']);
+  assert.deepEqual(saved, [STEM + '_AllEmployeesPayroll.xlsx', STEM + '_AllEmployeesPayroll.pdf', STEM + '_AllEmployeesTimecards.xlsx', STEM + '_AccountantFile.xlsx', STEM + '_EmployeeRegister.xlsx', STEM + '_WeeklySnapshot.json']);
   assert.ok(files.every(f => f.data), 'every file has content');
   assert.equal(JSON.parse(files.find(f => f.name.endsWith('.json')).data).schema, 'SPCalcSessionSnapshot');
   assert.equal(api.hasUnsavedChanges(), false, 'a downloaded snapshot counts as saved');

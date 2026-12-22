@@ -18,8 +18,8 @@ test('test_default_pool_order_and_employee_locked', () => {
   const api = setup();
   const list = api.reportColumns();
   assert.deepEqual(list.map(c => c.key), api.REPORT_COL_KEYS, 'every column in the pool, standard order');
-  assert.equal(list.length, 26); // FC-00079 adds Bonus; FC-00085 Deposit Entity; FC-00111 Accountant, Difference
-  assert.deepEqual(keysOn(api), ['employee', 'acctType', 'method', 'hours', 'ot', 'rate', 'bonus', 'total', 'deposit', 'contract', 'cash', 'depEnt', 'acctAmt', 'acctDiff'], 'FC-00080: the standard columns; the extras start unticked (FC-00085: Deposit Entity is on, shown only when used)');
+  assert.equal(list.length, 25); // FC-00079 added Bonus (FC-00112 took it out: bonuses have their own table); FC-00085 Deposit Entity; FC-00111 Accountant, Difference
+  assert.deepEqual(keysOn(api), ['employee', 'acctType', 'method', 'hours', 'ot', 'rate', 'total', 'deposit', 'contract', 'cash', 'depEnt', 'acctAmt', 'acctDiff'], 'FC-00080: the standard columns; the extras start unticked (FC-00085: Deposit Entity is on, shown only when used)');
   assert.equal(api.setReportColumnOn('employee', false), false, 'Employee is always on');
   assert.ok(keysOn(api).includes('employee'));
   assert.equal(api._reportColsParse('Cash, Bogus, Employee (off), Hours (OFF)').filter(c => c.on).map(c => c.key).join(','), 'cash,employee,depEnt,acctAmt,acctDiff', 'unknown words ignored; Employee forced on; FC-00085: Deposit Entity starts on (shown only when used)');
@@ -27,11 +27,11 @@ test('test_default_pool_order_and_employee_locked', () => {
   const parsed = api._reportColsParse('Cash, Hours');
   assert.deepEqual(parsed.slice(0, 2), [{ key: 'cash', on: true }, { key: 'hours', on: true }]);
   assert.ok(parsed.slice(2).every(c => !c.on || c.key === 'employee' || c.key === 'depEnt' || c.key === 'acctAmt' || c.key === 'acctDiff'), 'columns missing from the words start left out (FC-00085: except Deposit Entity, which shows only when used)');
-  assert.equal(parsed.length, 26);
+  assert.equal(parsed.length, 25);
   // FC-00080: a list saved before the redesign takes the new standard columns; the optional
   // columns keep their tick.
   const old = api._reportColsParse('Entity, Employee, Method, Hours, Over time, Rate, Bonus (off), Actual Total, Deposit, Contract Check, Cash, Rounded Final, Diff, Mode (off), H:MM (off), Break (off), Scheduled Hours (off), Hours vs Schedule (off), Avg In vs Schedule (off), Avg Out vs Schedule (off), Accountant Name, Employment Type (off), Pay Date (off)');
-  assert.deepEqual(old.filter(c => c.on).map(c => c.key), ['employee', 'acctType', 'method', 'hours', 'ot', 'rate', 'bonus', 'total', 'deposit', 'contract', 'cash', 'final', 'diff', 'acctName', 'depEnt', 'acctAmt', 'acctDiff']); // FC-00111: on by default, shown only when used
+  assert.deepEqual(old.filter(c => c.on).map(c => c.key), ['employee', 'acctType', 'method', 'hours', 'ot', 'rate', 'total', 'deposit', 'contract', 'cash', 'final', 'diff', 'acctName', 'depEnt', 'acctAmt', 'acctDiff']); // FC-00111: on by default, shown only when used
   assert.deepEqual(old.map(c => c.key), api.REPORT_COL_KEYS);
   // Old names still read.
   assert.equal(api._reportColKeyOf('Actual Total'), 'total');
@@ -41,7 +41,7 @@ test('test_default_pool_order_and_employee_locked', () => {
 
 test('test_untick_and_move_follow_in_preview_pdf_and_excel', async () => {
   const api = setup();
-  assert.equal(api.setReportColumnOn('bonus', false), true);
+  // FC-00112: Bonus is no longer a column (bonuses have their own table).
   assert.equal(api.moveReportColumn('cash', 'hours', 'before'), true);
   const want = ['Employee', 'Type', 'Method', 'Cash', 'Hours', 'Over time', 'Rate', 'Total', 'Deposit', 'Check'];
   assert.deepEqual(api._fc13PreviewModel().headers, want);
@@ -64,14 +64,14 @@ test('test_untick_and_move_follow_in_preview_pdf_and_excel', async () => {
 test('test_excel_keeps_formula_inputs_as_hidden_columns', async () => {
   const api = setup();
   ['hours', 'ot', 'rate', 'total'].forEach(k => api.setReportColumnOn(k, false));
-  const shown = ['Employee', 'Type', 'Method', 'Bonus', 'Deposit', 'Check', 'Cash'];
+  const shown = ['Employee', 'Type', 'Method', 'Deposit', 'Check', 'Cash']; // FC-00112: no Bonus column
   assert.deepEqual(api._fc13PreviewModel().headers, shown, 'the preview shows only the ticked columns');
   await api.exportCombinedPdf();
   assert.deepEqual(headOf(lastPdf(api)), shown);
   await api.exportCombinedExcel();
   const wb = api.__lastExcelWorkbook, ws = wb.worksheets[0];
   const hdr = hdrOf(ws);
-  assert.deepEqual(hdr, ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Bonus', 'Total', 'Deposit', 'Check', 'Cash']);
+  assert.deepEqual(hdr, ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Total', 'Deposit', 'Check', 'Cash']);
   const hidden = hdr.filter((h, i) => ws.hiddenCols[i + 1]);
   assert.deepEqual(hidden, ['Hours', 'Over time', 'Rate', 'Total'], 'written, hidden, so Deposit and Cash still calculate');
   assert.deepEqual(xlFormulaMismatches(wb, ws).bad, []);
@@ -112,7 +112,8 @@ test('test_extra_columns_values_formulas_and_totals', async () => {
   api._setPayDate('deposit', '2026-08-20', 'file');
   const m = api._fc13PreviewModel();
   const H = m.headers;
-  assert.deepEqual(H.slice(11), ['Mode', 'H:MM', 'Break', 'Scheduled Hours', 'Hours vs Schedule', 'Avg In vs Schedule', 'Avg Out vs Schedule', 'Accountant Name', 'Pay Date']);
+  assert.deepEqual(H.slice(10), ['Mode', // FC-00112: one column fewer before them
+    'H:MM', 'Break', 'Scheduled Hours', 'Hours vs Schedule', 'Avg In vs Schedule', 'Avg Out vs Schedule', 'Accountant Name', 'Pay Date']);
   const cell = (name, h) => m.rows.find(r => r.kind === 'data' && r.cells[0] === name).cells[H.indexOf(h)];
   const avery = rowOf(api, 'Avery Atest');
   assert.equal(cell('Avery Atest', 'Mode'), 'Hourly');
@@ -178,7 +179,7 @@ test('test_choice_saved_in_settings_snapshot_and_undoable', async () => {
   api.moveReportColumn('payDate', 'employee', 'before');
   api.setReportColumnOn('rate', false);
   const text = api.getToolSetting('reportColumns');
-  assert.match(text, /^Pay Date, Employee, Type, Method, Hours, Over time, Rate \(off\), Bonus, Total, Deposit, Check, Cash, Entity \(off\), Rounded Final \(off\), /);
+  assert.match(text, /^Pay Date, Employee, Type, Method, Hours, Over time, Rate \(off\), Total, Deposit, Check, Cash, Entity \(off\), Rounded Final \(off\), /);
   // Unticked columns keep their place: ticking Rate again puts it back after Over time.
   api.setReportColumnOn('rate', true);
   assert.deepEqual(keysOn(api).slice(0, 7), ['payDate', 'employee', 'acctType', 'method', 'hours', 'ot', 'rate']);
@@ -206,7 +207,7 @@ test('test_choice_saved_in_settings_snapshot_and_undoable', async () => {
 test('test_chip_bar_and_drag_to_move', () => {
   const api = setup();
   const html = api._reportColsBarHtml();
-  assert.equal((html.match(/class="rc-chip /g) || []).length, 26, 'one chip per column');
+  assert.equal((html.match(/class="rc-chip /g) || []).length, 25, 'one chip per column'); // FC-00112: Bonus left the pool
   assert.match(html, /data-key="employee"[^>]*>.*?<input type="checkbox" checked disabled/, 'Employee cannot be unticked');
   assert.match(html, /data-key="mode"[^>]*>.*?<input type="checkbox" onchange="setReportColumnOn\('mode',this\.checked\)">Mode/, 'an extra starts unticked');
   assert.doesNotMatch(html, /rc-hidden-note/, 'nothing hidden by default');
@@ -229,7 +230,7 @@ test('test_per_entity_report_uses_the_same_columns', async () => {
   api.setReportColumnOn('method', false);
   await api._withExportScope([1], () => api.exportCombinedExcel());
   const ws = api.__lastExcelWorkbook.worksheets[0];
-  assert.deepEqual(hdrOf(ws), ['Employee', 'Type', 'Hours', 'Over time', 'Rate', 'Bonus', 'Total', 'Deposit', 'Check', 'Cash']);
+  assert.deepEqual(hdrOf(ws), ['Employee', 'Type', 'Hours', 'Over time', 'Rate', 'Total', 'Deposit', 'Check', 'Cash']);
 });
 
 test('test_snapshot_from_before_the_picker_keeps_final_and_diff', async () => {

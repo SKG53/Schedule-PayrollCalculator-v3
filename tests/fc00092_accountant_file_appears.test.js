@@ -102,7 +102,7 @@ test('test_always_zero_line_in_excel_pdf_and_preview', async () => {
   api.__sandbox.window.jspdf = { jsPDF: function (o) { const d = orig(o); d.save = () => {}; return d; } };
   await api.exportAccountantPdf();
   const body = pdfBody(api).map(pdfRowText);
-  assert.equal(body.find(r => r[0] === 'Nora Ntest')[7], '$0.00');
+  assert.equal(body.find(r => r[0] === 'Nora Ntest')[6], '$0.00'); // FC-00112: Gross Total is the 7th column (no Bonus column)
   // The export preview: Show "Accountant file".
   api.setPreviewKey('accountant');
   const m = api._fc13PreviewModel();
@@ -112,7 +112,7 @@ test('test_always_zero_line_in_excel_pdf_and_preview', async () => {
   assert.ok(m.rows.some(r => r.kind === 'band' && r.cells[0] === 'BETA TEST'));
   api.renderFc00013PreviewPanel();
   const h = api.__sandbox.document.getElementById('fc13PreviewHost').innerHTML;
-  assert.match(h, /<option value="accountant" selected>Accountant file<\/option>/);
+  assert.match(h, /<button class="pv-seg-btn on" onclick="setPreviewKey\('accountant'\)">Accountant file<\/button>/);
   assert.match(h, /Nora Ntest/);
   assert.doesNotMatch(h, /Make editable copy/, 'the scratch copy is for the payroll report');
   api.setPreviewKey('payroll');

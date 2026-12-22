@@ -13,6 +13,67 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root{--bg:#FAFAF8;--surface:#FFF;--border:#E5E3DC;--text:#1A1A18;--text2:#6B6960;--text3:#9E9B90;--grid-line:#EDEBE5;--alt-hour:rgba(0,0,0,0.022);--red:#DC2626;--green:#16A34A;--blue:#2563EB;--amber:#D97706;--dark-orange:#C2410C}
+/* FC-00119: dark mode. The report previews stay paper-white, like the files they show. */
+html[data-theme=dark]{color-scheme:dark;--bg:#141518;--surface:#1E1F23;--border:#3A3C43;--text:#ECEAE4;--text2:#B9B6AE;--text3:#8E8B83;--grid-line:#2C2E34;--alt-hour:rgba(255,255,255,0.035);--blue:#3B82F6}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--surface);color:var(--text);border-color:var(--border)}
+html[data-theme=dark] .btn{background:var(--surface);color:var(--text);border-color:var(--border)}
+html[data-theme=dark] .btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+html[data-theme=dark] .btn-green{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme=dark] .btn-pdf{background:var(--red);border-color:var(--red);color:#fff}
+html[data-theme=dark] .overlay-panel{background:var(--surface);color:var(--text)}
+html[data-theme=dark] .exp-card.exp-card-entity{background:var(--surface)}
+html[data-theme=dark] .exp-card .exp-fname-input{background:var(--bg)}
+html[data-theme=dark] table.sched td,html[data-theme=dark] table.sched th{border-color:var(--border)}
+html[data-theme=dark] .fc13-preview-scroll{background:#fff;color:#111;border-radius:6px;padding:6px}
+html[data-theme=dark] .fc13-preview-scroll *{color-scheme:light}
+html[data-theme=dark] .fc13-readonly-badge{background:var(--bg);color:var(--text2)}
+html[data-theme=dark] .instructions code{background:var(--bg)}
+html[data-theme=dark] .payroll-break-bar.break-unset{background:#3A2A12;border-color:#9A5B12}
+html[data-theme=dark] .bonus-btn.has-bonus{background:#4A3B10;border-color:#B7791F;color:var(--text)}
+html[data-theme=dark] table.sched th,html[data-theme=dark] .reg-table th,html[data-theme=dark] table.review th,html[data-theme=dark] .all-entity-preview th,html[data-theme=dark] table.sched tr.total-row td,html[data-theme=dark] .wow-n,html[data-theme=dark] .reg-pill{background:#2C2E35;color:var(--text)}
+html[data-theme=dark] table.sched td.hours-cell,html[data-theme=dark] table.sched td.pay-weekly,html[data-theme=dark] .brk-row td,html[data-theme=dark] .brk-row .brk-wk,html[data-theme=dark] .reg-table tr.reg-sub td,html[data-theme=dark] .reg-week,html[data-theme=dark] table.review tr.day-head td,html[data-theme=dark] .all-entity-preview td.entity-col,html[data-theme=dark] .all-entity-preview tr.entity-subtotal td,html[data-theme=dark] .reg-pill-off{background:#25272D;color:var(--text2)}
+html[data-theme=dark] .reg-table tbody tr:hover td,html[data-theme=dark] .type-toggle button:hover,html[data-theme=dark] .btn-flat-toggle:hover{background:#30323A}
+html[data-theme=dark] .view-toggle button.active,html[data-theme=dark] .flag-view-toggle button.active,html[data-theme=dark] .btn-flat-toggle.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+html[data-theme=dark] .rc-chip.on{background:#1E3A6E;border-color:#3B82F6}
+/* Warning and status boxes keep their light colors, so they keep the light palette inside them. */
+html[data-theme=dark] .reg-cands,html[data-theme=dark] .ns-remind,html[data-theme=dark] .snapshot-reattach,html[data-theme=dark] .wow-warn,html[data-theme=dark] .wd-group.wd-unsure,html[data-theme=dark] .wd-bar.ready,html[data-theme=dark] .wd-bar.waiting,html[data-theme=dark] .stage-sec.stage-block,html[data-theme=dark] table.review tr.day-out td,html[data-theme=dark] table.review tr.reread-row td,html[data-theme=dark] .undo-btn,html[data-theme=dark] .reg-week-older,html[data-theme=dark] .reg-week-unknown,html[data-theme=dark] .week-filter-banner,html[data-theme=dark] .inactive-excluded-banner,html[data-theme=dark] .acct-never-note,html[data-theme=dark] .snp-chip,html[data-theme=dark] .key-status,html[data-theme=dark] .new-badge{--text:#1A1A18;--text2:#6B6960;--text3:#9E9B90;--surface:#FFF;--bg:#FAFAF8;--border:#E5E3DC;color:var(--text)}
+/* FC-00118: Guide Mode */
+.guide-toggle.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.guide-drawer{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:92vw;overflow-y:auto;background:var(--surface);border-left:1px solid var(--border);box-shadow:-6px 0 24px rgba(0,0,0,.12);z-index:900;padding:14px 16px;font-size:13px}
+body.guide-open #appContainer{margin-right:360px}
+@media (max-width:1100px){body.guide-open #appContainer{margin-right:0}}
+.guide-head{display:flex;align-items:center;gap:10px}
+.guide-head b{font-size:16px}
+.guide-count{color:var(--text3);font-size:12px;margin-left:auto}
+.guide-close{padding:2px 9px}
+.guide-bar{height:5px;border-radius:3px;background:var(--grid-line);margin:8px 0;overflow:hidden}
+.guide-bar span{display:block;height:100%;background:var(--green)}
+.guide-sub{color:var(--text2);font-size:12px;margin-bottom:8px;line-height:1.5}
+.guide-steps{list-style:none;margin:0;padding:0}
+.guide-step{display:flex;gap:8px;align-items:flex-start;padding:8px 6px;border-radius:8px;border:1px solid transparent}
+.guide-step.next{border-color:var(--blue);background:rgba(37,99,235,.06)}
+.guide-step.done .guide-title{text-decoration:line-through;color:var(--text3)}
+.guide-step.done .guide-how{display:none}
+.guide-check{display:flex;align-items:center;gap:4px;padding-top:1px;cursor:pointer}
+.guide-n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--text);color:var(--surface);font-size:11px;font-weight:700;align-items:center;justify-content:center}
+.guide-step.done .guide-n{background:var(--green)}
+.guide-body{flex:1;min-width:0}
+.guide-title{font-weight:600}
+.guide-how{color:var(--text2);font-size:12px;line-height:1.45;margin-top:2px}
+.guide-detail{color:var(--blue);font-size:11px;margin-top:2px}
+.guide-go{padding:3px 10px;font-size:12px}
+.guide-ex-head{font-weight:700;margin:14px 0 6px}
+.guide-ex{border-top:1px solid var(--grid-line);padding:6px 0;font-size:12px}
+.guide-ex summary{cursor:pointer;font-weight:600}
+.guide-ex div{color:var(--text2);margin-top:4px;line-height:1.45}
+.guide-foot{color:var(--text3);font-size:11px;margin-top:12px}
+.guide-flash{outline:3px solid var(--blue);outline-offset:3px;transition:outline-color .3s}
+/* FC-00120: Read me */
+.readme-panel{max-width:820px;width:92vw;max-height:88vh;display:flex;flex-direction:column}
+.readme-body{overflow-y:auto;font-size:13px;line-height:1.6;color:var(--text);padding-right:6px}
+.readme-body h3{font-size:15px;margin:16px 0 6px}
+.readme-body ul,.readme-body ol{margin:4px 0 8px 20px}
+.readme-body code{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--bg);padding:1px 4px;border-radius:3px;border:1px solid var(--border)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text)}
 .page{max-width:100%;margin:0 auto;padding:24px}
@@ -80,6 +141,8 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.5px}
 .btn-primary:hover{background:#1D4ED8}
 .btn-green{background:var(--green);color:#fff;border-color:var(--green)}
 .btn-green:hover{background:#15803D}
+.btn-pdf{background:var(--red);color:#fff;border-color:var(--red)} /* FC-00115 */
+.btn-pdf:hover{background:#B91C1C}
 .spacer{flex:1}
 
 /* === INFO CHIPS === */
@@ -229,7 +292,8 @@ table.sched tr.orphan-row-quiet td.name-cell::before{content:none}
 
 /* === APP HEADER === */
 .app-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}
-.header-actions{display:flex;gap:8px;align-items:center}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.header-actions .btn{white-space:nowrap}
 .ocr-status{font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace}
 .ocr-status.ok{color:var(--green)}
 .ocr-status.missing{color:var(--dark-orange)}
@@ -533,11 +597,36 @@ table.review input.box-edited{background:#BFDBFE;border-color:#2563EB;color:#1E3
 .exp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:10px;row-gap:0;margin:10px 0}
 /* FC-00093: each card spans seven shared rows (heading, description, options, file name, buttons,
    in batch, status), so every row lines up across the cards on a line. */
-.exp-card{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface);display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:6px;margin-bottom:10px;align-items:start;min-width:0}
+.exp-card{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface);display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:6px;margin-bottom:10px;align-items:start;min-width:0}
 @supports not (grid-template-rows:subgrid){.exp-card{display:flex;flex-direction:column;gap:6px}}
 .exp-card>*{min-width:0}
 .exp-card.exp-card-entity{background:#FAFAF7}
-.exp-card .exp-title{font-weight:700;font-size:14px}
+.exp-card .exp-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.exp-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--text);color:var(--surface);font-size:12px;font-weight:700;flex:none} /* FC-00115 */
+.exp-pick select{font-size:12px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)}
+.exp-packet{border:2px solid var(--blue);border-radius:8px;padding:12px 14px;background:var(--surface);margin:4px 0 10px} /* FC-00116 */
+.exp-packet .exp-title{font-weight:700;font-size:15px}
+.exp-packet-sub{font-weight:400;font-size:12px;color:var(--text3);margin-left:6px}
+.exp-packet-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.exp-packet-name{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;min-width:280px;background:var(--surface);color:var(--text)}
+.exp-packet-name.edited{border-color:var(--amber)}
+.exp-packet-list{margin:0 0 0 18px;font-size:12px;color:var(--text2);columns:2}
+.pv-controls{display:flex;flex-direction:column;gap:8px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg)} /* FC-00114 */
+.pv-group{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pv-lbl{font-weight:700;font-size:12px;color:var(--text);min-width:96px;padding-top:4px}
+.pv-seg{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.pv-seg-btn{padding:5px 12px;font-size:12px;border:none;border-right:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;font-family:'Outfit',sans-serif}
+.pv-seg-btn:last-child{border-right:none}
+.pv-seg-btn.on{background:var(--blue);color:#fff;font-weight:600}
+.pv-items{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12px;padding-top:3px}
+.pv-tog{display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.pv-sub{color:var(--text3);font-size:12px}
+.pv-amt{font-family:'IBM Plex Mono',monospace;color:var(--text3)}
+.pv-cols summary{cursor:pointer;list-style:revert}
+.pv-cols .rc-bar{margin-top:8px}
+.pv-totals{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pv-tot{border:1px solid var(--border);border-radius:14px;padding:3px 10px;font-size:12px;font-family:'IBM Plex Mono',monospace;background:var(--surface)}
+.pv-tot-l{font-family:'Outfit',sans-serif;color:var(--text3)}
 .exp-card .exp-desc{line-height:1.45;display:flex;flex-direction:column}
 .exp-card .exp-desc .exp-sep{display:none}
 .exp-card .exp-desc .exp-who,.exp-card .exp-desc .exp-when{color:var(--text3)}
@@ -836,6 +925,7 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
 </style>
 </head>
 <body>
+<script id="themeEarly">try{if(localStorage.getItem('tng_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
 
 <!-- ===== IMAGE MODAL (FC-00016) — mounted once in the page shell, opened via openImgModal(url) ===== -->
 <div id="imgModal" onclick="if(event.target.id==='imgModal')closeImgModal()">
@@ -896,7 +986,7 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
 <!-- ===== SETTINGS OVERLAY ===== -->
 <div id="settingsOverlay" class="overlay" style="display:none">
   <div class="overlay-panel">
-    <h2>Settings</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Settings</h2><button class="btn btn-primary" onclick="openReadme()" title="How the tool works, where the models are set, how the code is written and where it is stored">Read me</button></div>
     <p class="sub">OCR requires a Gemini API key. Get one at <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--blue)">aistudio.google.com/apikey</a>.</p>
     <label>Gemini API Key <span class="key-status missing" id="keyStatusBadge">Not saved</span></label>
     <input type="password" id="apiKeyInput" autocomplete="off" placeholder="paste key here">
@@ -951,6 +1041,97 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
   </div>
 </div>
 
+
+<!-- ===== READ ME (FC-00120) ===== -->
+<div id="readmeOverlay" class="overlay" style="display:none" onclick="if(event.target===this)closeReadme()">
+  <div class="overlay-panel readme-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Read me — how this tool works</h2><button class="btn" onclick="closeReadme()">Close</button></div>
+    <div id="readmeBody" class="readme-body">
+      <h3>What it is</h3>
+      <p>Schedule Planning &amp; Payroll Calculation turns each week's schedules and timecards into the week's payroll: hours, pay by cash, deposit and check, the payroll reports, the accountant's file and the files that carry the week to the next one. It runs entirely in this browser page. Nothing is stored on a server; files come in by upload and leave by download.</p>
+
+      <h3>The weekly run</h3>
+      <p>Turn on <b>Guide Mode</b> (top right) for the checklist with a Go button for each step. In short:</p>
+      <ol>
+        <li>Open the tool in the usual browser.</li>
+        <li>Payroll tab → Load a settings file: last week's <b>Employee Register</b> (and the Tool Settings file, if one was saved).</li>
+        <li>Schedules tab: this week's schedule for each entity.</li>
+        <li>Fix anything wrong in EasyClocking, then screenshot it.</li>
+        <li>Actuals Intake: drop the week's folder (one subfolder per entity).</li>
+        <li>Check the image sort (Timecard or EasyClocking), then Start OCR.</li>
+        <li>Wait for OCR to finish.</li>
+        <li>Check every card against its image and correct the times.</li>
+        <li>Approve the clock-ins.</li>
+        <li>Payroll tab: confirm the break minutes (most recent weeks used 0).</li>
+        <li>Confirm each person's rate, pay method and total.</li>
+        <li>Review the Export preview: all entities, each entity, the bonus table and the accountant file.</li>
+        <li>Exports: Refresh all; every card should say Ready.</li>
+        <li>Download the <b>Weekly Payroll Packet</b> (or cards 1–6) and save it in this week's folder.</li>
+      </ol>
+
+      <h3>The tabs</h3>
+      <ul>
+        <li><b>1. Schedules</b> — each entity's schedule for the week (name every entity before moving on). A schedule is optional, but it lets timecards match names and shows hours against the schedule.</li>
+        <li><b>2. Actuals Intake</b> — the timecard images and EasyClocking screenshots, read by OCR into one row per person per day. Rows are corrected and approved here. Only approved rows are paid.</li>
+        <li><b>3. Payroll</b> — per entity: breaks, rates, pay methods, totals, bonuses, pay dates; then the Export preview and the Exports.</li>
+        <li><b>Employee Register</b> — everyone the tool knows: TNG ID, entity records, role (Employee, Management, Executive), employment type, accountant name and notes, accountant amount, on the payroll report / accountant file choices.</li>
+      </ul>
+
+      <h3>The files</h3>
+      <ul>
+        <li><b>1 Payroll report</b> — Combined (the ticked entities) or one entity, Excel and PDF. The main table is the pay before bonuses; bonuses have their own table (in the Excel, on the Bonuses sheet) with PAY, BONUSES and PAID.</li>
+        <li><b>2 Reviewed timecards</b> — every punch row with its approval; it loads back on Actuals Intake.</li>
+        <li><b>3 Accountant file</b> — everyone paid by deposit, by deposit entity; no cash or checks. Gross Total is the pay; deposit bonuses are listed below it; the total is every deposit.</li>
+        <li><b>4 Employee Register</b> — load it first next week.</li>
+        <li><b>5 Tool Settings</b> — report columns, the pay-date line and bonus table choices, warning levels, file labels, name style.</li>
+        <li><b>6 Weekly Snapshot</b> — the whole session in one file; Open Weekly Snapshot (top) puts every screen back as it was. Older "Snapshot" files open too.</li>
+        <li><b>Weekly Payroll Packet</b> — all of the above in one zip, in numbered folders, named "TNG Weekly PR MM.DD.YY-MM.DD.YY" (editable).</li>
+      </ul>
+
+      <h3>How pay is worked out</h3>
+      <ul>
+        <li>Hours come from the approved punches, less the break minutes set for the entity. Pay = hours × rate, or the Flat amount.</li>
+        <li>Deposit people are paid 1.5× for hours over 40. Cash is paid in whole dollars; deposits and checks to the cent.</li>
+        <li>Deposit + Cash: the deposit set for the person (or their deposit hours), and the rest in cash. A short week asks what to do.</li>
+        <li>Bonuses are paid as set (Deposit, Deposit via Check, Cash, Contract Check) and listed in their own table. Rounding that moves a cent or a dollar shows as its own line.</li>
+        <li>An Accountant amount (Employee Register) is a fixed weekly deposit; the report keeps the real Total and shows the Difference.</li>
+      </ul>
+
+      <h3>Settings and OCR models</h3>
+      <ul>
+        <li>Open <b>Settings</b> (top right). OCR uses Google Gemini: paste a key from aistudio.google.com/apikey. The key is saved in this browser only, so a new computer or browser needs it again.</li>
+        <li><b>Timecard model</b> reads handwritten cards (Gemini 2.5 Pro recommended). <b>EasyClocking model</b> reads typed screenshots (Gemini 2.5 Flash is enough). <b>Advanced</b> takes a newer model's name when Google releases one.</li>
+        <li><b>Images read at once</b>: more is faster until Google starts limiting requests. <b>Auto-retry with Pro</b> re-reads a low-confidence card with Pro.</li>
+        <li>Dark mode, Guide Mode and the hours format are also saved in this browser only.</li>
+      </ul>
+
+      <h3>Data and privacy</h3>
+      <p>The page keeps no payroll data: closing it clears everything except the Gemini key and screen preferences. The Weekly Snapshot and the Employee Register are how a week is kept and carried forward. Images go only to Google's Gemini API, for reading.</p>
+
+      <h3>How the code is written</h3>
+      <ul>
+        <li>One file, <code>index.html</code>: the page, its styles and all its JavaScript (no build step, no framework). Libraries load from cdnjs: SheetJS (reading Excel), ExcelJS (writing Excel with live formulas), jsPDF with AutoTable (PDFs) and JSZip (zips).</li>
+        <li>Every change is a numbered Feature Card in <code>docs/features/</code> (what, why, risk, how to undo, tests), logged in <code>docs/FEATURE_LOG.md</code>; decisions in <code>docs/DECISIONS.md</code>; <code>docs/BASELINE.md</code> lists every behavior that must keep working. Functionality is never removed without the owner's say-so.</li>
+        <li>Tests: <code>npm test</code> runs the Node test suite in <code>tests/</code> against the page's own code, with invented names and figures only.</li>
+        <li>Every export reads one model: the preview, the Excel and the PDF of a report are drawn from the same rows and totals, so they always agree.</li>
+      </ul>
+
+      <h3>Where the code is stored</h3>
+      <p>For now: the GitHub repository <code>SKG53/Schedule-PayrollCalculator-v3</code>, published by GitHub Pages from its <code>main</code> branch (this page). Changes are prepared as packages and applied with Claude Code; the live page changes only when <code>main</code> changes. The repository is public, so it never holds real names or pay.</p>
+
+      <h3>When something goes wrong</h3>
+      <ul>
+        <li>A card says Not ready: it says why (unapproved rows, a missing rate, a missing employment type or pay date).</li>
+        <li>Undo and History (top) can take back any change, one at a time or a whole action.</li>
+        <li>The page acting up: save a Weekly Snapshot, reload, and open it again.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GUIDE MODE (FC-00118) ===== -->
+<aside id="guideDrawer" class="guide-drawer" style="display:none" aria-label="Guide Mode"></aside>
+
 <!-- ===== TOAST ===== -->
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -961,10 +1142,12 @@ table.review tr.new-since-upload td{background:rgba(250,204,21,0.08)}
     <div class="header-actions">
       <span id="ocrStatus" class="ocr-status"></span>
       <span id="undoBar"></span>
-      <button class="btn" onclick="saveSnapshot()" title="Download one file holding this whole session — every screen, edit and approval. Images are referenced by fingerprint, not copied.">Save snapshot</button>
-      <label class="btn" title="Open a snapshot file and put every screen back exactly as it was saved" style="display:inline-block">Open snapshot<input type="file" id="snapshotInput" accept=".json,application/json" style="display:none" onchange="openSnapshotFile(this.files[0]);this.value=''"></label>
+      <button class="btn" onclick="saveSnapshot()" title="Weekly Snapshot: download one file holding this whole session — every screen, edit and approval. Images are referenced by fingerprint, not copied.">Save Weekly Snapshot</button>
+      <label class="btn" title="Open a Weekly Snapshot (or an older Snapshot) file and put every screen back exactly as it was saved" style="display:inline-block">Open Weekly Snapshot<input type="file" id="snapshotInput" accept=".json,application/json" style="display:none" onchange="openSnapshotFile(this.files[0]);this.value=''"></label>
       <button class="btn" onclick="openHistory()" title="Every change made this session, with Revert per line">History</button>
       <button class="btn" onclick="openSettings()">Settings</button>
+      <button class="btn guide-toggle" id="guideToggleBtn" onclick="toggleGuideMode()" title="Guide Mode: the weekly run as a checklist, with what to do when something is off">Guide Mode</button>
+      <button class="btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch to dark mode">☾ Dark mode</button>
     </div>
   </div>
 
@@ -3183,10 +3366,10 @@ async function saveSnapshot(){
   if(_busyForSnapshot()){showToast('An action is still running (OCR or a re-read). Save the snapshot when it finishes.','err');return null;}
   assignTngIds(); // FC-00085: the snapshot and the register always carry the same TNG IDs
   const snap=await buildSnapshot();
-  const name=(snap.fileStem||'Session')+'_Snapshot.json';
+  const name=(snap.fileStem||'Session')+'_WeeklySnapshot.json'; // FC-00117
   _downloadText(JSON.stringify(snap),name,'application/json');
   _lastSavedSig=_snapshotSig();
-  showToast('Snapshot saved · '+name+(snap.images.length?' · '+snap.images.length+' image'+(snap.images.length===1?'':'s')+' referenced':''),'ok');
+  showToast('Weekly Snapshot saved · '+name+(snap.images.length?' · '+snap.images.length+' image'+(snap.images.length===1?'':'s')+' referenced':''),'ok');
   return snap;
 }
 
@@ -3331,6 +3514,7 @@ function setToolSetting(key,val,screen){
     val=n;
   }
   if(key==='reportColumns')val=_reportColsFormat(_reportColsParse(val)); // FC-00077: always stored in the same words
+  if(key==='reportPayDates'||key==='acctPayDates')val=/^\s*(hide|hidden|no|off|false|0)/i.test(String(val==null?'':val))?'Hide':'Show'; // FC-00113
   const from=getToolSetting(key);
   if(from===val)return false;
   if(!session.toolSettings)session.toolSettings={};
@@ -4177,7 +4361,7 @@ function _dlDesc(what,who,when){return{what,who,when,desc:what+' · '+who+' · '
 function _syncDownloads(){
   const list=[
     Object.assign({key:'payroll',label:'Payroll report — combined',formats:{xlsx:true,pdf:true},suffix:'AllEmployeesPayroll',run:{xlsx:()=>_exportExcel('combined'),pdf:()=>_exportPdf('combined')}},
-      _dlDesc('Hours and pay for every ticked entity, with totals','For you, to pay everyone','Ready when every row is approved and every rate is set'))
+      _dlDesc('Hours and pay for every ticked entity, with totals; bonuses in their own table','For you, to pay everyone','Ready when every row is approved and every rate is set'))
   ];
   _payrollEntityIds().forEach(id=>{
     const e=entities.find(x=>x.id===id);if(!e)return;
@@ -4193,8 +4377,8 @@ function _syncDownloads(){
       _dlDesc('Every employee: TNG ID, rates, pay methods, bonuses, days paid','For you: load it first next week','Ready when there are employees')),
     Object.assign({key:'toolsettings',label:'Tool Settings',formats:{xlsx:false},suffix:'ToolSettings',run:{xlsx:()=>exportToolSettingsExcel()}}, // FC-00083
       _dlDesc('Report columns, warning levels, file labels, name style; no employees','For you: load it with the same Load button','Ready any time; save it when you change a setting')),
-    Object.assign({key:'snapshot',label:'Snapshot',formats:{json:true},suffix:'Snapshot'},
-      _dlDesc('The whole session in one file','For you, to reopen every screen as it is now','Ready when nothing is running'))
+    Object.assign({key:'snapshot',label:'Weekly Snapshot',formats:{json:true},suffix:'WeeklySnapshot'}, // FC-00117: was "Snapshot"; older files still open
+      _dlDesc('The whole session in one file','For you, to reopen every screen as it is now (Open Weekly Snapshot, at the top)','Ready when nothing is running'))
   );
   DOWNLOADS.length=0;list.forEach(d=>DOWNLOADS.push(d));
   return DOWNLOADS;
@@ -4372,9 +4556,9 @@ async function _buildFilesNow(list,cont){
     const sc=_scopeOfKey(key);
     const base=exportFileBase(key); // FC-00093: the card's name, edited or standard
     if(d.key==='snapshot'){
-      if(_busyForSnapshot()){showToast('Snapshot skipped: an action is still running','err');continue;}
+      if(_busyForSnapshot()){showToast('Weekly Snapshot skipped: an action is still running','err');continue;}
       assignTngIds(); // FC-00085
-      files.push({name:base+'.json',data:JSON.stringify(await buildSnapshot()),type:'application/json',snapshot:true});
+      files.push({name:base+'.json',data:JSON.stringify(await buildSnapshot()),type:'application/json',snapshot:true,key,fmt:f});
       continue;
     }
     if(d.perEntity){
@@ -4387,7 +4571,7 @@ async function _buildFilesNow(list,cont){
     }
     if(sc&&!sc.length){showToast(d.label+': no entity ticked','err');continue;}
     const cap=await _withExportScope(sc,()=>_captureOne(d.run[f]));
-    cap.forEach((c,j)=>files.push({name:base+(j?'_'+(j+1):'')+'.'+_FMT_EXT[f],data:c.data,type:c.type}));
+    cap.forEach((c,j)=>files.push({name:base+(j?'_'+(j+1):'')+'.'+_FMT_EXT[f],data:c.data,type:c.type,key,fmt:f}));
   }
   // Review fix: two files with one name (two entities with the same file label) would overwrite
   // each other in the zip; the later one gets _2, _3 before the extension.
@@ -4411,6 +4595,80 @@ function _saveBytes(f){
   const a=document.createElement('a');a.href=url;a.download=f.name;
   document.body.appendChild(a);a.click();document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+// ================================================================
+// FC-00116 — Weekly Payroll Packet: every file of the week in one zip, in numbered folders
+// ================================================================
+// Default name "TNG Weekly PR MM.DD.YY-MM.DD.YY" (the run week); editable for this week, kept like a
+// card's file name (fileName:packet|<week>). Inside, one folder named like the zip:
+//   1 Payroll Report Combined/   the combined report, Excel and PDF
+//     Entity Reports/<ENTITY>/   each entity's report, Excel and PDF (two or more entities)
+//   2 Reviewed Timecards/  3 Accountant File/ (Excel and PDF)  4 Employee Register/
+//   5 Tool Settings/  6 Weekly Snapshot/
+// Each file keeps its card's name. A file that cannot be written yet (say, the accountant file
+// before every deposit person has a type) is left out and named in the message.
+const PACKET_FOLDERS={payroll:'1 Payroll Report Combined',timecards:'2 Reviewed Timecards',accountant:'3 Accountant File',settings:'4 Employee Register',toolsettings:'5 Tool Settings',snapshot:'6 Weekly Snapshot'};
+function _packetDate(iso){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||''));return m?m[2]+'.'+m[3]+'.'+m[1].slice(2):'';}
+function defaultPacketName(){const wk=_runWeekIsos();return'TNG Weekly PR'+(wk?' '+_packetDate(wk.start)+'-'+_packetDate(wk.end):'');}
+function packetName(){const v=(session.toolSettings||{})[_fileNameKey('packet')];return(typeof v==='string'&&v)?v:defaultPacketName();}
+function setPacketName(val){
+  let v=_cleanFileBase(val);if(v===defaultPacketName())v='';
+  const k=_fileNameKey('packet'),from=(session.toolSettings||{})[k]||'';
+  if(v===from)return false;
+  if(!session.toolSettings)session.toolSettings={};
+  if(v)session.toolSettings[k]=v;else delete session.toolSettings[k];
+  _record({type:'toolSetting',screen:'payroll',target:{kind:'tool',field:k},from,to:v,meta:{}});
+  if(!_simulating)renderDownloadsPanel();
+  return true;
+}
+// What goes in: [{key,fmt,folder}] in packet order.
+function packetPlan(){
+  _syncDownloads();
+  const plan=[],has=k=>DOWNLOADS.some(d=>d.key===k&&!d.disabled);
+  if(has('payroll')){plan.push({key:'payroll',fmt:'xlsx',folder:PACKET_FOLDERS.payroll},{key:'payroll',fmt:'pdf',folder:PACKET_FOLDERS.payroll});}
+  const ids=_payrollEntityIds();
+  if(ids.length>1)ids.forEach(id=>{const e=entities.find(x=>x.id===id);const f=PACKET_FOLDERS.payroll+'/Entity Reports/'+_cleanFileBase((e&&e.name)||'Entity');
+    plan.push({key:'payroll:'+id,fmt:'xlsx',folder:f},{key:'payroll:'+id,fmt:'pdf',folder:f});});
+  if(has('timecards'))plan.push({key:'timecards',fmt:'xlsx',folder:PACKET_FOLDERS.timecards});
+  if(has('accountant'))plan.push({key:'accountant',fmt:'xlsx',folder:PACKET_FOLDERS.accountant},{key:'accountant',fmt:'pdf',folder:PACKET_FOLDERS.accountant});
+  ['settings','toolsettings','snapshot'].forEach(k=>{const d=DOWNLOADS.find(x=>x.key===k);if(d&&!d.disabled)plan.push({key:k,fmt:Object.keys(d.formats)[0],folder:PACKET_FOLDERS[k]});});
+  return plan;
+}
+// Builds the packet's files in memory: {name, files:[{path,data,type}], missing:[labels]}.
+async function buildPacketFiles(cont){
+  const plan=packetPlan();
+  const files=await _buildFiles(plan.map(p=>({key:p.key,fmt:p.fmt})),cont);
+  if(!files)return null;
+  const name=packetName(),out=[],got=new Set();
+  files.forEach(f=>{
+    const p=plan.find(x=>x.key===f.key&&x.fmt===f.fmt);if(!p)return;
+    got.add(p.key+'|'+p.fmt);
+    out.push({path:name+'/'+p.folder+'/'+f.name,data:f.data,type:f.type,snapshot:!!f.snapshot});
+  });
+  const missing=plan.filter(p=>!got.has(p.key+'|'+p.fmt)).map(p=>{const d=DOWNLOADS.find(x=>x.key===p.key);return(d?d.label:p.key)+' ('+_FMT_LABEL[p.fmt]+')';});
+  return{name,files:out,missing};
+}
+async function downloadPacket(){
+  if(typeof JSZip==='undefined'){showToast('The zip library did not load. Save each file with its own card, or reload the page.','err');return null;}
+  const pk=await buildPacketFiles(()=>downloadPacket());
+  if(!pk)return null;
+  if(!pk.files.length){showToast('Nothing to put in the packet yet','err');return pk;}
+  const zip=new JSZip();
+  pk.files.forEach(f=>zip.file(f.path,f.data));
+  const blob=await zip.generateAsync({type:'blob'});
+  _saveBytes({name:pk.name+'.zip',data:blob,type:'application/zip'});
+  if(pk.files.some(f=>f.snapshot))_lastSavedSig=_snapshotSig();
+  showToast('Saved '+pk.name+'.zip · '+pk.files.length+' file'+(pk.files.length===1?'':'s')+(pk.missing.length?' · not included: '+pk.missing.join(', '):''),pk.missing.length?'err':'ok');
+  return pk;
+}
+function _packetHtml(){
+  const plan=packetPlan(),edited=!!(session.toolSettings||{})[_fileNameKey('packet')];
+  const by={};plan.forEach(p=>{const top=p.folder.split('/')[0];(by[top]=by[top]||new Set()).add(_FMT_LABEL[p.fmt]+(p.folder.includes('/Entity Reports/')?' per entity':''));});
+  const list=Object.keys(by).map(f=>`<li><b>${escHtml(f)}</b> — ${escHtml([...by[f]].join(', '))}</li>`).join('');
+  return`<div class="exp-packet"><div class="exp-title">Weekly Payroll Packet <span class="exp-packet-sub">every file above, in one zip</span></div>
+    <div class="exp-packet-row"><label>Zip name <input type="text" class="exp-packet-name${edited?' edited':''}" value="${escHtml(packetName())}" spellcheck="false" onchange="setPacketName(this.value)" title="This week's packet name; .zip is added"></label><span class="exp-ext">.zip</span>${edited?'<button class="btn exp-reset" onclick="setPacketName(\'\')">Reset</button>':''}
+    <button class="btn btn-primary" onclick="downloadPacket()" title="Writes every file and saves one zip">Download Weekly Payroll Packet</button></div>
+    <ul class="exp-packet-list">${list}</ul></div>`;
 }
 async function downloadSelected(){
   const files=await buildSelectedDownloads(()=>downloadSelected());
@@ -4452,7 +4710,23 @@ function _downloadsHtml(){
 }
 // FC-00093: every card has the same seven rows in the same order (heading, description, options,
 // file name, buttons, in batch, status); .exp-cards lines each row up across the cards (subgrid).
-const EXP_CARD_ROWS=7;
+const EXP_CARD_ROWS=6; // FC-00115: "In batch" is gone
+// FC-00115: the cards in the order to export them. Card 1 is the payroll report: Combined or one
+// entity, chosen on the card or on the Export preview (they follow each other).
+const EXP_ORDER=['payroll','timecards','accountant','settings','toolsettings','snapshot'];
+let _payCardKeyV='payroll';
+function payCardKey(){if(_payCardKeyV!=='payroll'&&!(_scopeOfKey(_payCardKeyV)||[]).length)_payCardKeyV='payroll';return _payCardKeyV;}
+function setPayCardKey(k){
+  _payCardKeyV=_isPayrollKey(k)?String(k):'payroll';_previewKeyV=_payCardKeyV;
+  if(!_simulating){renderDownloadsPanel();renderFc00013PreviewPanel();}
+  return _payCardKeyV;
+}
+function _payCardChoicesHtml(cur){
+  const ids=_payrollEntityIds();
+  if(ids.length<2)return'';
+  const opts=[['payroll','Combined (ticked entities)']].concat(ids.map(id=>['payroll:'+id,((entities.find(e=>e.id===id)||{}).name)||'Entity']));
+  return`<div class="exp-pick"><label>Report: <select onchange="setPayCardKey(this.value)">${opts.map(([k,l])=>`<option value="${escHtml(k)}"${k===cur?' selected':''}>${escHtml(l)}</option>`).join('')}</select></label></div>`;
+}
 function _expStatusHtml(st,detail,checked){
   const when=checked?`<span class="exp-checked"> · checked ${escHtml(checked)}</span>`:'';
   if(!st)return`<div class="exp-status">${when}</div>`;
@@ -4466,6 +4740,7 @@ let _dlChecked={}; // card key -> time of its last Refresh (memory only)
 function _expCardHtml(d){
   const key=d.key,k=escJs(key),st=d.disabled?null:downloadStatus(key);
   let opts='';
+  if(_isPayrollKey(key))opts+=_payCardChoicesHtml(key); // FC-00115
   if(key==='payroll'){
     const ids=_payrollEntityIds();
     opts+='<div class="exp-ents">Entities: '+ids.map(id=>{const e=entities.find(x=>x.id===id);return`<label><input type="checkbox" ${_combinedOff[id]?'':'checked'} onchange="setCombinedEntity(${JSON.stringify(id).replace(/"/g,'&quot;')},this.checked)"> ${escHtml((e&&e.name)||'Entity')}</label>`;}).join(' ')+'</div>';
@@ -4477,21 +4752,25 @@ function _expCardHtml(d){
   const edited=fileNameEdited(key),base=exportFileBase(key);
   // A two-line box so the whole name shows; Enter keeps it (no line breaks in a file name).
   const fname=`<div class="exp-fname"><textarea rows="2" spellcheck="false" class="exp-fname-input${edited?' edited':''}" title="File name for this week. The extension stays ${escHtml(exts)}." onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" onchange="setExportFileName('${k}',this.value)" ${d.disabled?'disabled':''}>${escHtml(base)}</textarea><div class="exp-fname-foot"><span class="exp-ext">File name · ${escHtml(exts)}${edited?' · edited for this week':''}</span><button class="btn btn-small exp-reset" onclick="resetExportFileName('${k}')" ${edited?'':'disabled'} title="Back to the standard name: ${escHtml(defaultFileBase(key))}">Reset</button></div></div>`;
-  const btns=Object.keys(d.formats).map(f=>`<button class="btn ${f==='xlsx'?'btn-green':''}" onclick="exportCardNow('${k}','${f}')" ${d.disabled?'disabled':''}>${f==='json'?'Save snapshot':_FMT_LABEL[f]}</button>`).join(''); // FC-00109: one Refresh all in the panel heading instead of one per card
+  const btns=Object.keys(d.formats).map(f=>`<button class="btn ${f==='xlsx'?'btn-green':f==='pdf'?'btn-pdf':''}" onclick="exportCardNow('${k}','${f}')" ${d.disabled?'disabled':''}>${f==='json'?'Save Weekly Snapshot':_FMT_LABEL[f]}</button>`).join(''); // FC-00115: PDF is red // FC-00109: one Refresh all in the panel heading instead of one per card
   const ticks=Object.keys(d.formats).map(f=>`<label class="dl-fmt"><input type="checkbox" ${_dlTick(key,f)?'checked':''} onchange="setDownloadTick('${k}','${f}',this.checked)"> ${_FMT_LABEL[f]}</label>`).join(' ');
   // What the file is, who it is for, when it is ready: one short line each, in that order.
   const desc=`<div class="dl-desc exp-desc"><span class="exp-what">${escHtml(d.what||d.desc||'')}</span>${d.who?`<span class="exp-sep"> · </span><span class="exp-who">${escHtml(d.who)}</span>`:''}${d.when?`<span class="exp-sep"> · </span><span class="exp-when">${escHtml(d.when)}</span>`:''}</div>`;
   const status=key==='accountant'?_acctCardHtml(st,_dlChecked[key]):_expStatusHtml(st,null,_dlChecked[key]);
-  return`<div class="exp-card${key.startsWith('payroll:')?' exp-card-entity':''}" data-key="${escHtml(key)}"><div class="exp-title">${escHtml(d.label)}</div>${desc}<div class="exp-opts">${opts}</div>${fname}<div class="exp-btns">${btns}</div><div class="exp-batch">In batch: ${ticks}</div>${status}</div>`;
+  void ticks; // FC-00115: no "In batch" row; the Weekly Payroll Packet takes every file at once
+  const num=EXP_ORDER.indexOf(_isPayrollKey(key)?'payroll':key)+1;
+  const title=_isPayrollKey(key)?'Payroll report':d.label;
+  return`<div class="exp-card${key.startsWith('payroll:')?' exp-card-entity':''}" data-key="${escHtml(key)}"><div class="exp-title">${num>0?`<span class="exp-num">${num}</span>`:''}${escHtml(title)}</div>${desc}<div class="exp-opts">${opts}</div>${fname}<div class="exp-btns">${btns}</div>${status}</div>`;
 }
 function _downloadsHtmlInner(){
   _syncDownloads();
-  let h='<div class="dl-panel exp-panel"><div class="wow-head"><h3>Exports</h3><span class="wow-src">Each card is one file. Download it with its own buttons, or tick "In batch" and use the buttons at the bottom. Payroll files first ask about any row that is not approved. Changed something elsewhere? Press Refresh all.</span><button class="btn exp-refresh-all" onclick="refreshAllExportCards()" title="Check every card again with the tool\'s current data. Downloads always use the current data.">↻ Refresh all</button></div>'; // FC-00109
+  let h='<div class="dl-panel exp-panel"><div class="wow-head"><h3>Exports</h3><span class="wow-src">Export in this order, 1 to 6: each card is one file with its own buttons. The Weekly Payroll Packet at the bottom saves all of them at once in one zip. Payroll files first ask about any row that is not approved. Changed something elsewhere? Press Refresh all.</span><button class="btn exp-refresh-all" onclick="refreshAllExportCards()" title="Check every card again with the tool\'s current data. Downloads always use the current data.">↻ Refresh all</button></div>'; // FC-00109
   h+='<div class="exp-settings">'+_nameControlsHtml();
   h+='<div class="dl-labels">File labels: '+entities.map((e,i)=>`<label>${escHtml(e.name||'Entity '+(i+1))} <input type="text" value="${escHtml(_entityFileLabel(e))}" onchange="setEntityFileLabel(${i},this.value)"></label>`).join(' ')+'</div></div>';
   h+='<div class="exp-cards">';
-  DOWNLOADS.forEach(d=>{h+=_expCardHtml(d);});
-  h+='</div><div class="dl-actions"><span style="font-size:12px;color:var(--text3)">Batch: everything ticked "In batch" above</span><button class="btn btn-green" onclick="downloadSelected()">Download batch as files</button><button class="btn btn-primary" onclick="downloadZip()">Download batch as one zip</button></div>';
+  const pk=payCardKey(); // FC-00115: one payroll card; the per-entity reports are its dropdown
+  EXP_ORDER.map(k=>k==='payroll'?pk:k).forEach(k=>{const d=DOWNLOADS.find(x=>x.key===k);if(d)h+=_expCardHtml(d);});
+  h+='</div>'+_packetHtml(); // FC-00116
   h+='</div>';
   return h;
 }
@@ -5454,6 +5733,7 @@ function setTab(tab){
     }
   }
   currentTab=tab;
+  if(guideOn())setTimeout(renderGuide,0); // FC-00118: the guide follows the tab
   document.getElementById('tab-schedule').classList.toggle('active',tab==='schedule');
   document.getElementById('tab-intake').classList.toggle('active',tab==='intake');
   document.getElementById('tab-payroll').classList.toggle('active',tab==='payroll');
@@ -6108,7 +6388,7 @@ function _fc13PreviewModel(){
 }
 let _previewKeyV='payroll';
 function _previewKey(){if(_previewKeyV==='accountant')return _previewKeyV;if(_previewKeyV!=='payroll'&&!_scopeOfKey(_previewKeyV).length)_previewKeyV='payroll';return _previewKeyV;} // FC-00092: or the accountant file
-function setPreviewKey(k){_previewKeyV=String(k||'payroll');if(!_simulating)renderFc00013PreviewPanel();}
+function setPreviewKey(k){_previewKeyV=String(k||'payroll');if(_isPayrollKey(_previewKeyV))_payCardKeyV=_previewKeyV;if(!_simulating){renderFc00013PreviewPanel();renderDownloadsPanel();}} // FC-00115: the payroll card follows
 // FC-00092: the accountant file on screen, from the same spec and blocks as its Excel and PDF.
 function _acctPreviewModel(){
   const data=_acctData();
@@ -6117,7 +6397,7 @@ function _acctPreviewModel(){
   const css=a=>'#'+(a||'FFFFFFFF').slice(2),RC=REPORT_COLORS,tdAuto='Auto-calculated';
   const tdName='Accountant Name, Employment Type, Permanent Note, This Week\'s Note and On accountant file are set on the Employee Register';
   const rows=[{kind:'title',entityId:null,cells:[_acctTitle()],bgs:[''],tips:['Edit date range in the schedule for that entity']}];
-  rows.push({kind:'note',entityId:null,cells:[spec.datesLine],bgs:[''],tips:['Set on the Accountant file card (Exports)']});
+  if(spec.datesLine)rows.push({kind:'note',entityId:null,cells:[spec.datesLine],bgs:[''],tips:['Set under Pay dates at the top of the Payroll tab; shown or hidden on the Export preview']}); // FC-00113
   rows.push({kind:'hdr',entityId:null,cells:spec.headers.slice(),bgs:fill('#FFFFFF'),tips:fill(tdAuto)});
   _reportModel(spec,data,{noNotes:true}).rows.forEach(x=>{
     if(x.kind==='band'){
@@ -6134,10 +6414,11 @@ function _acctPreviewModel(){
       rows.push({kind:x.kind,entityId:x.entityId,cells,bgs:fill(css(f)),fgs:x.kind==='grand'?fill('#FFFFFF'):null,tips:fill(tdAuto)});
     }
   });
-  return{v:80,acct:true,headers:spec.headers.slice(),numCols:spec.numCols.slice(),colW:ACCT_COLS.map(c=>c[2]),labelCol:spec.labelCol,boldCols:[AC.name,AC.gross],centerCols:[AC.type],rows,never:data.never||[]};
+  const bm=_bonusModel(data,{acct:true}); // FC-00112
+  return{v:80,acct:true,headers:spec.headers.slice(),numCols:spec.numCols.slice(),colW:ACCT_COLS.map(c=>c[2]),labelCol:spec.labelCol,boldCols:[AC.name,AC.gross],centerCols:[AC.type],rows,never:data.never||[],bonusPreview:bm?_bonusPreviewModel(bm):null};
 }
 function _fc13PreviewModelInner(){
-  const data=_collectReportData(); // FC-00100: + $0.00 "Not paid this week" rows (On payroll report: Always)
+  const data=_reportData(); // FC-00100: + $0.00 "Not paid this week" rows (On payroll report: Always); FC-00112: pay before bonuses
   if(data.length===0)return null;
   const spec=_columnsFor('combined');
   const C=COMBINED_COLS;
@@ -6161,7 +6442,7 @@ function _fc13PreviewModelInner(){
 
   const rows=[];
   rows.push({kind:'title',entityId:null,cells:[titleFull],bgs:[''],tips:[tdTitle]});
-  const _pdl=_payDatesLine(); // FC-00073
+  const _pdl=_reportDatesLine(); // FC-00073; FC-00113: may be off
   if(_pdl)rows.push({kind:'note',entityId:null,cells:[_pdl],bgs:[''],tips:['Set under Pay dates at the top of the Payroll tab']}); // FC-00093
   // FC-00080: the same blocks as the files (entity band, Employees, Management, totals).
   const RC=REPORT_COLORS,cashI=C.cash!=null?C.cash:-1;
@@ -6197,7 +6478,8 @@ function _fc13PreviewModelInner(){
     }
   });
   const boldCols=['employee','total','cash'].filter(k=>C[k]!=null).map(k=>C[k]);
-  return{v:80,headers:spec.headers.slice(),numCols:spec.numCols.slice(),colW:COMBINED_XL_WIDTHS.slice(),labelCol:LC,boldCols,centerCols:C.acctType!=null?[C.acctType]:[],rows};
+  const bm=_reportBonusModel(data,spec); // FC-00112
+  return{v:80,headers:spec.headers.slice(),numCols:spec.numCols.slice(),colW:COMBINED_XL_WIDTHS.slice(),labelCol:LC,boldCols,centerCols:C.acctType!=null?[C.acctType]:[],rows,bonusPreview:bm?_bonusPreviewModel(bm):null,bonusTotals:bm?{all:bm.all,pay:bm.pay,paid:bm.paid,hidden:bm.hiddenEnts.map(h=>({entityId:h.entityId,entityName:h.entityName,amount:h.vals.amount}))}:null};
 }
 
 // Renders a preview model as the fc13 table. `editable` (FC-00024 scratch copy) makes every
@@ -6239,8 +6521,10 @@ function _fc13ModelTableHtml(model,editable){
 
 function renderPayrollExportPreviewHtml(){
   const model=_fc13PreviewModel();
-  return model?_fc13ModelTableHtml(model,false):'';
+  return model?_fc13ModelTableHtml(model,false)+_bonusPreviewHtml(model):'';
 }
+// FC-00112: the bonus table under the main one.
+function _bonusPreviewHtml(model){return(model&&model.bonusPreview)?'<div class="fc13-bonus-gap" style="height:18px"></div>'+_fc13ModelTableHtml(model.bonusPreview,false):'';}
 
 function renderFc00013PreviewPanel(){
   if(_kpWrap(document.getElementById('payrollTab'),()=>renderFc00013PreviewPanel()))return; // FC-00091
@@ -6259,7 +6543,7 @@ function renderFc00013PreviewPanel(){
   const _chooser=_choices.length>2?`<span class="fc13-preview-choose" style="font-size:12px;font-weight:400;margin-left:10px">Show: <select onchange="setPreviewKey(this.value)">${_choices.map(d=>`<option value="${escHtml(d.key)}" ${d.key===_pk?'selected':''}>${escHtml(d.key==='payroll'?'Combined (ticked entities)':d.key==='accountant'?'Accountant file':d.label.replace(/^Payroll report — /,''))}</option>`).join('')}</select></span>`:'';
   const _acctView=_pk==='accountant';
   const _acctModel=_acctView?_fc13PreviewModel():null;
-  const tableHtml=_acctView?(_acctModel?_fc13ModelTableHtml(_acctModel,false):'<div class="dl-desc" style="padding:8px">No one is on the accountant file this week.</div>'):renderPayrollExportPreviewHtml();
+  const tableHtml=_acctView?(_acctModel?_fc13ModelTableHtml(_acctModel,false)+_bonusPreviewHtml(_acctModel):'<div class="dl-desc" style="padding:8px">No one is on the accountant file this week.</div>'):renderPayrollExportPreviewHtml();
   const _nv=_acctView?_acctData().never||[]:[];
   const _nvNote=_nv.length?`<div class="acct-never-note" style="background:#F4F3EE;color:#57534E;border:1px solid #D6D3CD;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px">Not on the accountant file (On accountant file: Never, on the Employee Register): ${escHtml(_nv.map(x=>x.name+' '+_fmtUsd(x.deposit||0)).join(', '))}.</div>`:'';
   const copyBtn=(_fc24Scratch||_acctView)?'':'<span style="flex:1"></span><button class="btn" onclick="_fc24MakeCopy()" title="Snapshot this preview into a separate table you can hand-edit and export — real data is never changed" style="font-size:12px;padding:5px 12px">✎ Make editable copy</button>';
@@ -6269,9 +6553,60 @@ function renderFc00013PreviewPanel(){
   const _fc35Note=!_fc35.list.length?'':(_fc35.withPay.length
     ?`<div class="inactive-excluded-banner" style="background:#FEF2F2;color:#991B1B;border:1px solid #F87171;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px">⚠ Left out — Active unchecked but has hours or pay this week: ${escHtml(_fc35.payText)}. Check Active in Payroll Calculation to pay them.${_fc35.list.length>_fc35.withPay.length?` Also left out: ${escHtml(_fc35.list.filter(x=>!(x.hours>0||x.pay>0)).map(x=>x.empName).join(', '))}.`:''}</div>`
     :`<div class="inactive-excluded-banner" style="background:#F4F3EE;color:#57534E;border:1px solid #D6D3CD;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px">Left out (Active unchecked): ${escHtml(_fc35.list.map(x=>x.empName).join(', '))}.</div>`);
-  host.innerHTML=(tableHtml?`<div class="fc13-preview-panel">${_fc32Note}${_fc35Note}${_nvNote}<h3>Export preview <span class="fc13-readonly-badge">read-only</span>${_chooser}${copyBtn}</h3>${_acctView?'':_reportColsBarHtml()}<div class="fc13-preview-scroll">${tableHtml}</div></div>`:'')+_fc24ScratchPanelHtml();
+  void _chooser; // FC-00114: the controls below replace the one dropdown
+  host.innerHTML=(tableHtml?`<div class="fc13-preview-panel">${_fc32Note}${_fc35Note}${_nvNote}<h3>Export preview <span class="fc13-readonly-badge">read-only</span>${copyBtn}</h3>${_pvControlsHtml(_choices,_pk,_acctView)}${_pvTotalsHtml(_acctView)}<div class="fc13-preview-scroll">${tableHtml}</div></div>`:'')+_fc24ScratchPanelHtml();
 }
 
+// ---- FC-00114: the preview's controls, in three groups: what to show, what is on it, its columns ----
+let _pvColsOpen=false;
+function _pvViewLabel(k){if(k==='payroll')return'All entities (combined)';if(k==='accountant')return'Accountant file';const sc=_scopeOfKey(k)||[];const e=entities.find(x=>x.id===sc[0]);return(e&&e.name)||'Entity';}
+function _pvControlsHtml(choices,pk,acctView){
+  const seg=choices.map(d=>`<button class="pv-seg-btn${d.key===pk?' on':''}" onclick="setPreviewKey('${escJs(d.key)}')">${escHtml(_pvViewLabel(d.key))}</button>`).join('');
+  const show=`<div class="pv-group"><div class="pv-lbl">Show</div><div class="pv-seg">${seg}</div></div>`;
+  const items=[];
+  items.push(`<label class="pv-tog" title="The line under the title: Deposit paid … | Cash and Check paid …"><input type="checkbox" ${payDatesShown(acctView?'acct':'report')?'checked':''} onchange="setPayDatesShown('${acctView?'acct':'report'}',this.checked)"> Pay-date line</label>`);
+  if(!acctView){
+    const ids=_payrollEntityIds();
+    if(pk==='payroll'&&ids.length>1)items.push(`<span class="pv-sub">Entities in combined:</span>`+ids.map(id=>{const e=entities.find(x=>x.id===id);return`<label class="pv-tog"><input type="checkbox" ${_combinedOff[id]?'':'checked'} onchange="setCombinedEntity(${JSON.stringify(id).replace(/"/g,'&quot;')},this.checked)"> ${escHtml((e&&e.name)||'Entity')}</label>`;}).join(''));
+    const sc=_scopeOfKey(pk)||[];
+    const withB=ids.filter(id=>(!sc.length||sc.includes(id))&&_entityBonusTotal(id)>0);
+    if(withB.length)items.push(`<span class="pv-sub" title="Untick to leave an entity's bonuses out of the bonus table; a line still gives their total">Bonus table:</span>`+withB.map(id=>{const e=entities.find(x=>x.id===id);return`<label class="pv-tog"><input type="checkbox" ${isBonusHidden(id)?'':'checked'} onchange="setBonusHidden(${JSON.stringify(id).replace(/"/g,'&quot;')},!this.checked)"> ${escHtml((e&&e.name)||'Entity')} <span class="pv-amt">${escHtml(_fmtUsd(_entityBonusTotal(id)))}</span></label>`;}).join(''));
+  }
+  const vis=`<div class="pv-group"><div class="pv-lbl">On the report</div><div class="pv-items">${items.join('')}</div></div>`;
+  const cols=acctView?'':`<details class="pv-group pv-cols"${_pvColsOpen?' open':''} ontoggle="_pvColsOpen=this.open"><summary><span class="pv-lbl">Columns</span> <span class="pv-sub">${escHtml(_reportColsNoteText().replace(/^Columns: /,''))} · tick to show, drag to move</span></summary>${_reportColsBarHtml()}</details>`;
+  return`<div class="pv-controls">${show}${vis}${cols}</div>`;
+}
+// This run's bonuses at an entity (every way of payment).
+function _entityBonusTotal(entId){
+  let t=0;Object.keys((session.roster||{}).byId||{}).forEach(k=>{const r=session.roster.byId[k];if(r&&r.entity===entId&&rosterActive[k]!==false)t+=bonusTotals(entId,r.canonical_name).total||0;});
+  return Math.round(t*100)/100;
+}
+// The figures that matter for the view shown.
+function previewTotals(){
+  const pk=_previewKey();
+  if(pk==='accountant'){
+    const data=_acctData(),rows=data.flatMap(d=>d.rows).filter(r=>r._acct);
+    const pay=_c2(rows.reduce((a,r)=>a+(r._acct.payGross||0),0)),bon=_c2(rows.reduce((a,r)=>a+(r._acct.bonus||0),0)),dep=_c2(rows.reduce((a,r)=>a+(r._acct.gross||0),0));
+    return{acct:true,people:rows.filter(r=>!r._acct.zero).length,pay,bonuses:bon,deposits:dep};
+  }
+  const sc=_scopeOfKey(pk)||null,prev=_exportScope;_exportScope=sc;
+  try{
+    const data=_reportData(),rows=data.flatMap(d=>d.rows).filter(r=>!r._notPaid);
+    const t={acct:false,people:rows.length,total:0,deposit:0,check:0,cash:0};
+    rows.forEach(r=>{const b=r._breakdown,p=payParts(b);t.total+=b.actualFinal||0;t.deposit+=p.deposit;t.check+=p.contract;t.cash+=p.cash;});
+    const bm=_bonusModel(data,{showAll:true});
+    ['total','deposit','check','cash'].forEach(k=>{t[k]=_c2(t[k]);});
+    t.bonuses=bm?bm.all:_bonusZero();
+    t.paid=bm?bm.paid:{amount:t.total,deposit:t.deposit,check:t.check,cash:t.cash};
+    return t;
+  }finally{_exportScope=prev;}
+}
+function _pvTotalsHtml(){
+  const t=previewTotals(),chip=(l,v,tip)=>`<span class="pv-tot" title="${escHtml(tip||'')}"><span class="pv-tot-l">${escHtml(l)}</span> ${escHtml(v)}</span>`;
+  if(t.acct)return`<div class="pv-totals">${chip('People',String(t.people))}${chip('Gross pay',_fmtUsd(t.pay),'The Gross Total column')}${chip('Bonuses by deposit',_fmtUsd(t.bonuses))}${chip('Total deposits',_fmtUsd(t.deposits),'Pay + bonuses: what the accountant deposits')}</div>`;
+  return`<div class="pv-totals">${chip('People',String(t.people))}${chip('Total pay',_fmtUsd(t.total),'The main table\'s Total: pay before bonuses')}${chip('Deposit',_fmtUsd(t.deposit))}${chip('Check',_fmtUsd(t.check))}${chip('Cash',_fmtUsd(t.cash))}`+
+    (t.bonuses.amount?chip('Bonuses',_fmtUsd(t.bonuses.amount))+chip('Paid · Deposit',_fmtUsd(t.paid.deposit),'Pay + bonuses')+chip('Paid · Check',_fmtUsd(t.paid.check),'Pay + bonuses')+chip('Paid · Cash',_fmtUsd(t.paid.cash),'Pay + bonuses: the cash envelopes'):'')+'</div>';
+}
 // ---- FC-00077: the report's columns, as chips above the preview ----
 // One chip per column in the pool, in the report's order: tick to include, drag to move. The
 // choice is one Tool Setting, so Undo, History, the snapshot and the settings file carry it.
@@ -6319,7 +6654,7 @@ function _fc24MakeCopy(){
   const model=_fc13PreviewModel();
   if(!model){showToast('Nothing to copy — the combined preview is empty','err');return false;}
   if(model.acct){showToast('Show a payroll report in the preview to make a copy','err');return false;} // FC-00092
-  const copy=JSON.parse(JSON.stringify(model));
+  const copy=JSON.parse(JSON.stringify(model));delete copy.bonusPreview;delete copy.bonusTotals; // FC-00112: the copy is the main table
   copy.rows.forEach(r=>{r.tips=r.tips.map(()=>FC24_SCRATCH_TIP);});
   _fc24Scratch=copy;
   renderFc00013PreviewPanel();
@@ -7307,6 +7642,112 @@ function setPayrollSortMode(entityIdx,mode){
 function _prefGet(key){try{return window.localStorage.getItem(key)}catch(_){return null}}
 function _prefSet(key,value){try{window.localStorage.setItem(key,value);return true}catch(_){return false}}
 function _prefRemove(key){try{window.localStorage.removeItem(key);return true}catch(_){return false}}
+// ================================================================
+// FC-00119 — Dark / light mode (a browser preference; exports are not affected)
+// ================================================================
+const THEME_PREF='tng_theme';
+function currentTheme(){return _prefGet(THEME_PREF)==='dark'?'dark':'light';}
+function applyTheme(){
+  if(typeof document==='undefined'||!document.documentElement)return;
+  const t=currentTheme();
+  try{document.documentElement.setAttribute('data-theme',t);}catch(_){}
+  const b=document.getElementById('themeToggleBtn');if(b){b.textContent=t==='dark'?'☀ Light mode':'☾ Dark mode';b.title=t==='dark'?'Switch to light mode':'Switch to dark mode';}
+}
+function toggleTheme(){_prefSet(THEME_PREF,currentTheme()==='dark'?'light':'dark');applyTheme();return currentTheme();}
+
+// ================================================================
+// FC-00118 — Guide Mode: the weekly run as a checklist, with what to do when something is off
+// ================================================================
+// A drawer on the right, turned on and off beside Dark mode (a browser preference). Each step
+// says where it happens and has Go (opens that tab at that place). Steps the tool can see tick
+// themselves; the others are ticked by hand (in memory only, never in a file).
+const GUIDE_PREF='tng_guide';
+let _guideTicks={};
+let _guideTimer=null;
+function guideOn(){return _prefGet(GUIDE_PREF)==='1';}
+function setGuideMode(on){_prefSet(GUIDE_PREF,on?'1':'0');renderGuide();return guideOn();}
+function toggleGuideMode(){return setGuideMode(!guideOn());}
+function _guideRows(){let n=0;entities.forEach(e=>{n+=((e.intake&&e.intake.reviewRows)||[]).length;});return n;}
+function _guideImages(){let n=0;entities.forEach(e=>{const i=e.intake;if(i)n+=(i.timecardFiles||[]).length+(i.easyclockFiles||[]).length+(i.mixedFiles||[]).length;});return n;}
+// The steps: [id, tab, selector, title, how, auto(): true/false/null (null: tick by hand), detail()]
+const GUIDE_STEPS=[
+  ['open','schedule','','Open the tool','Use the same browser every week: your Gemini key and these settings are saved in this browser only.',()=>true],
+  ['register','payroll','#payrollToolbar','Load last week\'s Employee Register','Payroll tab, bottom: Load a settings file → pick last week\'s Employee Register (.xlsx). It brings back every person, TNG ID, rate, pay method and bonus. Load the Tool Settings file the same way if you saved one.',
+    ()=>Object.keys((session.roster||{}).byId||{}).length>0,()=>{const n=Object.keys((session.roster||{}).byId||{}).length;return n?n+' people loaded':'';}],
+  ['schedules','schedule','#dropZone','Load this week\'s schedules','Schedules tab: upload each entity\'s schedule for this week (.xlsx), one entity tab each. Check each entity\'s name and the week\'s dates.',
+    ()=>entities.some(e=>(e.employees||[]).length>0&&e.dateLabels&&e.dateLabels[0]),()=>{const n=entities.filter(e=>(e.employees||[]).length).length;return n?n+' entit'+(n===1?'y':'ies')+' with a schedule':'';}],
+  ['easyclock','intake','','Screenshot EasyClocking','In EasyClocking, fix any mistakes first, then take the screenshots. EasyClocking and the tool should end up with the same times.',null],
+  ['folder','intake','#weekFolderDrop','Upload the week\'s timecard folder','Actuals Intake tab: drop the week folder (one subfolder per entity) or its zip on the blue box.',()=>_guideImages()>0||_guideRows()>0,()=>{const n=_guideImages();return n?n+' images':'';}],
+  ['sort','intake','#weekFolderDrop','Check the sort, then Start OCR','The sort screen shows each image as Timecard or EasyClocking: fix any that are wrong, then press Start OCR.',()=>_guideRows()>0],
+  ['ocr','intake','#intakeContent','Let OCR finish','Wait until every image is read. Nothing else can run while OCR is reading.',()=>_guideRows()>0&&!_busyForSnapshot()],
+  ['review','intake','#intakeContent','Check every card against its image','Put the tool on the left and the card\'s image on the right. Compare each day; type the right time in the tool where it differs.',null,()=>{const n=_guideRows();return n?n+' rows to check':'';}],
+  ['approve','intake','#intakeContent','Approve the clock-ins','Approve each row once it matches the card. An unapproved row is not paid; the exports stop and ask about it.',()=>_guideRows()>0&&!unpaidReviewRows().length,()=>{const n=_guideRows()?unpaidReviewRows().length:0;return n?n+' not approved yet':'';}],
+  ['breaks','payroll','.payroll-break-bar','Confirm the break minutes','Payroll tab, each entity: the minutes taken off each day for breaks. Most weeks of the last few months used 0.',()=>entities.filter(e=>(e.employees||[]).length||(e.actualDays||[]).length).every(e=>e.breakMinutesSet)],
+  ['rates','payroll','#payrollEntityContent','Confirm each person\'s rate, pay type and total','Payroll tab, each entity: rate (or Flat amount), pay method (Cash, Deposit, Deposit + Cash, Contract Check) and the total. Red/green hours show more/less than the schedule.',()=>{try{const st=downloadStatus('payroll');return!!(st&&st.ok);}catch(_){return false;}}],
+  ['preview','payroll','#fc13PreviewHost','Review the export tables','Payroll tab, Export preview: look at All entities and each entity, the bonus table under it, and the Accountant file. The totals line shows pay, bonuses and what is paid.',null],
+  ['refresh','payroll','#downloadsHost','Refresh the exports','Exports: press Refresh all. Every card should say Ready; a card that says Not ready tells you what to fix.',()=>Object.keys(_dlChecked).length>0],
+  ['export','payroll','#downloadsHost','Save the files','Download the Weekly Payroll Packet (all files in one zip), or each card 1–6. Save them in this week\'s folder (TNG Payroll\\Weekly\\<the week>).',()=>_lastSavedSig!=null]
+];
+// When something is off: [title, what to do]
+const GUIDE_EXCEPTIONS=[
+  ['A timecard is missing or late','Pay the rest now: leave that person out (untick Active on the Payroll tab) or pay their scheduled hours, and note it. When the card comes, add it on Actuals Intake and re-export.'],
+  ['A new person','When a name matches nobody, use New employee: it gives them a TNG ID. Set their rate, pay method and, on the Employee Register, their employment type (W2 or 1099) and accountant name.'],
+  ['Someone left','Pay their last week as usual. From the next week, untick Active (Payroll tab) or set them inactive on the Employee Register, so they drop off the reports.'],
+  ['A rate is missing','The Payroll tab shows the person in red and the payroll card says Not ready. Type the rate (or switch them to Flat and type the amount).'],
+  ['Paid without a schedule','Someone with hours who is not on the schedule shows in Paid without a schedule on the Payroll tab: confirm them, or match them to the right person.'],
+  ['Short week (Deposit + Cash)','When a Deposit + Cash person earned less than their usual deposit, the Payroll tab asks you to choose: pay the whole deposit or only what they earned.'],
+  ['Bonuses','Payroll tab → Bonus on the person\'s row: type, amount, how it is paid. Bonuses print in their own table under each report, never in the main table; the Export preview can leave an entity\'s bonuses out of the table.'],
+  ['Pay dates','Payroll tab, Pay dates: the deposit date and the cash/check date print under each report\'s title (the Export preview can hide that line).'],
+  ['Accountant file not ready','Everyone paid by deposit needs an Employment Type (W2 or 1099) on the Employee Register, and the deposit pay date must be set. A fixed weekly amount for someone goes in Accountant amount on the Employee Register.'],
+  ['Where the files go','Save the packet in this week\'s folder in TNG Payroll\\Weekly. Next week, start by loading this week\'s Employee Register; open the Weekly Snapshot to see this week again exactly as it was.'],
+  ['OCR does nothing','Settings: the Gemini API key is saved per browser. A new computer or browser needs the key pasted again.']
+];
+function _guideDone(st){if(_guideTicks[st[0]])return true;const a=st[5];return typeof a==='function'?!!a():false;}
+function guideStatus(){return GUIDE_STEPS.map((st,i)=>({id:st[0],n:i+1,tab:st[1],title:st[3],auto:typeof st[5]==='function',done:_guideDone(st)}));}
+function guideTick(id,on){_guideTicks[id]=!!on;renderGuide();}
+function guideGo(id){
+  const st=GUIDE_STEPS.find(x=>x[0]===id);if(!st)return;
+  if(st[1]&&st[1]!==currentTab)setTab(st[1]);
+  if(st[2]&&typeof document!=='undefined'){setTimeout(()=>{const el=document.querySelector(st[2]);if(el&&el.scrollIntoView){el.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});el.classList.add('guide-flash');setTimeout(()=>el.classList.remove('guide-flash'),1600);}},60);}
+  renderGuide();
+}
+const _GUIDE_TAB={schedule:'Schedules',intake:'Actuals Intake',payroll:'Payroll',register:'Employee Register'};
+function _guideHtml(){
+  const st=guideStatus(),done=st.filter(x=>x.done).length,next=st.find(x=>!x.done);
+  const steps=GUIDE_STEPS.map((g,i)=>{
+    const s=st[i],d=(typeof g[6]==='function'?g[6]():'')||'';
+    const here=g[1]===currentTab;
+    return`<li class="guide-step${s.done?' done':''}${next&&next.id===s.id?' next':''}${here?' here':''}">
+      <label class="guide-check" title="${s.auto?'Ticks itself when the tool sees it done; you can tick it by hand':'Tick when done'}"><input type="checkbox" ${s.done?'checked':''} onchange="guideTick('${g[0]}',this.checked)"><span class="guide-n">${i+1}</span></label>
+      <div class="guide-body"><div class="guide-title">${escHtml(g[3])}</div><div class="guide-how">${escHtml(g[4])}</div>${d?`<div class="guide-detail">${escHtml(d)}</div>`:''}</div>
+      <button class="btn guide-go" onclick="guideGo('${g[0]}')" title="Open the ${escHtml(_GUIDE_TAB[g[1]]||'')} tab there">Go</button></li>`;
+  }).join('');
+  const ex=GUIDE_EXCEPTIONS.map(([t,w])=>`<details class="guide-ex"><summary>${escHtml(t)}</summary><div>${escHtml(w)}</div></details>`).join('');
+  return`<div class="guide-head"><b>Guide Mode</b><span class="guide-count">${done} of ${st.length} done</span><button class="btn guide-close" onclick="setGuideMode(false)" title="Turn Guide Mode off">✕</button></div>
+    <div class="guide-bar"><span style="width:${Math.round(100*done/st.length)}%"></span></div>
+    <div class="guide-sub">The weekly payroll run, in order. <b>Go</b> opens the right place. Tabs: ${Object.keys(_GUIDE_TAB).map(k=>k===currentTab?'<b>'+_GUIDE_TAB[k]+'</b>':_GUIDE_TAB[k]).join(' · ')}</div>
+    <ol class="guide-steps">${steps}</ol>
+    <div class="guide-ex-head">When something is off</div>${ex}
+    <div class="guide-foot">Settings → Read me explains the whole tool.</div>`;
+}
+function renderGuide(){
+  if(typeof document==='undefined')return;
+  const host=document.getElementById('guideDrawer'),btn=document.getElementById('guideToggleBtn'),on=guideOn();
+  if(btn){btn.classList.toggle('on',on);btn.textContent=on?'✓ Guide Mode':'Guide Mode';}
+  if(document.body&&document.body.classList)document.body.classList.toggle('guide-open',on);
+  if(!host)return;
+  host.style.display=on?'block':'none';
+  if(!on){if(_guideTimer){clearInterval(_guideTimer);_guideTimer=null;}return;}
+  const sc=host.scrollTop;host.innerHTML=_guideHtml();host.scrollTop=sc;
+  if(!_guideTimer&&typeof setInterval==='function')_guideTimer=setInterval(()=>{if(!guideOn()||!document.getElementById('guideDrawer'))return;if(document.activeElement&&host.contains(document.activeElement))return;const s2=host.scrollTop;host.innerHTML=_guideHtml();host.scrollTop=s2;},2500);
+}
+
+// ================================================================
+// FC-00120 — Read me (Settings): the whole tool in one place
+// ================================================================
+function openReadme(){const o=document.getElementById('readmeOverlay');if(o){o.style.display='flex';const b=document.getElementById('readmeBody');if(b)b.scrollTop=0;}}
+function closeReadme(){const o=document.getElementById('readmeOverlay');if(o)o.style.display='none';}
+
 function getTcModel(){return _prefGet('pv26_tc_model_custom')||_prefGet('pv26_tc_model')||'gemini-2.5-pro'}
 function getEcModel(){return _prefGet('pv26_ec_model_custom')||_prefGet('pv26_ec_model')||'gemini-2.5-flash'}
 function getAutoEscalate(){return _prefGet('pv26_auto_escalate')==='1'}
@@ -11524,8 +11965,9 @@ function _collectExportData(){
       }else{
         breakdown=_bothFor(e.id,empName,totalRounded); // FC-00085: short week
       }
+      const payBd=wageBlankFlag?breakdown:_withAcctOverride(breakdown,e.id,empName); // FC-00112: the pay before bonuses
       if(!wageBlankFlag)breakdown=_withAcctOverride(_withBonuses(breakdown,e.id,empName),e.id,empName); // FC-00079, FC-00111
-      return Object.assign({},r,{_empName:empName,_breakdown:breakdown,_entityId:e.id,_entityName:entName,_totalPay:totalPay,_wageBlank:wageBlankFlag,_finalPay:_isFinalPay(e.id,r),_exec:method==='exec'}); // FC-00072
+      return Object.assign({},r,{_empName:empName,_breakdown:breakdown,_payBd:payBd,_entityId:e.id,_entityName:entName,_totalPay:totalPay,_wageBlank:wageBlankFlag,_finalPay:_isFinalPay(e.id,r),_exec:method==='exec'}); // FC-00072
     });
     out.push({entityName:entName,entityId:e.id,rows:enriched});
   });
@@ -11808,8 +12250,8 @@ const COMBINED_XL_WIDTHS=[];
 const COMBINED_PDF_WIDTHS=[];
 const COMBINED_HIDDEN=[]; // FC-00077: 0-based columns the Excel writes hidden
 // key: [header, Excel width, PDF width, ticked by default, has subtotals, what the chip's tip says]
-// FC-00080: the report's standard columns are Employee, Type, Method, Hours, Over time, Rate, Bonus,
-// Total, Deposit, Check, Cash. Each entity has its own heading, so Entity is in the pool, unticked.
+// FC-00080: the report's standard columns are Employee, Type, Method, Hours, Over time, Rate,
+// Total, Deposit, Check, Cash. FC-00112: Bonus left the pool; bonuses have their own table. Each entity has its own heading, so Entity is in the pool, unticked.
 const _COMBINED_COL_DEFS={
   employee:['Employee',22,130,true,false,'Always on: every row names who is paid'],
   acctType:['Type',7,36,true,false,'W2 or 1099, from the Employee Register'],
@@ -11817,8 +12259,7 @@ const _COMBINED_COL_DEFS={
   hours:['Hours',10,60,true,true,'Hours paid at the straight rate. With Over time ticked, a Deposit person\'s hours over 40 are in Over time'],
   ot:['Over time',10,60,true,true,'A Deposit person\'s hours over 40, paid at 1.5×'],
   rate:['Rate',9,55,true,false,'Hourly rate, or "flat"'],
-  bonus:['Bonus',10,60,true,true,'This run\'s bonuses (included in Total and in the column each is paid by)'],
-  total:['Total',13,75,true,true,'Hours × rate + over time × rate × 1.5, or the flat amount, plus any bonus'],
+  total:['Total',13,75,true,true,'Hours × rate + over time × rate × 1.5, or the flat amount (bonuses are in their own table, FC-00112)'],
   deposit:['Deposit',13.41796875,72,true,true,'Paid by deposit'],
   contract:['Check',13,68,true,true,'Paid by contract check. Left out, a contract check is counted under Deposit'],
   cash:['Cash',13.05078125,72,true,true,'Paid in cash, whole dollars'],
@@ -12082,6 +12523,268 @@ function _regPayrollRptSel(p){
 // The payroll report's rows (preview, Excel, PDF): the run's rows plus, for each active person
 // set to Always whom the run does not pay at an entity, a $0.00 "Not paid this week" row there.
 // Pay, totals and every other export (accountant file, week check, labor cost) are unchanged.
+// ================================================================
+// FC-00112 — Bonuses in their own table, never in the main table's figures
+// ================================================================
+// The payroll reports' main table is the pay before bonuses (each row's _payBd); this run's
+// bonuses follow it in their own table, by entity and Employees / Management / Executive, each with
+// the way it is paid. A summary closes it: PAY (the main table), BONUSES and PAID (pay + bonuses),
+// by Deposit, Check and Cash. Each person's bonus figures are their full pay minus their pay
+// before bonuses, so PAID is exactly what is paid; when rounding moves a cent or a dollar (cash is
+// paid in whole dollars, rounded together with the pay) it shows as its own "Rounded with pay"
+// line. Cash envelope is the person's whole cash this week, pay and bonus together.
+// An entity listed in "Payroll report · Bonuses hidden for" is not listed; a line gives its total
+// and the summary still counts it. The accountant file lists the deposit bonuses below its own
+// table (no hiding: its total is every deposit).
+TOOL_SETTING_DEFAULTS.reportBonusHidden='None';
+TOOL_SETTING_LABELS.reportBonusHidden='Payroll report · Bonuses hidden for';
+function bonusHiddenIds(){
+  const v=String(getToolSetting('reportBonusHidden')||'');
+  if(/^\s*(none)?\s*$/i.test(v))return[];
+  return v.split(',').map(s=>_entityByName(s)).filter(Boolean).map(e=>e.id);
+}
+function isBonusHidden(entId){return bonusHiddenIds().includes(entId);}
+function setBonusHidden(entId,hidden,screen){
+  const ids=new Set(bonusHiddenIds());if(hidden)ids.add(entId);else ids.delete(entId);
+  const names=entities.filter(e=>ids.has(e.id)).map(e=>e.name||'').filter(Boolean);
+  const ch=setToolSetting('reportBonusHidden',names.length?names.join(', '):'None',screen||'payroll');
+  if(ch&&!_simulating){renderFc00013PreviewPanel();renderDownloadsPanel();}
+  return ch;
+}
+// The report's rows with the pay before bonuses as their breakdown (the full one kept as _fullBd).
+function _payOnlyRows(data){
+  return(data||[]).map(d=>Object.assign({},d,{rows:(d.rows||[]).map(r=>r._payBd?Object.assign({},r,{_breakdown:r._payBd,_fullBd:r._fullBd||r._breakdown}):r)}));
+}
+function _reportData(){return _payOnlyRows(_collectReportData());}
+// key: [header, Excel width, PDF width, money]
+const BONUS_COL_DEFS={employee:['Employee',22,120,false],paidBy:['Paid by',17,92,false],type:['Bonus type',16,86,false],note:['Note',30,170,false],
+  amount:['Amount',13,70,true],deposit:['Deposit',13,70,true],check:['Check',12,64,true],cash:['Cash',12,64,true],envelope:['Cash envelope',14,80,true]};
+const BONUS_SUM_KEYS=['amount','deposit','check','cash'];
+const _c2=v=>Math.round((v||0)*100)/100;
+// One person's bonus lines this run (null: no bonus paid). Figures by way of payment.
+function _bonusLinesFor(r,o){
+  o=o||{};
+  const full=r._fullBd||r._breakdown,pay=r._payBd||null;
+  if(!pay||!(full&&full.bonus>0))return null;
+  const list=bonusesThisRun(r._entityId,r._empName);
+  if(!list.length)return null;
+  const pf=payParts(full),pp=payParts(pay);
+  const inc={deposit:_c2(pf.deposit-pp.deposit),check:_c2(pf.contract-pp.contract),cash:_c2(pf.cash-pp.cash)};
+  const lines=list.map(b=>{
+    const a=roundDeposit(+b.amount||0),k=(b.pay==='deposit'||b.pay==='depcheck')?'deposit':b.pay==='contract'?'check':'cash';
+    return{paidBy:BONUS_PAY_LABEL[b.pay]||'',type:BONUS_TYPE_LABEL[b.type]||'',note:String(b.note||'').replace(/\s+/g,' ').trim(),amount:a,deposit:k==='deposit'?a:0,check:k==='check'?a:0,cash:k==='cash'?a:0};
+  });
+  const sum=k=>_c2(lines.reduce((s,l)=>s+l[k],0));
+  const adj={deposit:_c2(inc.deposit-sum('deposit')),check:_c2(inc.check-sum('check')),cash:_c2(inc.cash-sum('cash'))};
+  if(Math.abs(adj.deposit)>=0.005||Math.abs(adj.check)>=0.005||Math.abs(adj.cash)>=0.005)
+    lines.push({paidBy:'',type:'Rounded with pay',note:'Paid together with the pay; cash is paid in whole dollars',amount:_c2(adj.deposit+adj.check+adj.cash),deposit:adj.deposit,check:adj.check,cash:adj.cash,adj:true});
+  if(o.foldCheck)lines.forEach(l=>{l.deposit=_c2(l.deposit+l.check);l.check=0;});
+  const anyCash=lines.some(l=>Math.abs(l.cash)>=0.005);
+  return{lines,envelope:anyCash?(pf.cash||0):0};
+}
+// The accountant file's bonus lines: this run's deposit bonuses (Deposit, Deposit via Check).
+function _acctBonusLinesFor(r){
+  const a=r._acct;if(!a||!(a.bonus>0))return null;
+  const lines=bonusesThisRun(r._entityId,r._empName).filter(b=>b.pay==='deposit'||b.pay==='depcheck').map(b=>{
+    const n=String(b.note||'').replace(/\s+/g,' ').trim(),amt=roundDeposit(+b.amount||0);
+    return{type:BONUS_TYPE_LABEL[b.type]||'',note:b.pay==='depcheck'?(n?n+' (paid by check)':'Bonus paid by check'):n,amount:amt,deposit:amt,check:0,cash:0}; // FC-00106
+  });
+  return lines.length?{lines,envelope:0}:null;
+}
+function _bonusZero(){return{amount:0,deposit:0,check:0,cash:0};}
+function _bonusAdd(a,b){BONUS_SUM_KEYS.forEach(k=>{a[k]=_c2(a[k]+((b&&b[k])||0));});return a;}
+// The bonus table for a report's data (o.acct: the accountant file's data from _acctData).
+// Returns null when no one in it has a bonus this run.
+function _bonusModel(data,o){
+  o=o||{};const acct=!!o.acct;
+  const hidden=new Set(acct||o.showAll?[]:bonusHiddenIds());
+  const ents=[],hiddenEnts=[],all=_bonusZero();
+  let anyEnv=false,anyCheck=false;
+  (data||[]).forEach(d=>{
+    const people=[];
+    d.rows.forEach(r=>{
+      const x=acct?_acctBonusLinesFor(r):_bonusLinesFor(r,o);if(!x)return;
+      const name=acct?r._acct.name:(o.nameFn?o.nameFn(r):r._empName);
+      people.push(Object.assign({r,name},x));
+    });
+    if(!people.length)return;
+    const tot=_bonusZero();people.forEach(p=>p.lines.forEach(l=>_bonusAdd(tot,l)));
+    if(hidden.has(d.entityId)){hiddenEnts.push({entityId:d.entityId,entityName:d.entityName,vals:tot});return;}
+    people.forEach(p=>{if(p.envelope>0)anyEnv=true;if(p.lines.some(l=>Math.abs(l.check)>=0.005))anyCheck=true;});
+    const isEx=r=>!acct&&_reportIsExec(r);
+    const groups=[['EMPLOYEES',people.filter(p=>!_reportIsMgmt(p.r))],['MANAGEMENT',people.filter(p=>_reportIsMgmt(p.r)&&!isEx(p.r))],['EXECUTIVE',people.filter(p=>isEx(p.r))]]
+      .filter(g=>g[1].length).map(([g,list])=>{const v=_bonusZero();list.forEach(p=>p.lines.forEach(l=>_bonusAdd(v,l)));return{g,people:list,vals:v};});
+    ents.push({entityId:d.entityId,entityName:d.entityName,pal:_paletteForEntity(entities.find(e=>e.id===d.entityId)),groups,vals:tot});
+    _bonusAdd(all,tot);
+  });
+  if(!ents.length&&!hiddenEnts.length)return null;
+  const pay=_bonusZero(),paid=_bonusZero();
+  (data||[]).forEach(d=>d.rows.forEach(r=>{
+    if(acct){const a=r._acct;if(!a)return;const g=_c2((a.gross||0)-(a.bonus||0));_bonusAdd(pay,{amount:g,deposit:g});return;}
+    const b=r._breakdown||{},p=payParts(b);
+    _bonusAdd(pay,o.foldCheck?{amount:b.actualFinal||0,deposit:_c2(p.deposit+p.contract),cash:p.cash}:{amount:b.actualFinal||0,deposit:p.deposit,check:p.contract,cash:p.cash});
+  }));
+  if(!acct&&!o.foldCheck&&Math.abs(pay.check)>=0.005)anyCheck=true;
+  _bonusAdd(_bonusAdd(_bonusAdd(paid,pay),all),hiddenEnts.reduce((a,h)=>_bonusAdd(a,h.vals),_bonusZero()));
+  const summary=acct
+    ?[{key:'pay',label:'PAY — GROSS TOTAL ABOVE',vals:pay},{key:'bonus',label:'BONUSES',vals:all},{key:'paid',label:'TOTAL DEPOSITS — PAY + BONUSES',vals:paid}]
+    :[{key:'pay',label:'PAY — MAIN TABLE',vals:pay},{key:'bonus',label:'BONUSES',vals:all}]
+      .concat(hiddenEnts.map(h=>({key:'hidden',label:'BONUSES NOT SHOWN — '+String(h.entityName||'').toUpperCase(),vals:h.vals})))
+      .concat([{key:'paid',label:'PAID — PAY + BONUSES',vals:paid}]);
+  const cols=acct?['employee','type','note','amount']
+    :['employee','paidBy','type','note','amount','deposit'].concat(anyCheck?['check']:[],['cash'],anyEnv?['envelope']:[]);
+  return{acct,cols,ents,hiddenEnts,all,pay,paid,summary};
+}
+function _bonusGroupLabel(g){return g==='EMPLOYEES'?'Employees bonuses':g==='MANAGEMENT'?'Management bonuses':'Executive bonuses';}
+// The table's rows in order, for every writer.
+function _bonusFlatRows(m){
+  const rows=[];
+  rows.push({kind:'heading',text:m.acct?'BONUSES — PAID BY DEPOSIT, ON TOP OF THE GROSS TOTALS ABOVE':'BONUSES — PAID ON TOP OF THE PAY IN THE MAIN TABLE'});
+  m.ents.forEach(e=>{
+    const NAME=String(e.entityName||'').toUpperCase();
+    rows.push({kind:'band',text:NAME,pal:e.pal,entityId:e.entityId});
+    e.groups.forEach(g=>{
+      if(!m.acct||e.groups.length>1)rows.push({kind:'group',text:g.g,pal:e.pal,entityId:e.entityId});
+      g.people.forEach(p=>p.lines.forEach((l,li)=>rows.push({kind:'data',pal:e.pal,entityId:e.entityId,adj:!!l.adj,cells:Object.assign({},l,{employee:li===0?p.name:'',envelope:li===0?p.envelope:0})})));
+      rows.push({kind:'subtotal',label:_bonusGroupLabel(g.g),vals:g.vals,pal:e.pal,entityId:e.entityId});
+    });
+    rows.push({kind:'enttotal',label:NAME+' BONUSES',vals:e.vals,pal:e.pal,entityId:e.entityId});
+  });
+  if(m.ents.length>1)rows.push({kind:'grand',label:'ALL BONUSES',vals:m.all});
+  m.hiddenEnts.forEach(h=>rows.push({kind:'note',text:String(h.entityName||'').toUpperCase()+': bonuses of '+_fmtUsd(h.vals.amount)+' are paid but not listed in this report (Payroll report · Bonuses hidden for).'}));
+  rows.push({kind:'blank'});
+  m.summary.forEach(s=>rows.push({kind:'sum',key:s.key,label:s.label,vals:s.vals}));
+  return rows;
+}
+function _bonusCellText(k,v){
+  if(!BONUS_COL_DEFS[k][3])return v==null?'':String(v);
+  return Math.abs(v||0)<0.005?'':_fmtUsd(v);
+}
+// Excel. ws: the sheet; o.colOf: key -> 1-based column; o.n: columns to span; o.payRefs: key ->
+// cell reference of the main table's figures (PAY reads them live); o.refSheet: that sheet's name.
+function _writeBonusXl(ws,m,o){
+  const cols=m.cols,n=o.n,colOf=o.colOf,RC=REPORT_COLORS,F=_fc12Fill;
+  const font=x=>Object.assign({name:'Arial',size:10},x||{});
+  const rule={style:'thin',color:{argb:RC.rule}},heavy={style:'medium',color:{argb:RC.dark}};
+  const NUMK=BONUS_SUM_KEYS.filter(k=>cols.includes(k));
+  const L=k=>_xlCol(colOf[k]-1);
+  const full=(text,fill,f,x)=>{
+    const r=ws.addRow([]);r.getCell(1).value=text;
+    for(let ci=1;ci<=n;ci++){const c=r.getCell(ci);c.fill=F(fill);if(x&&x.border)c.border=x.border;}
+    r.getCell(1).font=font(f);r.getCell(1).alignment={horizontal:(x&&x.align)||'center',vertical:'middle'};
+    ws.mergeCells(r.number,1,r.number,n);if(x&&x.height)r.height=x.height;return r;
+  };
+  const style=(r,fill,f,x)=>{for(let ci=1;ci<=n;ci++){const c=r.getCell(ci);c.fill=F(fill);c.font=font(f);c.border=(x&&x.border)||{bottom:rule};}
+    cols.forEach(k=>{r.getCell(colOf[k]).alignment={horizontal:BONUS_COL_DEFS[k][3]?'right':'left',vertical:'middle'};});};
+  const totRow=(label,vals,f,fill,fx)=>{
+    const r=ws.addRow([]);r.getCell(colOf.employee).value=label;
+    NUMK.forEach(k=>{const c=r.getCell(colOf[k]);const fm=f(k,r.number);c.value=fm==null?_c2(vals[k]):{formula:fm,result:_c2(vals[k])};c.numFmt=(fx&&fx.keep0)?XL_FMT_MONEY:XL_FMT_MONEY_BLANK0;});
+    style(r,fill,Object.assign({bold:true},fx&&fx.font),fx);
+    if(fx&&fx.color)for(let ci=1;ci<=n;ci++)r.getCell(ci).font=font({bold:true,color:{argb:fx.color}});
+    return r;
+  };
+  let first=0,last=0,subs=[],entRows=[],grandRow=0;const sumRows={};
+  _bonusFlatRows(m).forEach(x=>{
+    if(x.kind==='heading'){full(x.text,RC.dark,{bold:true,size:12,color:{argb:RC.white}},{height:22});
+      const h=ws.addRow([]);cols.forEach(k=>{const c=h.getCell(colOf[k]);c.value=BONUS_COL_DEFS[k][0];});
+      style(h,RC.white,{bold:true},{border:{bottom:heavy}});}
+    else if(x.kind==='band')full(x.text,_bandOf(x.pal),{bold:true,size:12,color:{argb:RC.white}},{height:20});
+    else if(x.kind==='group'){full(x.text,RC.white,{bold:true,color:{argb:_bandOf(x.pal)}},{border:{bottom:{style:'medium',color:{argb:_bandOf(x.pal)}}}});first=0;last=0;}
+    else if(x.kind==='note')full(x.text,RC.white,{italic:true,size:9,color:{argb:'FF555555'}},{align:'left'});
+    else if(x.kind==='blank')ws.addRow([]);
+    else if(x.kind==='data'){
+      const r=ws.addRow([]);
+      cols.forEach(k=>{const c=r.getCell(colOf[k]),v=x.cells[k];if(BONUS_COL_DEFS[k][3]){c.value=_c2(v);c.numFmt=XL_FMT_MONEY_BLANK0;}else c.value=v==null?'':String(v);});
+      style(r,x.pal.body,{italic:!!x.adj});if(colOf.employee)r.getCell(colOf.employee).font=font({bold:true});
+      if(!first)first=r.number;last=r.number;
+    }else if(x.kind==='subtotal'){
+      const a=first||0,b=last||0;
+      subs.push(totRow(x.label,x.vals,k=>a?'SUM('+L(k)+a+':'+L(k)+b+')':'0',RC.sub).number);first=0;last=0;
+    }else if(x.kind==='enttotal'){
+      const s=subs.slice();subs=[];
+      entRows.push(totRow(x.label,x.vals,k=>'SUM('+s.map(i=>L(k)+i).join(',')+')',RC.tot,{border:{top:heavy,bottom:heavy}}).number);
+    }else if(x.kind==='grand'){
+      grandRow=totRow(x.label,x.vals,k=>'SUM('+entRows.map(i=>L(k)+i).join(',')+')',RC.tot,{border:{top:heavy,bottom:heavy}}).number;
+    }else if(x.kind==='sum'){
+      const bonusAt=grandRow||entRows[0]||0;
+      const f=(k,rn)=>{
+        if(x.key==='pay')return(o.payRefs&&o.payRefs[k])?o.payRefs[k]:null;
+        if(x.key==='bonus')return bonusAt?L(k)+bonusAt:null;
+        if(x.key==='hidden')return null;
+        const parts=Object.keys(sumRows).flatMap(key=>sumRows[key]).map(i=>L(k)+i);
+        return parts.length?'SUM('+parts.join(',')+')':null;
+      };
+      const r=totRow(x.label,x.vals,f,x.key==='paid'?RC.grand:RC.sub,x.key==='paid'?{keep0:true,color:RC.white,border:{top:heavy,bottom:heavy}}:{keep0:true});
+      if(x.key!=='paid')(sumRows[x.key]=sumRows[x.key]||[]).push(r.number);
+    }
+  });
+  return{grandRow:grandRow||entRows[0]||0};
+}
+// PDF: one table. o.newPage starts it on a new page; o.startY otherwise.
+function _writeBonusPdf(doc,m,o){
+  o=o||{};const cols=m.cols,n=cols.length,RC=REPORT_COLORS,rgb=_argbToRgbTriplet;
+  const M=30,pageW=doc.internal.pageSize.getWidth(),avail=pageW-2*M;
+  const ws=cols.map(k=>BONUS_COL_DEFS[k][2]),sumW=ws.reduce((a,b)=>a+b,0),colW=ws.map(w=>w*avail/sumW); // the page's width
+  const tableW=colW.reduce((a,b)=>a+b,0);
+  const FS=9,PAD=3.2,dark=rgb(RC.dark),white=[255,255,255],ruleC=rgb(RC.rule);
+  const alignOf=i=>BONUS_COL_DEFS[cols[i]][3]?'right':'left';
+  const columnStyles={};colW.forEach((w,i)=>{columnStyles[i]={cellWidth:w,halign:alignOf(i)};});
+  const firstNum=cols.findIndex(k=>BONUS_COL_DEFS[k][3]);
+  const totRow=(label,vals,st,keep0)=>{
+    const row=[{content:label,colSpan:Math.max(1,firstNum),styles:Object.assign({fontStyle:'bold',halign:'left'},st)}];
+    cols.slice(firstNum).forEach(k=>row.push({content:BONUS_SUM_KEYS.includes(k)&&(keep0||Math.abs(vals[k]||0)>=0.005)?_fmtUsd(vals[k]||0):'',styles:Object.assign({fontStyle:'bold',halign:'right'},st)}));
+    return row;
+  };
+  const body=[];
+  _bonusFlatRows(m).forEach(x=>{
+    if(x.kind==='heading')body.push([{content:x.text,colSpan:n,styles:{fillColor:dark,textColor:white,fontStyle:'bold',halign:'center',fontSize:FS+2}}]);
+    else if(x.kind==='band')body.push([{content:x.text,colSpan:n,styles:{fillColor:rgb(_bandOf(x.pal)),textColor:white,fontStyle:'bold',halign:'center',fontSize:FS+2}}]);
+    else if(x.kind==='group')body.push([{content:x.text,colSpan:n,styles:{fillColor:white,textColor:rgb(_bandOf(x.pal)),fontStyle:'bold',halign:'center',lineColor:rgb(_bandOf(x.pal)),lineWidth:{bottom:1.2}}}]);
+    else if(x.kind==='note')body.push([{content:x.text,colSpan:n,styles:{fontStyle:'italic',fontSize:7.5,textColor:[85,85,85]}}]);
+    else if(x.kind==='blank')body.push([{content:'',colSpan:n,styles:{minCellHeight:8,cellPadding:0}}]);
+    else if(x.kind==='data')body.push(cols.map((k,i)=>({content:_bonusCellText(k,x.cells[k]),styles:{fillColor:rgb(x.pal.body),halign:alignOf(i),fontStyle:k==='employee'?'bold':(x.adj?'italic':'normal'),lineColor:ruleC,lineWidth:{bottom:0.5}}})));
+    else if(x.kind==='subtotal')body.push(totRow(x.label,x.vals,{fillColor:rgb(RC.sub)}));
+    else if(x.kind==='enttotal'||x.kind==='grand')body.push(totRow(x.label,x.vals,{fillColor:rgb(RC.tot),lineColor:dark,lineWidth:{top:1.2,bottom:1.2}}));
+    else if(x.kind==='sum')body.push(totRow(x.label,x.vals,x.key==='paid'?{fillColor:dark,textColor:white}:{fillColor:rgb(RC.sub)},true));
+  });
+  if(o.newPage)doc.addPage();
+  doc.autoTable({head:[cols.map(k=>BONUS_COL_DEFS[k][0])],body,startY:o.newPage?REPORT_PDF_TOP:(o.startY||REPORT_PDF_TOP),theme:'plain',
+    styles:{font:'helvetica',fontSize:FS,cellPadding:PAD,textColor:dark,lineWidth:0,overflow:'linebreak',valign:'middle'},
+    headStyles:{fillColor:white,textColor:dark,fontStyle:'bold',lineColor:dark,lineWidth:{bottom:1.4}},
+    columnStyles,tableWidth:tableW,showHead:'everyPage',rowPageBreak:'avoid',margin:{left:M,right:M,top:REPORT_PDF_TOP,bottom:M},
+    didParseCell(h){if(h.section==='head')h.cell.styles.halign=alignOf(h.column.index);}});
+}
+// The on-screen preview of the same table (the fc13 table's model shape).
+function _bonusPreviewModel(m){
+  const cols=m.cols,n=cols.length,RC=REPORT_COLORS,css=a=>'#'+(a||'FFFFFFFF').slice(2),fill=v=>new Array(n).fill(v);
+  const tip='Bonuses are set in the Bonuses panel on the Payroll tab';
+  const rows=[];
+  const tot=(kind,label,vals,bg,fg,keep0)=>{const cells=cols.map(k=>k==='employee'?label:(BONUS_SUM_KEYS.includes(k)&&(keep0||Math.abs(vals[k]||0)>=0.005)?_fmtUsd(vals[k]||0):''));rows.push({kind,cells,bgs:fill(bg),fgs:fg?fill(fg):null,tips:fill('Auto-calculated')});};
+  _bonusFlatRows(m).forEach(x=>{
+    if(x.kind==='heading'){rows.push({kind:'band',cells:[x.text],bgs:['#111111'],fgs:['#FFFFFF'],tips:[tip]});rows.push({kind:'hdr',cells:cols.map(k=>BONUS_COL_DEFS[k][0]),bgs:fill('#FFFFFF'),tips:fill('Auto-calculated')});}
+    else if(x.kind==='band')rows.push({kind:'band',entityId:x.entityId,cells:[x.text],bgs:[css(_bandOf(x.pal))],fgs:['#FFFFFF'],tips:[tip]});
+    else if(x.kind==='group')rows.push({kind:'group',entityId:x.entityId,cells:[x.text],bgs:['#FFFFFF'],fgs:[css(_bandOf(x.pal))],tips:['Employee, Management or Executive is set per person in the Employee Register']});
+    else if(x.kind==='note')rows.push({kind:'note',cells:[x.text],bgs:[''],tips:['']});
+    else if(x.kind==='blank')rows.push({kind:'blank',cells:[''],bgs:[''],tips:['']});
+    else if(x.kind==='data')rows.push({kind:'data',entityId:x.entityId,cells:cols.map(k=>_bonusCellText(k,x.cells[k])),bgs:fill(css(x.pal.body)),tips:fill(tip)});
+    else if(x.kind==='subtotal')tot('subtotal',x.label,x.vals,css(RC.sub));
+    else if(x.kind==='enttotal'||x.kind==='grand')tot('enttotal',x.label,x.vals,css(RC.tot));
+    else if(x.kind==='sum')tot(x.key==='paid'?'grand':'subtotal',x.label,x.vals,x.key==='paid'?'#111111':css(RC.sub),x.key==='paid'?'#FFFFFF':null,true);
+  });
+  return{v:112,bonus:true,headers:cols.map(k=>BONUS_COL_DEFS[k][0]),numCols:cols.map((k,i)=>BONUS_COL_DEFS[k][3]?i:-1).filter(i=>i>=0),colW:cols.map(k=>BONUS_COL_DEFS[k][1]),labelCol:0,boldCols:[0],centerCols:[],rows};
+}
+// The payroll report's bonus model for the current scope (the same rows the main table has).
+function _reportBonusModel(data,spec){
+  spec=spec||_columnsFor('combined');
+  const C=spec.cols||{};
+  return _bonusModel(data,{foldCheck:C.contract==null,nameFn:r=>_cellText(spec.rowFn(r)[C.employee])});
+}
+// The main table's all-entity figures as cell references, for PAY on the bonus table.
+function _mainPayRefs(sheet,spec,rowNum){
+  if(!rowNum)return null;
+  const C=spec.cols||{},q="'"+String(sheet).replace(/'/g,"''")+"'!",ref=c=>c==null?null:q+_xlCol(c)+rowNum;
+  return{amount:ref(C.total),deposit:ref(C.deposit),check:C.contract!=null?ref(C.contract):null,cash:ref(C.cash)};
+}
 function _collectReportData(){
   const data=_collectExportData();
   const recs=_registerRecords().filter(r=>r&&rosterActive[r.id]!==false&&payrollRptChoice(r)==='Always');
@@ -12165,7 +12868,7 @@ function acctBlockers(data){
 // Gross Total ties to the payroll report's Deposit to the cent (shown in the tool, not printed).
 const ACCT_COLS=[
   ['name','Employee',24,140],['type','Employment Type',16,88],['reg','Regular Hours',10,58],['ot','Overtime Hours',10,60],
-  ['rate','Rate',9,52],['salary','Salary',12,66],['bonus','Bonus',10,58],['gross','Gross Total',13,74],['note','Notes',44,210]
+  ['rate','Rate',9,52],['salary','Salary',12,66],['gross','Gross Total',13,74],['note','Notes',50,240] // FC-00112: bonuses are in their own table below
 ];
 const AC={};ACCT_COLS.forEach((c,i)=>{AC[c[0]]=i;});
 const ACCT_DEPOSIT_METHODS=['deposit','both','exec'];
@@ -12223,16 +12926,16 @@ function _acctLine(r){
   const pay=hourly?roundDeposit((reg+1.5*ot)*rate):salary;
   const gross=Math.round((pay+bonus)*100)/100;
   const type=rec?_normAcctType(rec.acct_type):'';
-  const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].concat(_acctBonusNotes(r._entityId,r._empName)).filter(Boolean).join(' · '); // FC-00108: permanent · this week · bonus
-  return{name:(rec&&rec.acct_name)||_savedNameFor(r._entityId,r._empName),type,reg,ot,rate,salary,bonus,gross,deposit:dep,note,hourly,
+  const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].filter(Boolean).join(' · '); // FC-00108: permanent · this week (FC-00112: a bonus's note is in the bonus table)
+  return{name:(rec&&rec.acct_name)||_savedNameFor(r._entityId,r._empName),type,reg,ot,rate,salary,bonus,gross,payGross:pay,deposit:dep,note,hourly,
     noRate:hourly&&!(rate>0),kind:hourly?'hourly':(m==='both'&&!ao?'split':'salary'),rounding:r.rounding,acctOverride:ao?b.acctOverride:null};
 }
 // FC-00092: a $0 line for someone set to Always who has no line this week.
 function _acctZeroLine(r){
   const rec=_acctRec(r._entityId,r._empName);
   const type=rec?_normAcctType(rec.acct_type):'';
-  const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].concat(_acctBonusNotes(r._entityId,r._empName)).filter(Boolean).join(' · '); // FC-00108: permanent · this week · bonus
-  return{name:(rec&&rec.acct_name)||_savedNameFor(r._entityId,r._empName),type,reg:0,ot:0,rate:0,salary:0,bonus:0,gross:0,deposit:0,note,hourly:false,
+  const note=[rec?String(rec.acct_note||''):'',getAcctWeekNote(r._entityId,r._empName)].filter(Boolean).join(' · '); // FC-00108; FC-00112
+  return{name:(rec&&rec.acct_name)||_savedNameFor(r._entityId,r._empName),type,reg:0,ot:0,rate:0,salary:0,bonus:0,gross:0,payGross:0,deposit:0,note,hourly:false,
     noRate:false,kind:'zero',zero:true,rounding:0};
 }
 // FC-00092: a row for someone set to Always who is not in this week's payroll at all (an hourly
@@ -12287,22 +12990,21 @@ function _acctSpecInner(){
     hidden:[],
     cols:{employee:AC.name,acctType:AC.type,total:AC.gross},
     labelCol:AC.name,
-    numCols:[AC.reg,AC.ot,AC.rate,AC.salary,AC.bonus,AC.gross],
-    datesLine:_acctDatesLine(),
+    numCols:[AC.reg,AC.ot,AC.rate,AC.salary,AC.gross],
+    datesLine:payDatesShown('acct')?_acctDatesLine():'', // FC-00113
     noNotes:true,
     // FC-00092: a $0 line (Always) prints its Gross Total as $0.00, not blank.
-    rowFn:r=>{const a=r._acct||_acctLine(r);return[a.name,a.type,num(a.reg),num(a.ot),num(a.rate,true),num(a.salary,true),num(a.bonus,true),a.zero?_numCell(0,XL_FMT_MONEY,_fmtUsd(0)):num(a.gross,true),a.note];},
+    rowFn:r=>{const a=r._acct||_acctLine(r);return[a.name,a.type,num(a.reg),num(a.ot),num(a.rate,true),num(a.salary,true),a.zero?_numCell(0,XL_FMT_MONEY,_fmtUsd(0)):num(a.payGross,true),a.note];},
     fx:(r,n)=>{
       const a=r._acct||_acctLine(r);
-      const f=a.hourly?'ROUND('+_fxPay('('+L('reg')+n+'+1.5*'+L('ot')+n+')',L('rate')+n,2)+'+'+L('bonus')+n+',2)':'ROUND('+L('salary')+n+'+'+L('bonus')+n+',2)';
-      return{[AC.gross]:{f,r:a.gross,fmt:a.zero?XL_FMT_MONEY:XL_FMT_MONEY_BLANK0}};
+      const f=a.hourly?_fxPay('('+L('reg')+n+'+1.5*'+L('ot')+n+')',L('rate')+n,2):'ROUND('+L('salary')+n+',2)'; // FC-00112: the pay; bonuses are below
+      return{[AC.gross]:{f,r:a.payGross,fmt:a.zero?XL_FMT_MONEY:XL_FMT_MONEY_BLANK0}};
     },
     totals:[
       {col:AC.reg,key:'reg',val:r=>r._acct.reg,hours:true,blankZero:true},
       {col:AC.ot,key:'ot',val:r=>r._acct.ot,hours:true,blankZero:true},
       {col:AC.salary,key:'salary',val:r=>r._acct.salary,blankZero:true},
-      {col:AC.bonus,key:'bonus',val:r=>r._acct.bonus,blankZero:true},
-      {col:AC.gross,key:'gross',val:r=>r._acct.gross,blankZero:true}
+      {col:AC.gross,key:'gross',val:r=>r._acct.payGross,blankZero:true}
     ]
   };
 }
@@ -12314,8 +13016,8 @@ function acctSelfCheck(data){
   data=data||_acctData();
   const problems=[],noteWarnings=[],c2=v=>Math.round((v||0)*100)/100;
   const spec=_acctSpec(),m=_reportModel(spec,data,{noNotes:true});
-  const G=AC.gross,cols=['reg','ot','salary','bonus','gross'];
-  const printed=r=>{const a=r._acct;return{reg:c2(a.reg),ot:c2(a.ot),rate:c2(a.rate),salary:c2(a.salary),bonus:c2(a.bonus),gross:c2(a.gross)};};
+  const G=AC.gross,cols=['reg','ot','salary','gross'];
+  const printed=r=>{const a=r._acct;return{reg:c2(a.reg),ot:c2(a.ot),rate:c2(a.rate),salary:c2(a.salary),gross:c2(a.payGross)};}; // FC-00112
   let rows=[],subs=[],ents=[];
   const sumOf=(list,k)=>c2(list.reduce((s,x)=>s+(x[k]||0),0));
   const cmp=(label,want,got)=>{cols.forEach(k=>{if(Math.abs((want[k]||0)-(got[k]||0))>=0.005)problems.push(label+': '+ACCT_COLS[AC[k]][1]+' '+(got[k]||0).toFixed(2)+' should be '+(want[k]||0).toFixed(2));});};
@@ -12323,16 +13025,25 @@ function acctSelfCheck(data){
   m.rows.forEach(x=>{
     if(x.kind==='data'){
       const p=printed(x.src),a=x.src._acct;
-      const hand=a.hourly?c2(c2((p.reg+1.5*p.ot)*p.rate)+p.bonus):c2(p.salary+p.bonus);
+      const hand=a.hourly?c2((p.reg+1.5*p.ot)*p.rate):c2(p.salary);
       if(Math.abs(hand-p.gross)>=0.005)problems.push(a.name+' ('+(entities.find(e=>e.id===x.entityId)||{}).name+'): Gross Total '+_fmtUsd(p.gross)+', but its own columns give '+_fmtUsd(hand));
       if(a.note&&ACCT_PROCESS_WORDS.test(a.note))noteWarnings.push(a.name+'\'s note mentions "'+(a.note.match(ACCT_PROCESS_WORDS)||[''])[0]+'"');
       rows.push(p);
-    }else if(x.kind==='subtotal'){const v=valsOf(x);cmp(x.cells[LC_ACCT()]||'Subtotal',{reg:sumOf(rows,'reg'),ot:sumOf(rows,'ot'),salary:sumOf(rows,'salary'),bonus:sumOf(rows,'bonus'),gross:sumOf(rows,'gross')},v);subs.push(v);rows=[];}
-    else if(x.kind==='enttotal'){const v=valsOf(x);cmp(x.cells[LC_ACCT()],{reg:sumOf(subs,'reg'),ot:sumOf(subs,'ot'),salary:sumOf(subs,'salary'),bonus:sumOf(subs,'bonus'),gross:sumOf(subs,'gross')},v);ents.push(v);subs=[];}
-    else if(x.kind==='grand'){const v=valsOf(x);cmp('Grand total',{reg:sumOf(ents,'reg'),ot:sumOf(ents,'ot'),salary:sumOf(ents,'salary'),bonus:sumOf(ents,'bonus'),gross:sumOf(ents,'gross')},v);}
+    }else if(x.kind==='subtotal'){const v=valsOf(x);cmp(x.cells[LC_ACCT()]||'Subtotal',{reg:sumOf(rows,'reg'),ot:sumOf(rows,'ot'),salary:sumOf(rows,'salary'),gross:sumOf(rows,'gross')},v);subs.push(v);rows=[];}
+    else if(x.kind==='enttotal'){const v=valsOf(x);cmp(x.cells[LC_ACCT()],{reg:sumOf(subs,'reg'),ot:sumOf(subs,'ot'),salary:sumOf(subs,'salary'),gross:sumOf(subs,'gross')},v);ents.push(v);subs=[];}
+    else if(x.kind==='grand'){const v=valsOf(x);cmp('Grand total',{reg:sumOf(ents,'reg'),ot:sumOf(ents,'ot'),salary:sumOf(ents,'salary'),gross:sumOf(ents,'gross')},v);}
   });
+  // FC-00112: the bonus table below: its lines add up, and pay + bonuses = every deposit on the file.
+  const bm=_bonusModel(data,{acct:true});
+  if(bm){
+    const lines=c2(bm.ents.reduce((a,e)=>a+e.groups.reduce((b,g)=>b+g.people.reduce((c,p)=>c+p.lines.reduce((d,l)=>d+l.amount,0),0),0),0));
+    if(Math.abs(lines-bm.all.amount)>=0.005)problems.push('Bonuses: the lines add up to '+_fmtUsd(lines)+', the total says '+_fmtUsd(bm.all.amount));
+    const dep=c2(data.reduce((a,d)=>a+d.rows.reduce((b,r)=>b+(r._acct?r._acct.gross:0),0),0));
+    if(Math.abs(c2(bm.pay.amount+bm.all.amount)-dep)>=0.005)problems.push('Pay + bonuses is '+_fmtUsd(c2(bm.pay.amount+bm.all.amount))+', the deposits are '+_fmtUsd(dep));
+  }
   // The tool's own words on the file: the title, the dates line, the headings and the row labels.
   const own=[_acctTitle(),spec.datesLine].concat(spec.headers,m.rows.filter(x=>x.kind!=='data').map(x=>x.text||x.cells&&x.cells[AC.name]||''));
+  if(bm)_bonusFlatRows(bm).filter(x=>x.kind!=='data').forEach(x=>own.push(x.text||x.label||''));bm&&bm.cols.forEach(k=>own.push(BONUS_COL_DEFS[k][0]));
   own.forEach(t=>{if(t&&ACCT_PROCESS_WORDS.test(t))problems.push('The file would say "'+t+'"');});
   void G;
   return{ok:!problems.length,problems,noteWarnings};
@@ -12382,7 +13093,9 @@ async function exportAccountantFile(){
   const wb=_xlFormulaWorkbook();
   const ws=wb.addWorksheet('Accountant');
   const title=ws.addRow([_acctTitle()]);title.height=26;
-  _writeReportXl(ws,_acctSpec(),data,title);
+  const spec=_acctSpec(),at=_writeReportXl(ws,spec,data,title);
+  const bm=_bonusModel(data,{acct:true}); // FC-00112: the deposit bonuses, below, in the same columns
+  if(bm){ws.addRow([]);_writeBonusXl(ws,bm,{n:ACCT_COLS.length,colOf:{employee:AC.name+1,type:AC.type+1,amount:AC.gross+1,note:AC.note+1},payRefs:_mainPayRefs(ws.name||'Accountant',spec,at&&at.allRow)});}
   const fname=_fileStem()+'_AccountantFile.xlsx';
   downloadBlob(await _xlBuffer(wb),fname);
   if(!_dlCapture)showToast('Exported '+fname,'ok');
@@ -12397,7 +13110,8 @@ async function exportAccountantPdf(){
   const {jsPDF}=window.jspdf;
   const doc=new jsPDF({unit:'pt',format:'letter',orientation:'landscape'});
   _writeReportPdf(doc,_acctSpec(),data,REPORT_PDF_TOP);
-  _pdfHeadingEveryPage(doc,_acctTitle(),_acctDatesLine()); // FC-00082
+  const bm=_bonusModel(data,{acct:true});if(bm)_writeBonusPdf(doc,bm,{newPage:true}); // FC-00112: on its own page, like the entities
+  _pdfHeadingEveryPage(doc,_acctTitle(),payDatesShown('acct')?_acctDatesLine():''); // FC-00082; FC-00113
   _savePdf(doc,_fileStem()+'_AccountantFile.pdf');
 }
 // FC-00093: the card's reasons, short ("2 deposit people have no employment type — fix on the
@@ -12522,7 +13236,7 @@ function _writeReportXl(ws,spec,data,title){
   const align=ci=>({horizontal:ci===typeCi?'center':(spec.numCols.indexOf(ci-1)>=0?'right':'left'),vertical:'middle'});
   title.getCell(1).font=font({bold:true,size:15});title.getCell(1).alignment={horizontal:'center'};
   ws.mergeCells(title.number,1,title.number,n);
-  const pdl=spec.datesLine!=null?spec.datesLine:_payDatesLine(); // FC-00081: the accountant file has its own
+  const pdl=spec.datesLine!=null?spec.datesLine:_reportDatesLine(); // FC-00081: the accountant file has its own; FC-00113: may be off
   const dr=ws.addRow(pdl?[pdl]:[]);
   if(pdl){dr.getCell(1).font=font({size:11,bold:true});dr.getCell(1).alignment={horizontal:'center'};ws.mergeCells(dr.number,1,dr.number,n);}
   const hdr=ws.addRow(spec.headers);
@@ -12530,7 +13244,7 @@ function _writeReportXl(ws,spec,data,title){
   hdr.height=18;
   const m=_reportModel(spec,data,{noNotes:!!spec.noNotes});
   let first=0,last=0,subNums=[],entNums=[],lastRow=hdr;
-  const grpNums={EMPLOYEES:[],MANAGEMENT:[]},pendGrand=[];let prevKind=''; // FC-00110
+  const grpNums={EMPLOYEES:[],MANAGEMENT:[]},pendGrand=[];let prevKind='',grandNum=0; // FC-00110
   const full=(text,o)=>{
     const r=ws.addRow([text]);
     for(let ci=1;ci<=n;ci++){const c=r.getCell(ci);c.fill=F(o.fill);if(o.border)c.border=o.border;}
@@ -12604,6 +13318,7 @@ function _writeReportXl(ws,spec,data,title){
       if(prevKind!=='grandx')ws.addRow([]);
       lastRow=totalsRow(x,[RC.grand,RC.cashTot],L=>'SUM('+ents.map(k=>L+k).join(',')+')',{size:11,color:RC.white,border:{top:heavy,bottom:heavy}});
       lastRow.height=20;
+      grandNum=lastRow.number; // FC-00112
     }
     prevKind=x.kind;
   });
@@ -12623,7 +13338,37 @@ function _writeReportXl(ws,spec,data,title){
   ws.pageSetup=Object.assign(ws.pageSetup||{},{paperSize:1,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'1:'+hdr.number,horizontalCentered:true,margins:{left:0.4,right:0.4,top:0.35,bottom:0.45,header:0.2,footer:0.2}});
   ws.headerFooter=Object.assign(ws.headerFooter||{},{oddFooter:'&C&"Arial,Regular"&8Page &P of &N'});
   ws.views=[{state:'frozen',ySplit:hdr.number}];
+  return{allRow:grandNum||(entNums.length===1?entNums[0]:0)}; // FC-00112: where the all-entity totals are
 }
+// FC-00112: the Bonuses sheet, right after the Report sheet; a line under the report points to it.
+function _writeBonusSheet(ewb,ws,bm,spec,at,titleText){
+  ws.addRow([]);
+  const nr=ws.addRow(['Bonuses ('+_fmtUsd(bm.all.amount)+(bm.hiddenEnts.length?', plus '+_fmtUsd(bm.hiddenEnts.reduce((a,h)=>a+h.vals.amount,0))+' not listed':'')+') are on the Bonuses sheet, not in the figures above.']);
+  nr.getCell(1).font={name:'Arial',italic:true,size:10};
+  const bws=ewb.addWorksheet('Bonuses');
+  try{bws.orderNo=(ws.orderNo||0)+0.5;}catch(_){}
+  const n=bm.cols.length;
+  const t=bws.addRow([titleText]);t.getCell(1).font={name:'Arial',bold:true,size:15};t.getCell(1).alignment={horizontal:'center'};t.height=26;bws.mergeCells(t.number,1,t.number,n);
+  const pdl=_reportDatesLine();
+  if(pdl){const d=bws.addRow([pdl]);d.getCell(1).font={name:'Arial',bold:true,size:11};d.getCell(1).alignment={horizontal:'center'};bws.mergeCells(d.number,1,d.number,n);}
+  const colOf={};bm.cols.forEach((k,i)=>{colOf[k]=i+1;});
+  _writeBonusXl(bws,bm,{n,colOf,payRefs:_mainPayRefs(ws.name||'Report',spec,at&&at.allRow)});
+  bm.cols.forEach((k,i)=>{bws.getColumn(i+1).width=BONUS_COL_DEFS[k][1];});
+  bws.pageSetup=Object.assign(bws.pageSetup||{},{paperSize:1,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.4,right:0.4,top:0.35,bottom:0.45,header:0.2,footer:0.2}});
+  bws.headerFooter=Object.assign(bws.headerFooter||{},{oddFooter:'&C&"Arial,Regular"&8Page &P of &N'});
+  return bws;
+}
+// FC-00113: the pay-date line under a payroll report's title, unless turned off (Tool Settings:
+// "Payroll report · Pay-date line" and "Accountant file · Pay-date line", Show or Hide).
+TOOL_SETTING_DEFAULTS.reportPayDates='Show';TOOL_SETTING_LABELS.reportPayDates='Payroll report · Pay-date line';
+TOOL_SETTING_DEFAULTS.acctPayDates='Show';TOOL_SETTING_LABELS.acctPayDates='Accountant file · Pay-date line';
+function payDatesShown(which){return getToolSetting(which==='acct'?'acctPayDates':'reportPayDates')!=='Hide';}
+function setPayDatesShown(which,on){
+  const ch=setToolSetting(which==='acct'?'acctPayDates':'reportPayDates',on?'Show':'Hide','payroll');
+  if(ch&&!_simulating){renderFc00013PreviewPanel();renderDownloadsPanel();}
+  return ch;
+}
+function _reportDatesLine(){return payDatesShown('report')?_payDatesLine():'';}
 // FC-00082: every page of a payroll PDF carries the same title and dates line, and its number.
 const REPORT_PDF_TOP=62;
 function _pdfHeadingEveryPage(doc,title,dates){
@@ -13112,7 +13857,7 @@ function _toastExportWithWeekNote(fname){
 async function _exportExcel(kind){
   if(!_payrollGateOk(()=>_exportExcel(kind)))return; // FC-00049
   if(!_confirmBreaksOrBail())return;
-  const data=kind==='combined'?_collectReportData():_collectExportData(); // FC-00100
+  const data=kind==='combined'?_reportData():_collectExportData(); // FC-00100; FC-00112: the main table is the pay before bonuses
   if(data.length===0){if(!_dlCapture)alert('No data to export.');return;}
 
   const ewb=_xlFormulaWorkbook();
@@ -13144,7 +13889,12 @@ async function _exportExcel(kind){
     if(!spec)return;
     const LC=spec.labelCol||0;
     // FC-00080: the payroll report is written in blocks (entity, Employees, Management, totals).
-    if(sectionKind==='combined'){_writeReportXl(ws,spec,data,title);titleMerged=true;return;}
+    if(sectionKind==='combined'){
+      const at=_writeReportXl(ws,spec,data,title);titleMerged=true;
+      const bm=_reportBonusModel(data,spec); // FC-00112: the bonuses' own table, on its own sheet
+      if(bm)_writeBonusSheet(ewb,ws,bm,spec,at,titleText+(per?' — '+per:''));
+      return;
+    }
     // The title is merged once. The Full report writes two sections, and merging the same
     // range twice makes ExcelJS throw ("Cannot merge already merged cells"), which killed
     // the Full Excel export before any file was produced.
@@ -13356,7 +14106,7 @@ async function _exportPdf(kind){
   if(!_confirmBreaksOrBail())return;
   if(!window.jspdf||!window.jspdf.jsPDF){alert('PDF library failed to load. Please reload the page and try again.');return;}
   const {jsPDF}=window.jspdf;
-  const data=kind==='combined'?_collectReportData():_collectExportData(); // FC-00100
+  const data=kind==='combined'?_reportData():_collectExportData(); // FC-00100; FC-00112
   if(data.length===0){if(!_dlCapture)alert('No data to export.');return;}
 
   // FC-00015: the payroll reports (combined/cashOnly/depositOnly) get the same per-entity
@@ -13383,7 +14133,11 @@ async function _exportPdf(kind){
     const spec=_columnsFor(sectionKind,_DL_KEY_FOR_KIND[kind]);
     if(!spec)return;
     const LC=spec.labelCol||0; // FC-00077
-    if(sectionKind==='combined'){_writeReportPdf(doc,spec,data,startY);startY=doc.lastAutoTable.finalY+20;return;}
+    if(sectionKind==='combined'){
+      _writeReportPdf(doc,spec,data,startY);
+      const bm=_reportBonusModel(data,spec);if(bm)_writeBonusPdf(doc,bm,{newPage:true}); // FC-00112
+      startY=doc.lastAutoTable.finalY+20;return;
+    }
 
     if(kind==='full'){
       doc.setFont('helvetica','bold');doc.setFontSize(12);
@@ -13530,7 +14284,7 @@ async function _exportPdf(kind){
     writeSection(kind);
   }
 
-  if(kind==='combined')_pdfHeadingEveryPage(doc,titleText+(per?' — '+per:''),_payDatesLine()); // FC-00082
+  if(kind==='combined')_pdfHeadingEveryPage(doc,titleText+(per?' — '+per:''),_reportDatesLine()); // FC-00082; FC-00113
   const pdfName=_exportFilenameBase(kind)+'.pdf';
   _savePdf(doc,pdfName);
   _toastExportWithWeekNote(pdfName);
@@ -15175,6 +15929,8 @@ updateOcrStatus();
 renderEntityTabBar();
 syncEntityHeader();
 renderSettingsFirstBar(); // FC-00047: the prompt is there from the start
+applyTheme(); // FC-00119
+renderGuide(); // FC-00118
 // FC-00037: closing or refreshing with changes since the last snapshot asks first.
 window.addEventListener('beforeunload',_onBeforeUnload);
 </script>

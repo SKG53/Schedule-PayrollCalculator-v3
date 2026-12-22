@@ -47,29 +47,32 @@ test('test_each_bonus_pays_the_way_chosen', () => {
 });
 
 test('test_report_bonus_column_and_excel_values', async () => {
+  // FC-00112: bonuses left the main table (no Bonus column); they are listed in their own table.
   const api = setup();
-  api.setReportColumnOn('bonus', true);
+  assert.equal(api.setReportColumnOn('bonus', true), false, 'Bonus is not a report column any more');
   api.addBonus(0, 'Avery Atest', { type: 'specialty', amount: 50, pay: 'deposit' });
   api.addBonus(0, 'Eden Etest', { type: 'monthly', amount: 20, pay: 'cash' });
   const m = api._fc13PreviewModel();
   const H = m.headers, cell = (n, h) => m.rows.find(r => r.kind === 'data' && r.cells[0] === n).cells[H.indexOf(h)]; // FC-00080: Employee first
-  assert.equal(cell('Avery Atest', 'Bonus'), '$50.00');
-  assert.equal(cell('Avery Atest', 'Total'), '$575.00');
+  assert.equal(H.indexOf('Bonus'), -1);
+  assert.equal(cell('Avery Atest', 'Total'), '$525.00', 'the pay before the bonus');
   assert.equal(cell('Avery Atest', 'Hours'), '40.00', 'FC-00080: straight-time hours');
   assert.equal(cell('Avery Atest', 'Over time'), '2.50');
-  assert.equal(cell('Avery Atest', 'Deposit'), '$575.00');
+  assert.equal(cell('Avery Atest', 'Deposit'), '$525.00');
   assert.equal(cell('Eden Etest', 'Deposit'), '$532.00');
-  assert.equal(cell('Eden Etest', 'Cash'), '$20.00');
+  assert.equal(cell('Eden Etest', 'Cash'), '');
+  const b = m.bonusPreview, bh = b.headers;
+  const brow = (n) => b.rows.find(r => r.kind === 'data' && r.cells[0] === n).cells;
+  assert.equal(brow('Avery Atest')[bh.indexOf('Deposit')], '$50.00');
+  assert.equal(brow('Eden Etest')[bh.indexOf('Cash')], '$20.00');
   await api.exportCombinedExcel();
   const wb = api.__lastExcelWorkbook, ws = wb.worksheets[0], C = api.COMBINED_COLS;
   assert.deepEqual(xlFormulaMismatches(wb, ws).bad, [], 'every formula still agrees');
-  const ev = ws.rows.find(r => r && r[1] && r[1].value === 'Eden Etest');
   const av = ws.rows.find(r => r && r[1] && r[1].value === 'Avery Atest');
   assert.equal(xlNum(av[C.hours + 1]), 40, 'a bonus row\'s hours still follow the Hours sheet');
-  assert.equal(xlNum(ev[C.bonus + 1]), 20);
-  assert.equal(xlNum(ev[C.cash + 1]), 20);
-  const sub = ws.rows.find(r => r && r[1] && r[1].value === 'Employees subtotal');
-  assert.equal(xlNum(sub[C.bonus + 1]), 70);
+  const bs = wb.worksheets.find(w => w.name === 'Bonuses');
+  const sub = bs.rows.find(r => r && r[1] && r[1].value === 'Employees bonuses');
+  assert.equal(xlNum(sub[5]), 70, 'Amount: 50 + 20');
 });
 
 test('test_bonuses_saved_in_register_and_snapshot_and_undoable', async () => {

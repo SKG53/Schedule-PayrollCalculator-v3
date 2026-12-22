@@ -14,7 +14,7 @@ test('test_default_columns', async () => {
   const api = setup();
   assert.equal(api.reportShowsFinalDiff(), false, 'off by default');
   await api.exportCombinedExcel();
-  assert.deepEqual(hdrOf(api.__lastExcelWorkbook.worksheets[0]), ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Bonus', 'Total', 'Deposit', 'Check', 'Cash']); // FC-00080
+  assert.deepEqual(hdrOf(api.__lastExcelWorkbook.worksheets[0]), ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Total', 'Deposit', 'Check', 'Cash']); // FC-00080
 });
 
 test('test_contract_check_own_column_and_total', async () => {
@@ -93,7 +93,7 @@ test('test_exports_card_points_to_the_preview', () => {
   const api = setup();
   api.renderDownloadsPanel();
   const html = api.__sandbox.document.getElementById('downloadsHost').innerHTML;
-  assert.match(html, /class="dl-desc report-cols-note">Columns: 11 of 26, chosen and ordered on the Export preview</);
+  assert.match(html, /class="dl-desc report-cols-note">Columns: 10 of 25, chosen and ordered on the Export preview</);
   assert.doesNotMatch(html, /final-diff-toggle/);
 });
 

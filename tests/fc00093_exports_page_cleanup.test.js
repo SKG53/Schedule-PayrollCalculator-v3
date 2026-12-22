@@ -11,7 +11,7 @@ const cardOf = (html, key) => {
   return html.slice(at, next > 0 ? next : html.indexOf('<div class="dl-actions"', at));
 };
 const panel = (api) => { api.renderDownloadsPanel(); return api.__sandbox.document.getElementById('downloadsHost').innerHTML; };
-const ROWS = ['exp-title', 'exp-desc', 'exp-opts', 'exp-fname', 'exp-btns', 'exp-batch', 'exp-status'];
+const ROWS = ['exp-title', 'exp-desc', 'exp-opts', 'exp-fname', 'exp-btns', 'exp-status']; // FC-00115: no In batch row
 
 // ---------- 1. The accountant card ----------
 test('test_accountant_card_has_no_date_pickers_notes_or_checks_list', () => {
@@ -124,14 +124,14 @@ test('test_one_refresh_all_instead_of_one_per_card', () => {
 test('test_every_card_has_the_same_rows_in_the_same_order', () => {
   const api = setup();
   const html = panel(api);
-  api.DOWNLOADS.forEach(d => {
+  api.DOWNLOADS.filter(d => !d.key.startsWith('payroll:')).forEach(d => { // FC-00115: the entity reports are the payroll card's dropdown
     const one = cardOf(html, d.key);
     const seen = [...one.matchAll(/<div class="(?:dl-desc )?(exp-[a-z]+)/g)].map(m => m[1]).filter(c => ROWS.includes(c));
     assert.deepEqual(seen.filter((c, i) => seen.indexOf(c) === i), ROWS, d.key);
     assert.match(one, /<div class="exp-btns">(<button[^>]*>[^<]*<\/button>)+<\/div>/, d.key + ': buttons in one row');
   });
   const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(css, /\.exp-card\{[^}]*grid-template-rows:subgrid;grid-row:span 7/);
+  assert.match(css, /\.exp-card\{[^}]*grid-template-rows:subgrid;grid-row:span 6/);
   assert.equal(api.EXP_CARD_ROWS, ROWS.length);
 });
 
@@ -203,5 +203,5 @@ test('test_reset_restores_the_default_and_the_edit_belongs_to_the_week', async (
   api.setExportFileName('snapshot', 'Old week');
   api.entities.forEach(e => { e.dateLabels = ['Aug 16 2026', 'Aug 17 2026', 'Aug 18 2026', 'Aug 19 2026', 'Aug 20 2026', 'Aug 21 2026', 'Aug 22 2026']; });
   assert.equal(api.fileNameEdited('snapshot'), false);
-  assert.match(api.exportFileBase('snapshot'), /_0816to0822_Snapshot$/);
+  assert.match(api.exportFileBase('snapshot'), /_0816to0822_WeeklySnapshot$/);
 });

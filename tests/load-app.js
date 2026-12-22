@@ -604,6 +604,10 @@ function loadApp(opts) {
       _xlTidySheet, _xlTidyWorkbook, _xlBuffer, _xlCellText, _xlHeaderRow,
       _normDepHours, depositHoursOf, setDepositHours, regSetDepHours, _hoursCap, getSplitMeta, _computeBothBreakdown, _fxDeposit, _fxCash, _acctLine,
       _normMgmt, _roleLabel, isExecutive, roleOf, setRole, regSetRole, _roleSelectHtml, _reportModel, _acctSpec, PAYROLL_SETTINGS_HEADERS,
+      // FC-00113 to FC-00120
+      payDatesShown, setPayDatesShown, _reportDatesLine, _ingestToolSettings, renderFc00013PreviewPanel, previewTotals, _pvControlsHtml, payCardKey, setPayCardKey, renderDownloadsPanel, _syncDownloads, exportCardNow, defaultPacketName, packetName, setPacketName, packetPlan, buildPacketFiles, downloadPacket, buildSnapshot, openSnapshotData, guideStatus, guideTick, guideOn, setGuideMode, toggleGuideMode, _guideHtml, renderGuide, currentTheme, toggleTheme, applyTheme, openReadme, closeReadme, setPayDateByHand,
+      // FC-00112
+      _reportData, _payOnlyRows, _reportBonusModel, _bonusModel, _bonusFlatRows, _bonusPreviewModel, bonusHiddenIds, isBonusHidden, setBonusHidden, getToolSetting, _toolSettingsRows, ACCT_COLS, AC, acctSelfCheck, acctTieOut, _acctData, exportAccountantFile, exportAccountantPdf, renderPayrollExportPreviewHtml,
       // FC-00111
       _normAcctAmt, _normWeekIso, acctOverrideSetting, acctOverrideOf, _anyAcctOverride, setAcctOverride, regSetAcctAmt, regSetAcctFrom, _withAcctOverride, _fxAcctOverride, payParts, _reportLayoutKeys,
       // FC-00105 to FC-00109

@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const { xlNum, xlFormulaMismatches, pdfCalls, pdfBody, pdfRowText } = require('./xl-helpers');
 const { setup, completeAccountant } = require('./fc70-helpers');
 
-const HEAD = ['Employee', 'Employment Type', 'Regular Hours', 'Overtime Hours', 'Rate', 'Salary', 'Bonus', 'Gross Total', 'Notes'];
+const HEAD = ['Employee', 'Employment Type', 'Regular Hours', 'Overtime Hours', 'Rate', 'Salary', 'Gross Total', 'Notes'];
 
 test('test_only_deposit_people', () => {
   const api = setup({ exec: true });
@@ -49,10 +49,10 @@ test('test_ties_to_the_report_deposit', () => {
   api.addBonus(0, 'Avery Atest', { type: 'specialty', amount: 50, pay: 'deposit' });
   const t = api.acctTieOut();
   assert.deepEqual(t.map(x => [x.entityName, x.gross, x.ok]), [['Alpha Test', 575 + 300 + 532 + 900, true], ['Beta Test', 320, true]]);
-  // The same figures as the payroll report's Deposit column, entity by entity.
+  // The pay matches the payroll report's Deposit column; FC-00112: its bonus table adds the $50.
   const m = api._fc13PreviewModel(), C = api.COMBINED_COLS;
   const dep = m.rows.filter(r => r.kind === 'enttotal').map(r => r.cells[C.deposit]);
-  assert.deepEqual(dep, ['$2,307.00', '$320.00']);
+  assert.deepEqual(dep, ['$2,257.00', '$320.00']); // FC-00112: the report's main table is the pay; the $50 bonus is in its bonus table
   // FC-00093: the card no longer lists the tie-out; it is still checked (a mismatch makes it Not ready).
   api.renderDownloadsPanel();
   const html = api.__sandbox.document.getElementById('downloadsHost').innerHTML;
@@ -78,19 +78,22 @@ test('test_excel_layout_and_formulas', async () => {
   assert.equal(v(2, 1), 'Deposit paid Thu 08/20/26');
   assert.deepEqual(ws.rows[3].slice(1).map(c => c.value), HEAD);
   const labels = ws.rows.map(r => (r && r[1] ? r[1].value : undefined)).filter(x => typeof x === 'string' && x);
-  assert.deepEqual(labels.slice(3), ['ALPHA TEST', 'EMPLOYEES', 'Cora Ctest', 'Avery Q. Atest', 'Eden Etest', 'Employees subtotal', 'MANAGEMENT', 'Gale Gtest', 'Management subtotal', 'ALPHA TEST TOTAL',
+  assert.deepEqual(labels.slice(3, labels.indexOf('GRAND TOTAL — ALL ENTITIES') + 1), ['ALPHA TEST', 'EMPLOYEES', 'Cora Ctest', 'Avery Q. Atest', 'Eden Etest', 'Employees subtotal', 'MANAGEMENT', 'Gale Gtest', 'Management subtotal', 'ALPHA TEST TOTAL',
     'BETA TEST', 'EMPLOYEES', 'Fern Ftest', 'Employees subtotal', 'BETA TEST TOTAL', 'GRAND TOTAL — ALL ENTITIES']);
   const at = (n) => ws.rows.findIndex(r => r && r[1] && r[1].value === n);
   const av = at('Avery Q. Atest'), L = (k) => String.fromCharCode(65 + api.ACCT_COLS.findIndex(c => c[0] === k)), col = (k) => api.ACCT_COLS.findIndex(c => c[0] === k) + 1;
   assert.deepEqual([v(av, col('type')), v(av, col('reg')), v(av, col('ot')), v(av, col('rate'))], ['W2', 40, 2.5, 12]);
-  assert.equal(v(av, col('gross')).formula, 'ROUND(ROUND((' + L('reg') + av + '+1.5*' + L('ot') + av + ')*' + L('rate') + av + ',2)+' + L('bonus') + av + ',2)');
+  assert.equal(v(av, col('gross')).formula, 'ROUND((' + L('reg') + av + '+1.5*' + L('ot') + av + ')*' + L('rate') + av + ',2)'); // FC-00112: the pay; bonuses are listed below
   const co = at('Cora Ctest');
-  assert.equal(v(co, col('gross')).formula, 'ROUND(' + L('salary') + co + '+' + L('bonus') + co + ',2)');
-  assert.equal(xlNum(ws.rows[co][col('gross')]), 325);
+  assert.equal(v(co, col('gross')).formula, 'ROUND(' + L('salary') + co + ',2)');
+  assert.equal(xlNum(ws.rows[co][col('gross')]), 300);
+  // FC-00112: the deposit bonus below the table, and pay + bonuses = every deposit.
+  assert.deepEqual(labels.slice(labels.indexOf('GRAND TOTAL — ALL ENTITIES') + 1), ['BONUSES — PAID BY DEPOSIT, ON TOP OF THE GROSS TOTALS ABOVE', 'Employee', 'ALPHA TEST', 'Cora Ctest', 'Employees bonuses', 'ALPHA TEST BONUSES', 'PAY — GROSS TOTAL ABOVE', 'BONUSES', 'TOTAL DEPOSITS — PAY + BONUSES']);
+  assert.equal(xlNum(ws.rows[at('TOTAL DEPOSITS — PAY + BONUSES')][col('gross')]), 525 + 325 + 532 + 900 + 320);
   assert.equal(v(at('Gale Gtest'), col('note')), 'Standing note · This week only');
   const tot = at('ALPHA TEST TOTAL'), g = at('GRAND TOTAL — ALL ENTITIES');
-  assert.equal(xlNum(ws.rows[tot][col('gross')]), 525 + 325 + 532 + 900);
-  assert.equal(xlNum(ws.rows[g][col('gross')]), 525 + 325 + 532 + 900 + 320);
+  assert.equal(xlNum(ws.rows[tot][col('gross')]), 525 + 300 + 532 + 900);
+  assert.equal(xlNum(ws.rows[g][col('gross')]), 525 + 300 + 532 + 900 + 320);
   assert.equal(xlNum(ws.rows[g][col('reg')]), 40 + 38 + 20, 'Regular Hours totalled');
   assert.deepEqual(xlFormulaMismatches(wb, ws).bad, [], 'every formula gives the cached value');
   // Nothing about cash, checks or IDs.
@@ -115,11 +118,11 @@ test('test_pdf_matches_the_excel', async () => {
   calls.forEach(c => assert.deepEqual(c.options.head[0], HEAD));
   const body = pdfBody(api).map(pdfRowText);
   const avery = body.find(r => r[0] === 'Avery Atest');
-  assert.deepEqual(avery.slice(2, 8), ['40.00', '2.50', '$12.00', '', '', '$525.00']);
+  assert.deepEqual(avery.slice(2, 7), ['40.00', '2.50', '$12.00', '', '$525.00']); // FC-00112: no Bonus column
   const cora = body.find(r => r[0] === 'Cora Ctest');
-  assert.deepEqual(cora.slice(2, 8), ['', '', '', '$300.00', '', '$300.00']);
+  assert.deepEqual(cora.slice(2, 7), ['', '', '', '$300.00', '$300.00']);
   assert.equal(body.at(-1)[0], 'GRAND TOTAL — ALL ENTITIES');
-  assert.equal(body.at(-1)[7], '$2,577.00', '525 + 300 + 532 + 900 + 320');
+  assert.equal(body.at(-1)[6], '$2,577.00', '525 + 300 + 532 + 900 + 320');
 });
 
 test('test_card_status_and_panel', () => {
@@ -132,7 +135,7 @@ test('test_card_status_and_panel', () => {
   assert.ok(!st.reasons.some(x => /accountant's file is not loaded/.test(x)), 'nothing to load any more');
   api.renderDownloadsPanel();
   const html = api.__sandbox.document.getElementById('downloadsHost').innerHTML;
-  assert.match(html, /<div class="exp-title">Accountant file<\/div>/); // FC-00084: on its card, no page section
+  assert.match(html, /<div class="exp-title"><span class="exp-num">3<\/span>Accountant file<\/div>/); // FC-00115: numbered // FC-00084: on its card, no page section
   assert.doesNotMatch(html, /Load the accountant's file/);
   // FC-00093: no pay dates and no week notes on the card; the dates are on the Payroll tab.
   assert.doesNotMatch(html, /onchange="setPayDateByHand\('deposit',this.value\)"/);

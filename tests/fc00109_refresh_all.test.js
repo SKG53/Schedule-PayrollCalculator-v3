@@ -14,7 +14,7 @@ test('test_refresh_all_checks_every_card', () => {
   assert.ok(r.notReady.some(x => x.key === 'accountant'), 'the accountant file is not ready without its pay date');
   assert.match(r.message, /ready · \d+ not ready: .*Accountant/);
   const html = panel(api);
-  assert.ok((html.match(/ · checked /g) || []).length >= live.length - 1, 'every card marked checked');
+  assert.ok((html.match(/ · checked /g) || []).length >= live.filter(d => !d.key.startsWith('payroll:')).length - 1, 'every card shown marked checked'); // FC-00115: entity reports are the payroll card's dropdown
 });
 
 test('test_all_ready_message', () => {

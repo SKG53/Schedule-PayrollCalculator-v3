@@ -48,13 +48,16 @@ test('test_cards_with_excel_and_pdf_buttons_one_place', () => {
   api.renderDownloadsPanel();
   const html = api.__sandbox.document.getElementById('downloadsHost').innerHTML;
   assert.match(html, /<h3>Exports<\/h3>/);
+  // FC-00115: one payroll card; each entity's report is its dropdown, with the same buttons.
   for (const k of ['payroll', 'payroll:0', 'payroll:1']) {
-    assert.ok(html.includes(`exportCardNow('${k}','xlsx')`) && html.includes(`exportCardNow('${k}','pdf')`), k + ' has Excel and PDF buttons');
+    api.setPayCardKey(k);api.renderDownloadsPanel();const h2 = api.__sandbox.document.getElementById('downloadsHost').innerHTML;
+    assert.ok(h2.includes(`exportCardNow('${k}','xlsx')`) && h2.includes(`exportCardNow('${k}','pdf')`), k + ' has Excel and PDF buttons');
   }
+  api.setPayCardKey('payroll');
   assert.ok(html.includes("exportCardNow('timecards','xlsx')"));
   assert.ok(html.includes("exportCardNow('settings','xlsx')"));
   assert.match(html, /Include per-day breaks/, 'the settings export option lives on its card');
-  assert.match(html, /In batch:/, 'batch ticks, not radio buttons, for downloading several at once');
+  assert.match(html, /Download Weekly Payroll Packet/, 'FC-00116: the packet saves several at once (In batch is gone, FC-00115)');
   // The old per-report button block and the second Export Settings button are gone from the page.
   const page = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
   assert.ok(!/>Export Settings \(\.xlsx\)</.test(page), 'settings export only on its card');

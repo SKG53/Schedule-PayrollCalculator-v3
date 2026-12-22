@@ -119,10 +119,10 @@ test('test_kept_exports_unchanged', async () => {
   // FC-00065: no H:MM column on the payroll report.
   // FC-00070/FC-00071: Over time after Hours; Rounded Final and Diff only when included.
   // FC-00077: Contract Check shows whenever it is ticked (ticked by default).
-  assert.deepEqual(ws.rows[3].slice(1).map(c => c.value), ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Bonus', 'Total', 'Deposit', 'Check', 'Cash']); // FC-00080
+  assert.deepEqual(ws.rows[3].slice(1).map(c => c.value), ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Total', 'Deposit', 'Check', 'Cash']); // FC-00080
   api.setReportFinalDiff(true);
   await api.exportCombinedExcel();
-  assert.deepEqual(api.__lastExcelWorkbook.worksheets[0].rows[3].slice(1).map(c => c.value), ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Bonus', 'Total', 'Deposit', 'Check', 'Cash', 'Rounded Final', 'Diff']);
+  assert.deepEqual(api.__lastExcelWorkbook.worksheets[0].rows[3].slice(1).map(c => c.value), ['Employee', 'Type', 'Method', 'Hours', 'Over time', 'Rate', 'Total', 'Deposit', 'Check', 'Cash', 'Rounded Final', 'Diff']);
   await api.exportActualsIntakeExcel();
   assert.ok(api.__lastExcelWorkbook.worksheets.length >= 1);
 });
